@@ -68,8 +68,8 @@ exec /opt/SickGear/SickBeard.py
 
 Copy the following into a new file created at /etc/default/sickgear  
 ```
-SG_HOME=opt/SickGear
-SG_DATA=opt/SickGear/data/
+SG_HOME=/opt/SickGear
+SG_DATA=/opt/SickGear/data/
 SG_USER=user1
 ```
 

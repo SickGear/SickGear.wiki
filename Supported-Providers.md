@@ -35,37 +35,43 @@
 <tr>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/bithdtv.png">&nbsp;Bit-HDTV</td>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/bitmetv.png">&nbsp;BMTV</td>
+  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/blutopia.png">&nbsp;BLU</td>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/btn.png">&nbsp;BTN</td>
-  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/btscene.png">&nbsp;BTScene</td>
 </tr>
 <tr>
+  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/btscene.png">&nbsp;BTScene</td>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/digitalhive.png">&nbsp;DH</td>
+  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/ettv.png">&nbsp;ETTV</td>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/extratorrent.png">&nbsp;<del>ET</del></td>
+</tr>
+<tr>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/fano.png">&nbsp;Fano</td>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/filelist.png">&nbsp;Filelist</td>
-</tr>
-<tr>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/freshontv.png">&nbsp;FreshOn</td>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/funfile.png">&nbsp;FF</td>
+</tr>
+<tr>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/gftracker.png">&nbsp;GFT</td>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/grabtheinfo.png">&nbsp;GTI</td>
+  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/hd4free.png">&nbsp;<del>HD4Free</del></td>
+  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/hdbits.png">&nbsp;HDBits</td>
 </tr>
 <tr>
-  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/hd4free.png">&nbsp;HD4Free</td>
-  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/hdbits.png">&nbsp;HDBits</td>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/hdspace.png">&nbsp;HDSpace</td>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/ilovetorrents.png">&nbsp;<del>ILT</del></td>
-</tr>
-<tr>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/iptorrents.png">&nbsp;IPT</td>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/kickasstorrents.png">&nbsp;<del>KAT</del></td>
-  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/limetorrents.png">&nbsp;Lime</td>
-  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/morethan.png">&nbsp;MTV</td>
 </tr>
 <tr>
+  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/limetorrents.png">&nbsp;Lime</td>
+  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/magnetdl.png">&nbsp;MDL</td>
+  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/morethan.png">&nbsp;MTV</td>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/ncore.png">&nbsp;nCore</td>
+</tr>
+<tr>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/nebulance.png">&nbsp;NBL</td>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/pisexy.png">&nbsp;PiSexy</td>
+  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/potuk.png">&nbsp;PotUK</td>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/pretome.png">&nbsp;PTM</td>
 </tr>
 <tr>
@@ -76,33 +82,33 @@
 </tr>
 <tr>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/shazbat.png">&nbsp;SB</td>
-  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/sceneaccess.png">&nbsp;SCC</td>
+  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/sceneaccess.png">&nbsp;<del>SCC</del></td>
+  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/scenehd.png">&nbsp;SHD</td>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/skytorrents.png">&nbsp;Skyt</td>
-  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/scenetime.png">&nbsp;ST</td>
 </tr>
 <tr>
+  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/scenetime.png">&nbsp;ST</td>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/speedcd.png">&nbsp;SCD</td>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/strike.png">&nbsp;<del>Strike</del></td>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/torlock.png">&nbsp;TorLock</td>
-  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/torrentbytes.png">&nbsp;<del>TB</del></td>
 </tr>
 <tr>
+  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/torrentbytes.png">&nbsp;TBy</td>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/torrentday.png">&nbsp;TD</td>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/torrentleech.png">&nbsp;TL</td>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/totv.png">&nbsp;<del>ToTV</del></td>
-  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/the_pirate_bay.png">&nbsp;TPB</td>
 </tr>
 <tr>
+  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/the_pirate_bay.png">&nbsp;TPB</td>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/torrentshack.png">&nbsp;<del>TSH</del></td>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/torrenting.png">&nbsp;TT</td>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/torrentz2.png">&nbsp;T2</td>
-  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/tvchaosuk.png">&nbsp;TVCUK</td>
 </tr>
 <tr>
+  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/torrentvault.png">&nbsp;TV</td>
+  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/tvchaosuk.png">&nbsp;TVCUK</td>
+  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/wop.png">&nbsp;WOP</td>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/zooqle.png">&nbsp;Zooqle</td>
-  <td>&nbsp;</td>
-  <td>&nbsp;</td>
-  <td>&nbsp;</td>
 </tr>
 <tr align="center">
   <td colspan=5><em>Custom providers with RSS can be added in settings</em></td>
@@ -208,6 +214,11 @@ Table key:
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td>
 </tr>
 <tr>
+  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/blutopia.png">&nbsp;BLU</td>
+  <td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
+  <td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td><td align="center">Yes</td>
+</tr>
+<tr>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/bitmetv.png">&nbsp;BMTV</td>
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td>
@@ -225,6 +236,11 @@ Table key:
 </tr>
 <tr>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/digitalhive.png">&nbsp;DH</td>
+  <td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
+  <td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td>
+</tr>
+<tr>
+  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/ettv.png">&nbsp;ETTV</td>
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td>
 </tr>
@@ -266,7 +282,7 @@ Table key:
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
 </tr>
 <tr>
-  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/hd4free.png">&nbsp;HD4Free</td>
+  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/hd4free.png">&nbsp;<del>HD4Free</del></td>
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
 </tr>
@@ -292,11 +308,16 @@ Table key:
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td>
 </tr>
 <tr>
+  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/magnetdl.png">&nbsp;MDL</td>
+  <td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
+  <td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td>
+</tr>
+
+<tr>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/morethan.png">&nbsp;MTV</td>
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
 </tr>
-
 <tr>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/ncore.png">&nbsp;nCore</td>
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
@@ -313,11 +334,16 @@ Table key:
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
 </tr>
 <tr>
-  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/pretome.png">&nbsp;PTM</td>
+  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/potuk.png">&nbsp;PotUK</td>
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
 </tr>
 
+<tr>
+  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/pretome.png">&nbsp;PTM</td>
+  <td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
+  <td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
+</tr>
 <tr>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/privatehd.png">&nbsp;PHD</td>
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
@@ -333,33 +359,33 @@ Table key:
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
 </tr>
+
 <tr>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/revtt.png">&nbsp;RevTT</td>
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td>
 </tr>
-
 <tr>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/shazbat.png">&nbsp;SB</td>
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
 </tr>
 <tr>
-  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/sceneaccess.png">&nbsp;SCC</td>
+  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/scenehd.png">&nbsp;SHD</td>
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
-  <td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
+  <td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td>
 </tr>
 <tr>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/skytorrents.png">&nbsp;Skyt</td>
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td>
 </tr>
+
 <tr>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/scenetime.png">&nbsp;ST</td>
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
 </tr>
-
 <tr>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/speedcd.png">&nbsp;SCD</td>
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
@@ -371,16 +397,22 @@ Table key:
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td>
 </tr>
 <tr>
+  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/torrentbytes.png">&nbsp;TBy</td>
+  <td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
+  <td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td>
+</tr>
+<tr>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/torrentday.png">&nbsp;TD</td>
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td>
 </tr>
+
+
 <tr>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/torrentleech.png">&nbsp;TL</td>
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td>
 </tr>
-
 <tr>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/the_pirate_bay.png">&nbsp;TPB</td>
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
@@ -396,12 +428,22 @@ Table key:
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td>
 </tr>
+
+<tr>
+  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/torrentvault.png">&nbsp;TV</td>
+  <td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
+  <td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
+</tr>
 <tr>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/tvchaosuk.png">&nbsp;TVCUK</td>
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
 </tr>
-
+<tr>
+  <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/wop.png">&nbsp;WOP</td>
+  <td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
+  <td align="center">Yes</td><td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>
+</tr>
 <tr>
   <td><img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/providers/zooqle.png">&nbsp;Zooqle</td>
   <td align="center">Yes</td><td align="center">Yes</td><td align="center">-</td>

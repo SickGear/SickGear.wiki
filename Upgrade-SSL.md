@@ -76,7 +76,7 @@ A fresh install will typically list...
 With the added modules, expect a list similar to the following...
 ```
     cffi (1.0.1)  (as of 31.Jul.2015, version 1.1.2)
-    cheetah (2.4.4)
+    cheetah (3.0.0)
     cryptography (0.9)  (as of 31.Jul.2015, version 0.9.3)
     enum34 (1.0.4)
     idna (2.0)
