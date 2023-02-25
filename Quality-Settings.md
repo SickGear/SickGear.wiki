@@ -9,7 +9,7 @@ Are grouped [qualities](#qualities). An episode matching a preset will satisfy a
 * **HD**: HD TV, 1080p HD TV, 720p or 1080p WEB-DL, 720p or 1080p BluRay
 * **HD720p**: HD TV, 720p WEB-DL, 720p BluRay
 * **HD1080p**: 1080p HD TV, 1080p WEB-DL, 1080p BluRay
-* **UHD2160p**: 2160p UHD 4K WEB (coming soon to master, currently on develop branch)
+* **UHD2160p**: 2160p UHD 4K WEB (coming soon to main, currently on develop branch)
 * **Any**: Will match any available quality
 * **Custom**: presents an _Initial_ and _Upgrade to_ list, outlined below in detail  
 
@@ -18,7 +18,7 @@ The definitions of the above types are listed at the [end of this page](#qualiti
 ### Quality Custom
 The _Initial_ list is used to snatch **the first** release that matches any selected quality. No more episode releases will be considered if there are no items selected on the _Upgrade to_ list.  
 
-The _Upgrade to_ list can be used to snatch **all<sup>1</sup> successively higher** quality episodes that match a selection. Warning: Upgrades will occur for all existing lower quality files.
+The _Upgrade to_ list can be used to snatch **all<sup>1</sup> successively higher** quality episodes that match a selection. Warning: Upgrades will occur for all existing lower quality files, unless a change selected episodes to "Archived with ... downloaded quality" is done.
 
 <sup>1</sup>Instead of snatching all by default, enable _Upgrade once_ to only snatch **the first** matched episode of any selected quality in the _Upgrade to_ list.
   
@@ -60,22 +60,22 @@ The available individual qualities are:
 </THEAD>
 <TBODY>
 <tr>
-  <td rowspan=3><b>SD TV</b></td>
-  <td>pdtv, hdtv, dsr, <i>or</i> tvrip <i>..plus..</i> xvid <i>or</i> (x or h)264<br /><u>but not</u> 720/1080/2160(i or p) and not hr.ws.pdtv.(x or h)264</td>
+  <td rowspan=3><b>SD TV</b></td><i>or</i>
+  <td>pdtv, hdtv, dsr, <i>or</i> tvrip <i>..plus..</i> xvid, (x or h.)264/265, hevc, av1, <i>or</i> vp9<br /><u>but not</u> 720/1080/2160(i or p) and not hr.ws.pdtv.(x or h)264</td>
 </tr>
 <tr>
-  <td>web(dl or rip) <i>..plus..</i> xvid <i>or</i> (x or h)264<br /><u>but not</u> 720/1080/2160(i or p)</td>
+  <td>web or web(dl or rip) <i>..plus..</i> xvid, (x or h.)264/265, hevc, av1, <i>or</i> vp9<br /><u>but not</u> 720/1080/2160(i or p)</td>
 </tr>
 <tr>
-  <td>WEB <i>..plus..</i> (x or h)264 <i>or</i> 265<br /><u>but not</u> 720/1080/2160(i or p)</td>
+  <td>xvid, divx, 480p, hevc, x265<br /><u>but not</u> 720/1080/2160(i or p)</td>
 </tr>
 <tr>
   <td><b>SD DVD</b></td>
-  <td>dvdrip, brrip or bdrip <i>..plus..</i> xvid, divx <i>or</i> (x or h)264<br /><u>but not</u> 720/1080/2160(i or p)</td>
+  <td>dvdrip, brrip or bdrip <i>..plus..</i> xvid, divx, (x or h.)264/265, hevc, av1, <i>or</i> vp9<br /><u>but not</u> 720/1080/2160(i or p)</td>
 </tr>
 <tr>
   <td><b>HD TV</b></td>
-  <td>720p <b>and</b> hdtv <b>and</b> (x or h)264, <i>or</i> hr.ws.pdtv.(x or h)264<br />
+  <td>(720p <i>or</i> hr.ws.pdtv) <i>plus</i> (x or h.)264/265, hevc, av1, <i>or</i> vp9<br />
   <u>but not</u> 1080/2160(i or p)</td>
 </tr>
 <tr>

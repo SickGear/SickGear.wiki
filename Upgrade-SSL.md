@@ -1,7 +1,9 @@
 **SickGear Wiki**: [[Home]] | [Reporting Issues]([How-to]-Report-Issues) | [Frequently Answered Questions](Frequently-Answered-Questions) | **Install Guides**
 
 ## SickGear Upgrade ... SSL
-
+  
+The following documentation was relevant in 2017, but the security landscape has changed a lot since. In 2019, OpenSSL on most setups is fine, therefore, the following is left here for history. To be clear, you can ignore everything below.
+  
 Some users experience SSL connection errors that contain the following text:
 `error:14077438:SSL routines:SSL23_GET_SERVER_HELLO:tlsv1 alert internal error...`
 
@@ -43,7 +45,7 @@ Hopefully, one of the following solutions will work for you, otherwise it's sear
 Architecture and system dependant files are fulfilled by the following solutions...
 
 ### Windows x64 (should work for x86 too)
-Prerequisites: For our needs, verson 2.7.9 is bundled with OpenSSL version 1.0.1j, so download [ActiveState Python](http://anonymz.com/?https://www.activestate.com/activepython/downloads) 2.7.8.10 or newer. As it turns out, Python verson 2.7.9 installs from the 2.7.8.10 listed download, go figure!
+Prerequisites: For our needs, verson 2.7.9 is bundled with OpenSSL version 1.0.1j, so download Python 2.7.9 or newer.
 
 
 **Skip** to *fresh installation<sup>*</sup>* if Python is not installed. Otherwise, create a fresh base to install into by listing existing python modules for future reference and taking a backup... that is, exit anything that uses the existing Python installation, then at a command prompt, type...
@@ -52,7 +54,7 @@ Prerequisites: For our needs, verson 2.7.9 is bundled with OpenSSL version 1.0.1
   * `move c:\python27 c:\python27_orig` *creating space for the new install*
 
 **fresh installation<sup>*</sup>**
-* With all options enabled, install from file *ActivePython-2.7.8.10-win64-x64.msi*
+* With all options enabled, install Python
 * Verify the base Python installation, open a new command prompt and type...
   * `python -V`  *to verify that* **Python 2.7.9** *is output*
   * `pip list` *to see current installed modules*
@@ -132,12 +134,12 @@ Follow the instructions given by the installer on how to enable the pyenv comman
 
 You will also need the common build tools for python environments, [more details here](https://github.com/yyuu/pyenv/wiki/Common-build-problems)
 
-Install a python environment by running: `# pyenv install 2.7.10`
+Install a python environment by running: `# pyenv install 3.10.x`
 
 After that you can select a python version to run by going to the sickgear installation directory and running
 
 ```
-# pyenv local 2.7.10
+# pyenv local 3.10.x
 # pip install -r requirements.txt
 ```
 
@@ -158,7 +160,7 @@ ___
 
 ___
 ### Ubuntu
-With Ubuntu 14.04 to get Python 2.7.10 PPA
+With Ubuntu 14.04 to get Python 3.10.x PPA
 ```
 sudo add-apt-repository ppa:fkrull/deadsnakes-python2.7
 sudo apt-get update

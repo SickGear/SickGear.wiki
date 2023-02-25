@@ -4,20 +4,21 @@
 
 Caveat: Guessing what is and isn't important in a report wastes time and ruins a smooth resolution.
 
-* [A really good issue report from a user](https://github.com/SickGear/SickGear/issues/746)  
+1. State branch and current commit hash from "About" (old:"Help & Info page") (OS helps too)  
+   Alternatively, send the text output by running `git rev-parse @{1}` at a command prompt in the SG install directory.  
+2. Explain what you expect to see **and** what you actually see (less than 250 chars for each)  
+3. Reproduce the issue again yourself and clearly **write the steps** taken  
+4. Include relevant logs (see note<sup>4</sup> and image), screenshots and configuration information  
 
-**1.** State branch and current commit hash from "About" (old:"Help & Info page") (OS helps too)  
-**2.** Explain what you expect to see **and** what you actually see (less than 250 chars for each)  
-**3.** Reproduce the issue again yourself and clearly write the steps taken  
-**4.** Include relevant logs (see note<sup>4</sup> and image), screenshots and configuration information  
+New for 2020: Please also state Python version.
 
 **ALL 1 - 4 are CRITICAL!** To save time, issues missing detail are closed with a link to this page.  
 
-*You are providing clear details so that your issue can be replicated and handled.*  
+*You are asked to provide clear details so that your issue can be reproduced and fixed.*  
   
 Also, you can use your written steps to verify that the issue is actually resolved.  
   
-Note<sup>4</sup>: Logs *must* be created by setting "File logging level" to "DB and the next 4 levels" at General Config
+Note<sup>4</sup>: Logs *must* be created by setting "File logging level" to "Debug and the next 3 levels" at General Config
 **before** you reproduce the issue again yourself at step 3 above.
 <img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/screenies/config-log-level-debug.png">
 
@@ -29,10 +30,5 @@ Note<sup>4</sup>: Logs *must* be created by setting "File logging level" to "DB 
 :+1: Do use the [GitHub Gists](https://gist.github.com/) feature instead of Pastebin, but if you must use PB then...
 <img src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/prefer-gists.png">
 ***
-
-### Issue Report Examples
-Here are other great issue reports with detail so clear and complete that they enabled a ***quick fix***.  
-* [Another good report](https://github.com/SickGear/SickGear/issues/467)  
-* [A third great report](https://github.com/SickGear/SickGear/issues/469)  
   
 Update: A report template is displayed to help when creating a new issue :)  

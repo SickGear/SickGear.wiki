@@ -3,8 +3,10 @@
 Document Dated: 19 Dec 2014
 
 We follow [git flow] (http://nvie.com/posts/a-successful-git-branching-model/) methods for pushing code to SickGear
-
-1. For branch names, use CamelCased "feature/AddFancyNewFeature" (e.g. feature/AddThemePicker, feature/ChangeThemePicker)
+  
+SickGear is not a space to learn how to write nor is it a playground for coders egos. For example, making code "nicer" is opinion and does not give users anything of value, the time to make code "nice" is during the crafting of a feature, and before the final complete testing. Code changes should have good rationale, performance gains should be provable by unit tests, adding dependancies should have a really good reason. This philosophy reduces errors and maintains stability via considered incremental change.  
+  
+1. For branch names, use CamelCased "feature/AddNewFeature" (e.g. feature/AddThemePicker, feature/ChangeThemePicker)
 
 2. Use **present tense** for commit texts and changes.md
 <table>
@@ -27,9 +29,9 @@ We follow [git flow] (http://nvie.com/posts/a-successful-git-branching-model/) m
     <td>A change to general behaviour or appearance</td>
 </tr>
 <tr>
-    <td><i>Port</i></td>
-    <td><del>Ported</del></td>
-    <td>Code port from another repo</td>
+    <td><i>Fix</i></td>
+    <td><del>Fixed</del></td>
+    <td>Fix a bug</td>
 </tr>
 <tr>
     <td><i>Update</i></td>
@@ -79,7 +81,7 @@ because anything and everything can be "Fixed error".
 
 7. Clearly explain in the PR how to test for your change (not all testers understand code)
 
-8. Update file `CHANGES.md` to describe what your PR achieves that is different from current master branch release, please add text at the end of the top section
+8. Update file `CHANGES.md` to describe what your PR achieves that is different from current main branch release, please add text at the end of the top section
 
 Please understand that your PR may be rejected if we feel it isn't mature enough or doesn't fit our ideology to be included into SickGear. If you are unsure about if your changes would be accepted to SickGear, do feel free to ask one of the devs before you start coding.
 

@@ -1,4 +1,4509 @@
-﻿# 23
+# 65
+### 3.37.11 (2026-12-08 20:35:00 UTC)
+
+* Change add support for Python 3.15.3, 3.14.11
+* .
+
+
+### 3.37.10 (2026-12-07 21:55:00 UTC)
+
+* Fix config.ini saving twice at the same time, which could skip config.bak or delete config.ini before a retry
+* Fix recent search reading only one page after a restart
+* Fix restore folder files to be restored before the database upgrades at start, and a restore failing on an old .bak
+* Fix a tunnel endpoint server error being logged as the site being down, and try again after 2 seconds
+* Fix the log filter masking a media app name, e.g. Kodi, when a stored login or key is that name
+* .
+
+
+### 3.37.9 (2026-12-03 14:25:00 UTC)
+
+* Fix the Emby watched check keeping only the older watched episodes of the last Emby user
+* Fix the Jellyfin 12 library update and watched check, which failed on its removed /emby routes and token header
+* Fix the Emby Test button failing on Jellyfin 10.9 and later, which have no notifications
+* .
+
+
+### 3.37.8 (2026-12-03 11:05:00 UTC)
+
+* Fix a file name that is not UTF-8 stopping media processing with a database error
+* Fix a private provider download sent with the xhr headers of its search and a wrong referer
+* .
+
+
+### 3.37.7 (2026-12-02 20:20:00 UTC)
+
+* Update soupsieve 4.1.3 (3587fb1) to 4.1.4 (e08608f)
+* Add a newznab provider icon
+* Fix proper search taking the propers of other providers and of any age from the cache
+* Fix a show name with brackets or a star stopping the Plex library updates until a restart
+* Fix the Emby library update of a show whose folder is missing
+* Fix a failed release taken again when its search result has no size
+* Fix the failed check by release id matching a failed release of another provider
+* Fix the Emby library update sending a later host the call made for the host before it
+* Fix a show that uses scene numbering gets too few newznab results per season search, a busy season can miss a release
+* Fix a changed login setting sends the old site cookies too, until a restart
+* Fix a release name from a client, or from an nfo or nzb file, cut at its last dot, as H.264-Grp became H
+* Fix the recent and propers search Force buttons staying busy on the search tasks page after a search ends
+* Fix the History new menu shows a snatched icon after an episode status is set to downloaded by hand
+* Fix the edit show info language menu opening a second, plain browser list over its own
+* .
+
+
+### 3.37.6 (2026-12-02 11:50:00 UTC)
+
+* Fix orjson and rtls left out of a pip install on 32-bit ARM with a 64-bit kernel, as in the armhf snap
+* .
+
+
+### 3.37.5 (2026-12-01 14:30:00 UTC)
+
+* Fix qBittorrent after 5.1.4 logging it could not set the label of a new torrent, when the label was set
+* Fix a release name dated a day no episode aired taken as a season pack, one episode was snatched for a season
+* Fix a private provider making a name with only the air date of a title with SxxEyy, an edition date matched no episode
+* Change the search log to say an episode status refused a quality, not that the show does not want the quality
+* Change a private provider to search by show id, then by the fewest show names if no id finds it, 6 searches were 1
+* Fix the API failing on a show with 2160p UHD BluRay quality, and accept uhd4kbluray as an API quality
+* Fix the API Trakt browse command sg.shows.browsetrakt failing on every call
+* .
+
+
+### 3.37.4 (2026-11-30 10:20:00 UTC)
+
+* Fix the History select shows 100 after it loads 250, 500 or all items
+* .
+
+
+### 3.37.3 (2026-11-29 23:45:00 UTC)
+
+* Fix the package update log says lxml 6.2.1 installed when pip kept 6.2.0, it now logs the version that is installed
+* .
+
+
+### 3.37.2 (2026-11-29 23:15:00 UTC)
+
+* Fix the update check offers lxml 6.2.1 again and again, it has no wheel yet for Python 3.14 or 3.15 on Windows
+* .
+
+
+### 3.37.1 (2026-11-27 00:05:00 UTC)
+
+* Fix a backlog or manual search at a newznab provider fails with an error for a show that uses scene numbering
+* .
+
+
+### 3.37.0 (2026-11-26 23:00:00 UTC)
+
+* Update apprise 1.11.0 (158c4e1) to 1.13.1 (cf4da87)
+* Update browser_ua from user-agents 2.1.38 (a78437e) to v2.1.246 (53a8923)
+* Update CacheControl 0.14.3 (116113c) to 0.15.0 (2123e7b)
+* Update dateutil 2.9.0.post0 (0353b78) to 4.0.0 (a78cbd8)
+* Update hachoir 3.3.0 (b1c8b57) to 3.4.0 (3880742)
+* Update idna library 3.18 (f39ea90) to 3.20 (d55e65e)
+* Update NZBGet Process Media extension, SickGear-NG 2.8 to 2.9
+* Update PNotify library 3.0.0 (175af26) to 3.2.1 (56d7a34)
+* Update SimpleJSON 4.0.0 (1608c05) to 4.3.0 (d88746d)
+* Update soupsieve 2.9.2 (78661a6) to 4.1.3 (3587fb1)
+* Update Tornado Web Server 6.5.8 (a55abe3) to 6.6.1 (fb0e3df)
+* Update tzlocal 2.1b1 (dd79171) to 5.4.5 (ab833e7)
+* Add Charset Normalizer 3.5.3 (0b45fe2)
+* Add h11 0.16.0 (1c5b075)
+* Add jh2 5.0.15 (3b08a9e)
+* Add niquests 3.21.3 (3ebbc84)
+* Add wassima 2.1.5 (4052aa7)
+* Change replace urllib3 2.8.0 (b1d30ab) with urllib3.future 2.25.907 (c2e56e1)
+* Change use niquests in place of requests for all HTTP activity
+* Remove pytz 2024.2/2024b (3944f75), tzlocal now uses zoneinfo
+* Remove Requests library 2.34.2 (6e83187), replaced by niquests
+* Add DNS resolver setting to Config/Search/Search Tasks, e.g. doh+cloudflare:// for provider connections
+* Add route a provider through DNS over HTTPS when the ISP blocks its name and the site has ECH, log why when it cannot
+* Add a tunnel route for a provider that is blocked and has no ECH route, with checked certificates at each step
+* Add Blocked provider fallback setting, off by default, with a choice per provider and a top notice
+* Change reuse kept alive connections for web requests, and close one that is idle for over 30 seconds
+* Change LimeTorrents, TBP, and TokyoToshokan to use proxy_browser for their requests
+* Change TorrentLeech to use torrentleech.org
+* Change add log filter to mask known passwords, api keys, and tokens in console and log file output
+* Add download identity tracking for snatches, media process, and failed downloads
+* Add video codec tracking for episodes, with standard names, e.g. H/X264 to H.264
+* Add video codec label and release name tooltip to episode rows on display show
+* Change add TV info, size, and uid columns to the provider cache page
+* Add ignore and require word options to add show
+* Change add show steps to set folder and release filters in step 2, and to choose episodes and quality in step 3
+* Change "Keep up to" to "Keep only the newest", warn that it deletes older episodes, and not save it as a default
+* Add a link to the show at TheXEM.info to the scene numbering option on add show
+* Change "More options..." on add show to the "More Gear" and "Less Gear" button of the config pages
+* Change confirmation dialogs and the folder browser to confirm on Return, and to move by their title bar
+* Change bulk change page to show sizes from the database, with a button to read the show folders for their size
+* Change bulk change page to tick the Edit box with a click on a row, shift for a range, and tint the row and column
+* Change bulk change page to one Remove column, Submit lists the shows of each action and asks to keep or delete files
+* Change bulk change filters to yes or no menus, with a count of matches and a clear for one filter or all
+* Change bulk change page for keyboard and screen reader use, with a focus ring, named boxes and a skip link
+* Fix bulk change tick all and shift range acting on rows a filter hides, and Submit acting on every list of shows
+* Fix sort by show name on the bulk change page to leave out A, An and The when the sort with articles setting is off
+* Change pages to show the keyboard focus, name dialogs by their title and set their language for screen readers
+* Change quality badges, dimmed articles, grey text and dark theme buttons to text of 4.5:1 or more
+* Change recent and backlog search and show update to load far fewer episodes, for less time and memory
+* Change keep fetched TV info of the newest 10 shows in memory instead of every show fetched in 15 minutes
+* Add option "Keep TV info in memory of" a number of shows fetched last, to Config/General/Misc, default 10
+* Change replace the iso639 library and load only the hachoir parsers used, to save 13 MB of memory
+* Change load hachoir and the growl, subtitle, rar, and AniDB libraries at first use on Python 3.15+, not at every start
+* Change read a media file once for its quality and video codec, an mkv only up to its track list
+* Change read the picture size of ts, m2ts, mpg, vob, rm, rmvb, and wtv files, and H.266, MPEG-4 and AV1 video
+* Change person cards of browse shows to show roles, episode counts and episode links at IMDb in the card, not a popup
+* Change fetch the episode list of the roles of a person only when Use IMDb info is on, at Config/General/Interface
+* Add log lines with the time taken by the daily show update, a show update or refresh, and a post-process of a file
+* Change log far fewer lines for show update, refresh, startup and shutdown, and warn of shows not found at startup
+* Change mark each start on the log page by a divider with restart or shutdown and time down, and shade the shutdown
+* Change the log page to show the newest 1000 lines of the log file, not 500
+* Change log a FlareSolverr failure and the Emby setting warning once, not at each try or check
+* Change create missing show directory with make_path during post-processing
+* Change keep the AniDB session file in the cache folder instead of the sickgear.py folder
+* Fix file of an anime show is ignored where its name has the show year, a season and episode, and HD or SD quality
+* Fix database upgrade fails when a column that it adds exists
+* Fix bundled modules loaded twice under two names, e.g. a TV info source did not handle a skipped connection
+* Fix view log page fails when the number of lines to show is given in its url
+* Fix a field turns light in the dark theme when the browser fills it, e.g. from a picked earlier search
+* Fix a change of theme changes the height of table rows, light theme checkboxes and search boxes now match dark
+* Fix popups are not shown when the browser does not allow desktop notifications, they now show on the page
+* Fix backlog warns no provider has backlog searching when a torrent provider has scheduled backlog off
+* Fix a script error on Config/Search from a folder browser set up for a field that is not on that page
+* Fix a provider uid learnt at login is emptied by a save of the providers page, when the page has no uid field for it
+* .
+
+
+### 3.36.22 (2026-11-26 22:45:00 UTC)
+
+* Fix a provider logs in to its site again before each fetch, its login check cleared the login it had made
+* Fix a view of the providers page logs in to a provider site, only to show a link or a token check in a tip
+* .
+
+
+### 3.36.21 (2026-11-26 21:40:00 UTC)
+
+* Fix a key that a provider gets from its site shows in the log, e.g. an auth key or passkey in an address
+* .
+
+
+### 3.36.20 (2026-11-26 18:05:00 UTC)
+
+* Fix a newznab provider that gives an error on the maxage value, search it without that parameter
+* Fix a changed Cookies setting of a provider is not used until a restart, the cookies of an earlier fetch were sent
+* Fix a recent search skips a provider for a while after its login setting is changed, e.g. a new cookie
+* .
+
+
+### 3.36.19 (2026-11-26 09:30:00 UTC)
+
+Fix EZTV search finds no results for a show whose IMDb id has a leading zero
+Fix EZTV recent and Propers search fail with an error, as they are made with no show ids
+Fix EZTV fetches the same pages more than once in a search and lists each release more than once
+Fix SnowFL finds no results since its site changed the script that a search key is read from
+Fix TorLock finds no results since its site changed the table of results, and leave out its advert rows
+Fix a torrent is ignored when a site advert is before the release name inside it, e.g. "www.site.org - "
+Fix a search gives up on an episode when its best torrent is bad, it now tries the next best result
+Fix a magnet snatch fails when the provider site is down, as a magnet link needs no provider site to save it
+Change get a torrent for a magnet from itorrents.net, the new home of itorrents.org
+Remove dead mirrors from The Pirate Bay, LimeTorrents and TorLock
+Fix a provider keeps trying a remembered site that is no longer in its list of sites
+Fix a private provider that stopped working since its site changed its login and search
+Fix release names from a private provider that SickGear could not match, e.g. a date as "Nov 25 2026" or "S05E06-10"
+Fix Milkie recent search stops with an error when its site sends a login reply that is not the expected data
+Fix Nebulance, SpeedApp and SpeedCD stop with an error on a login reply that is not the expected data
+* .
+
+
+### 3.36.18 (2026-11-25 14:30:00 UTC)
+
+* Fix TorrentDay finds no results since its search page changed the table of results
+* .
+
+
+### 3.36.17 (2026-11-24 01:50:00 UTC)
+
+* Add SearchNZB usenet provider
+* Remove NinjaCentral provider
+* .
+
+
+### 3.36.16 (2026-11-21 15:10:00 UTC)
+
+* Fix restart returns the browser to the port that SickGear listens on, not the one it used, e.g. a docker mapped port
+* .
+
+
+### 3.36.15 (2026-11-21 08:20:00 UTC)
+
+* Update certifi 2026.10.23 to 2026.11.20
+* .
+
+
+### 3.36.14 (2026-11-20 16:05:00 UTC)
+
+* Fix arrow keys do not scroll a page of show cards until its Filters dialog has been opened and closed
+* .
+
+
+### 3.36.13 (2026-11-19 09:59:00 UTC)
+
+* Fix a show update writes every episode to the DB even when no episode data has changed
+* Fix an episode with a metadata file or thumbnail is written to the DB again at its first file check after a load
+* Fix daily show update writes the metadata files of every unchanged show again, each day
+* Fix media file is left open after its quality is read from a file that gives no metadata, e.g. some ts files
+* Fix shutdown and restart can wait without end for the AniDB connection after a failed AniDB command
+* Fix wrong country flag in show search results where a source gives a two letter origin country, e.g. Trakt
+* Fix flag is not found for a three letter country code that is not lower case
+* Fix file date stamping of a never aired episode tries to set year 1 and logs a warning at each show refresh
+* Fix wrong reason in the log when the modify date of a media file cannot be set, e.g. a read-only file
+* .
+
+
+### 3.36.12 (2026-11-16 19:27:00 UTC)
+
+* Fix the scene release check at predb, its api moved to api.predb.net, a nuke now rejects a release that srrdb lists
+* .
+
+
+### 3.36.11 (2026-11-16 13:18:00 UTC)
+
+* Fix file info tip of the quality label on display show is lost when the page sees a search finish before its queue item ends
+* .
+
+
+### 3.36.10 (2026-11-16 04:17:00 UTC)
+
+* Fix file info tip of the quality label on display show is removed when an episode search finishes
+* Fix status text on display show differs from a page load when an episode search finishes
+* Fix missing image icon over the episode search icon, and the icon after a search ends
+* Fix row colour of an archived episode on display show during and after an episode search
+* Fix scene numbering option is never shown on add show for a show with a XEM map
+* Fix subtitles option is not saved by "Save as defaults" on add show
+* Fix a quality preset is saved as Custom by "Save as defaults" on add show
+* Fix a cfscrape log message turns on console output of all log messages, e.g. in tests
+* .
+
+
+### 3.36.9 (2026-11-09 17:10:00 UTC)
+
+* Fix flag images in certain environments, e.g. docker builds
+* Change update fallback zoneinfo to 2026f
+* Change support for Python is now 3.15.2 - 3.11.0
+* Change update actions/setup-python@v6.2.0 to actions/setup-python@v7
+* Change add cache dir to imdb_api to address user shared /tmp on Linux
+* Fix providers behind Cloudflare returning no results
+* Fix proxied requests failing on cookies of another domain
+* Update certifi 2026.07.22 to 2026.10.23
+* .
+
+
+### 3.36.8 (2026-09-30 14:30:00 UTC)
+
+* Remove omgwtfnzbs legacy API usenet provider
+* .
+
+
+### 3.36.7 (2026-09-26 21:00:00 UTC)
+
+* Change remove tornado -> asyncio -> AnyThreadEventLoopPolicy (asyncio policy api is removed in Python 3.16)
+* Change replace deprecated codecs.open in logger
+* Change remove unneeded created event loop
+* .
+
+
+### 3.36.6 (2026-09-11 00:50:00 UTC)
+
+* Change revert remove no longer used tornado -> asyncio -> AnyThreadEventLoopPolicy
+* .
+
+### 3.36.5 (2026-09-09 15:12:00 UTC)
+
+* Change start warning Python 3.10 is eol and will be deprecated, recommend upgrade to 3.15, 3.14, 3.13, 3.12, or 3.11
+* Change remove no longer used tornado -> asyncio -> AnyThreadEventLoopPolicy
+* .
+
+
+### 3.36.4 (2026-09-09 10:40:00 UTC)
+
+* Fix sort by column "Next Ep" on the view from menu "Shows" -> "Show List" where Layout is set to "Simple"
+* .
+
+
+### 3.36.3 (2026-09-07 14:55:00 UTC)
+
+* Fix Emby watched files
+* .
+
+
+### 3.36.2 (2026-09-01 23:25:00 UTC)
+
+* Change ensure ssl verify is enabled for trusted certification endpoints, that's GitHub and Gitlab
+* .
+
+
+### 3.36.1 (2026-08-24 19:45:00 UTC)
+
+* Fix improve db query for request limits (from history and tv_shows)
+* Change verify that create_dummy_image only creates dummy files in image cache dir
+* Fix Github broke issue_template
+* .
+
+
+### 3.36.0 (2026-08-08 23:40:00 UTC)
+
+* Change update actions and optimise unittest
+* Update actions/checkout@v6.0.2 to actions/checkout@v7
+* Update apprise 1.9.9 (4639799) to 1.11.0 (158c4e1)
+* Update Beautiful Soup 4.14.3 (55f655f) → 4.15.0 (9cb49d6)
+* Update certifi 2026.02.25 to 2026.07.22
+* Update chardet packages 7.3.0 (00667a4) to 7.4.1 (9079efc)
+* Update filelock 3.20.1 (377f622) to 3.29.0 (469b47f)
+* Update idna library 3.11 (ad949ee) to 3.18 (f39ea90)
+* Update imdbpie 5.6.5 (f8ed7a0) to 5.7.0 (2eff17c)
+* Update packaging 26.0 (3b77a26) to 26.2 (84a87ee)
+* Update Rarfile 4.2 (db1df33) to 4.4 (d626470)
+* Update Requests library 2.33.0 (bc04dfd) to 2.34.2 (6e83187)
+* Update browser_ua from user-agents 2.1.38 (a78437e)
+* Update SimpleJSON 3.20.2 (10e5aaf) to 4.0.0 (1608c05)
+* Update soupsieve 2.8.3 (5aedc41) to 2.9.2 (78661a6)
+* Update Tornado Web Server 6.5.5 (7d64650) to 6.5.8 (a55abe3)
+* Update typing-extensions 4.15.0 (2638b86) to 4.16.0 (f29cd28)
+* Update tmdbsimple 2.9.2 (0b3359f) to 2.9.6 (e17ec76)
+* Update urllib3 2.6.3 (0248277) to 2.7.0 (9a950b9)
+* Update zoneinfo 2025c to 2026b (fallback)
+* Change add some missing network logos
+* Fix parsing same named show with different appended years
+* Fix tvdb_api_v4 pagination
+* Fix browsing IMDb cards where there is no year fetched
+* Change close DBConnection connection when object is destroyed
+* Change add "NA" as potential non-named episode name
+* Fix potential race condition between SHOWMAPSUPDATE and STARTUP-FORCE-SHOW-UPDATE tasks
+* Fix issue with alt.json cache file handling
+* Change EZTV provider to support for their beta API
+* Change add top rated, new shows, new season, coming soon to menu Shows -> IMDb
+* Change Add IMDb to "Other shows" inside view-show/person
+* Change persons view move "Other shows" to near the top of the person view for improved usability
+* Change add cast link to IMDb Person Browse Shows
+* Change add renamable persistent filter profiles to most Browse Shows views
+* Change add "Country" filter to menu Shows -> TVDb
+* Change add "Genre", "Country", "Language", "Networks" filters to Shows -> TVmaze
+* Change add "Genre", "Country", filters to Shows -> TMDB
+* Change add "Genre", "Country", "Language", "Content Rating", "Networks" , filters to Shows -> Trakt
+* Change add "Genre", "Country", "Language", "Content Rating" filters to Shows -> IMDb
+* Change add "Genre" filter to Shows -> Metacritic
+* Change add "Genre" and "Networks" filters to Shows -> Next Episode
+* Change add "Networks" filter to Shows -> TV Calendar
+* Change add include, exclude, deselect under a [filters] button to show and person card views
+* Change add favorite actors to Shows -> IMDb
+* Change append death symbol to IMDb age where applicable
+* Change flags to improved svg format
+* Change improve legibility of all inputs on dark theme
+* Change use browser dark mode for checkbox and radio inputs
+* Change make main menus height dynamic to window height
+* Fix data parsing in tv show search
+* Change remove redundant HEAD markup throughout all templates
+* Change view-show, reorder submenu items and migrate Javascript to Python to remove button display lag
+* Change view-show, add "Pause/Unpause" to submenu
+* Change view-show, move "Hide/Unhide specials" to submenu
+* Change view-show, add hover color to 'Edit' and 'Remove' submenu buttons
+* Change view-show, cleanup JavaScript
+* Change view-show, shorten label "Change show:" to "View:"
+* Change view-show, explicitly display counts of episodes and specials in overview
+* Change view-show, colorise the Qualities to be consistent with the quality colors used throughout the app
+* Change view-show, rename key item "Low Quality" to "Upgradable" and hide it when upgrades are not used
+* Change highlight menu item of current viewed page
+* Change move menu item "About" from "Config" to "Tools" menu
+* Change add lamp under "Config" menu to toggle light or dark theme
+* Change hover color of 'Logout', 'Restart' and 'Shutdown' menu items
+* Change ensure alert banners don't overlap submenus on view-show
+* Change remove trailing slash in void elements (img, br, hr, input, etc.) as not needed in HTML5
+* Change remaining submenus from partial JS to full Python to remove button display lag
+* Change move "About" page from /config/about to root /about
+* Fix hide the media process config button on the submenu of the media process config page
+* Change begin PageTemplate variable migration (let new variables populate for a while)
+* Change the deprecated browser reload with a modern equivalent
+* Update jquery confirm 1.x to 2.7.0
+* Change the confirmations logic to the new library
+* Change reword text of remove show dialog
+* Change color headings of 'Logout', 'Restart', 'Shutdown' and show 'Remove' confirmation dialogs
+* Change add confirmation dialog to 'Clear errors' button on 'View Errors' page
+* Change refactor some CSS to improve browser processing time
+* Change migrate Bulk Change, Edit Show, Manage Show Tasks, and Config pages to the new confirmation dialog
+* Add "More Gear" button to some config pages to simplify view of settings
+* Change tweak About page
+* Change py2 strings to py3 f-strings and make use of quoted string types consistent
+* Change add db connection context manager to ensure connections are closed properly
+* Fix gaps in package version collection on some Python installations that cause some package updates to be missed
+* Fix db issue during Plex notification updates
+* Change ignore scanning of Plex extras
+* Change replace py2 compatible iterkeys, itervalues, iteritems with faster py3 compatible calls to keys, values, items
+* Change disable fetching and display of episode list for credits if USE_IMDB is disabled at general/interface settings
+* Change add tool tip to link for IMDb credits on browse IMDb person
+* Fix display of browse TVC filter "returning"
+* Add alternative newznab category naming (nzbnest)
+* Change remove Trakt recommended/watchlist
+* Change remove deprecated Gitter notifier
+* Remove Blutopia, MoreThan, and nCore torrent provider
+* .
+
+
+### 3.35.11 (2026-08-08 03:20:00 UTC)
+
+* Change add support for Python 3.14.7 and 3.13.15
+* .
+
+
+### 3.35.10 (2026-07-18 19:40:00 UTC)
+
+* Change improve security of extracting tar source updates
+* .
+
+
+### 3.35.9 (2026-07-02 17:00:00 UTC)
+
+* Update UnRar x64 for Windows 7.22 to 7.23
+* .
+
+
+### 3.35.8 (2026-06-10 22:25:00 UTC)
+
+* Change add support for Python 3.14.6, 3.13.14
+* .
+
+
+### 3.35.7 (2026-05-19 20:00:00 UTC)
+
+* Add support for qBittorrent WebAPI 2.14.0 (qB > 5.1.4)
+* .
+
+
+### 3.35.6 (2026-05-18 19:15:00 UTC)
+
+* Update UnRar x64 for Windows 7.21 to 7.22
+* .
+
+
+### 3.35.5 (2026-05-10 20:25:00 UTC)
+
+* Change add support for Python 3.14.5
+* .
+
+
+### 3.35.4 (2026-04-30 00:25:00 UTC)
+
+* Update UnRar x64 for Windows 7.20 to 7.21
+* .
+
+
+### 3.35.3 (2026-04-24 18:20:00 UTC)
+
+* Fix browse Metacritic cards to new Metacritic layout
+* Fix episode KeyError with mismatch Aired to DVD Order from TheTVDb API when updating show info
+* .
+
+
+### 3.35.2 (2026-04-09 11:00:00 UTC)
+
+* Change add support for Python 3.14.4, 3.13.13
+* .
+
+
+### 3.35.1 (2026-03-26 23:10:00 UTC)
+
+* Fix TVDb API to prioritise what is used for the main show name
+* .
+
+
+### 3.35.0 (2026-03-25 19:25:00 UTC)
+
+* Change add support for Python 3.14 and add to unittest matrix
+* Update apprise 1.9.2 (a2a2216) to 1.9.9 (4639799)
+* Update attr 25.3.0 (ca3fb0e) to 26.1.0 (7bfc49e)
+* Update Beautiful Soup 4.13.4 (9752e85) to 4.14.3 (55f655f)
+* Update certifi 2025.08.03 to 2026.02.25
+* Update chardet packages 5.3.0dev0 (8e8dfcd) to 7.3.0 (00667a4)
+* Update feedparser 6.0.11 (89fde03) to 6.0.12 (5d2578b)
+* Update hachoir 3.3.0 (48b478f) to 3.3.0 (b1c8b57)
+* Update idna library 3.10 (729225d) to 3.11 (ad949ee)
+* Update langcodes 3.5.0 (ed97477) to 3.5.1 (4701cd3)
+* Update language-data 1.3.0 (40fc5c9) to 1.4.0 (3231025)
+* Update packaging 25.0 (f585376) to 26.0 (3b77a26)
+* Update Requests library 2.32.4 (131e506) to 2.33.0 (bc04dfd)
+* Update Send2Trash 1.8.3 (91d0698) to 2.1.0 (ad0f2af)
+* Update SimpleJSON 3.19.3 (6932004) to 3.20.2 (10e5aaf)
+* Update soupsieve 2.7.0 (a616022) to 2.8.3 (5aedc41)
+* Update Tornado Web Server 6.5.2 (f01a7b0) to 6.5.5 (7d64650)
+* Update typing-extensions 4.14.0 (59d2c20) to 4.15.0 (2638b86)
+* Update urllib3 2.5.0 (98a60f9) to 2.6.3 (0248277)
+* Update zoneinfo 2025a to 2025c (fallback)
+* Change improve Proper and Series name search for Newznab provider type
+* Fix id parsing in specific cases on newznab providers
+* Fix torrent_parser is actually 0.4.1 (23b9e11)
+* Fix fetching of Shows IMDb Cards
+* Change search 4k and x265 categories to TDay provider
+* Change some general code cleanups
+* .
+
+
+### 3.34.13 (2026-03-09 14:10:00 UTC)
+
+* Fix handling/detection of show not found in TMDB API
+* .
+
+
+### 3.34.12 (2026-03-03 22:40:00 UTC)
+
+* Change update fallback zoneinfo to 2026a
+* Change correct logic in failed_history db_action for select actions with no result
+* .
+
+
+### 3.34.11 (2026-02-07 02:00:00 UTC)
+
+* Update UnRar x64 for Windows 7.13 to 7.20
+* Change on macOS, replace bsdtar failing to unpack password RARs, with UnRAR in the path
+* .
+
+
+### 3.34.10 (2026-02-03 14:55:00 UTC)
+
+* Change add support for Python 3.14.3, 3.13.12
+* .
+
+
+### 3.34.9 (2026-01-01 18:55:00 UTC)
+
+* Fix api endpoint to add new shows
+* .
+
+
+### 3.34.8 (2025-12-24 23:10:00 UTC)
+
+* Fix importing Trakt data
+* .
+
+
+### 3.34.7 (2025-12-18 18:00:00 UTC)
+
+* Update filelock 3.19.0 (0c54837) to 3.20.1 (377f622) fixes TOCTOU symlink vulnerability in lock file creation
+* .
+
+
+### 3.34.6 (2025-12-08 00:30:00 UTC)
+
+* Change add support for Python 3.14.2, 3.13.11
+* .
+
+
+### 3.34.5 (2025-11-10 16:00:00 UTC)
+
+* Fix package upgrades breaking due to package case renames
+* .
+
+
+### 3.34.4 (2025-10-11 22:40:00 UTC)
+
+* Change increase minimum auto upgrade version to Python 3.10.0 so that 3.9 installs no longer upgrade
+* .
+
+
+### 3.34.3 (2025-10-11 21:50:00 UTC)
+
+* Change add support for Python 3.14.0
+* Change remove support for Python 3.9 (Supporting Python; 3.10, 3.11, 3.12, 3.13, and 3.14)
+* .
+
+
+### 3.34.2 (2025-08-22 17:45:00 UTC)
+
+* Change warn that minimum supported Python is version 3.10. Support for 3.9 will be removed when Python 3.14 is added
+* .
+
+
+### 3.34.1 (2025-08-14 23:05:00 UTC)
+
+* Change add support for Python 3.13.7
+* .
+
+
+### 3.34.0 (2025-08-14 00:10:00 UTC)
+
+* Update apprise 1.8.0 (81caf92) to 1.9.2 (a2a2216)
+* Update attr 23.2.0 (b393d79) to 25.3.0 (ca3fb0e)
+* Update Beautiful Soup 4.12.3 (7fb5175) to 4.13.4 (9752e85)
+* Update CacheControl 0.14.0 (e2be0c2) to 0.14.3 (116113c)
+* Update certifi 2024.08.30 to 2025.08.03
+* Update chardet packages 5.1.0 (8087f00) to 5.3.0dev0 (8e8dfcd)
+* Update feedparser 6.0.11 (efcb89b) to 6.0.11 (89fde03)
+* Update filelock 3.15.4 (9a979df) to 3.19.0 (0c54837)
+* Update hachoir 3.2.0 (38d759f) to 3.3.0 (48b478f)
+* Update idna library 3.7 (1d365e1) to 3.10 (729225d)
+* Update langcodes 3.3.0 to 3.5.0
+* Update language-data 1.1 to 1.3
+* Update Msgpack 1.0.6 (e1d3d5d) to 1.1.1 (42f056f)
+* Update deprecated pkg_resources 24.0 to Packaging 25.0 (f585376)
+* Update profilehooks module 1.13.0.dev0 (99f8a31) to 1.13.1.dev0 (824fcd4) 
+* Update pytz 2024.1/2024a (3680953) to 2024.2/2024b (3944f75)
+* Update Requests library 2.32.3 (0e322af) to 2.32.4 (131e506)
+* Update SimpleJSON 3.19.1 (aeb63ee) to 3.19.3 (6932004)
+* Update Six compatibility library 1.16.0 (b620447) to 1.17.0 (4a765bf)
+* Update soupsieve 2.5.0 (dc71495) to 2.7.0 (a616022)
+* Update thefuzz 0.21.0 (0b49e4a) to 0.22.1 (1ba86f3)
+* Update tmdbsimple 2.9.1 (9da400a) to 2.9.2 (0b3359f)
+* Update Tornado Web Server 6.4.2 (27b3252) to 6.5.2 (f01a7b0)
+* Update unidecode module 1.3.8 (dfe397d) to 1.4.0 (8d83b7c)
+* Update urllib3 2.2.2 (27e2a5c) to 2.5.0 (98a60f9)
+* Change add typing-extensions 4.14.0 (59d2c20) for BSoup
+* Change chardet to permit Requests import
+* Remove notifier Boxcar2
+* Change incorrect case of recommended RapidFuzz
+* Change improve success rate of Flaresolver requests
+* Add "Last Episode" to "Sort By" on the "Poster" layout in the "Show List" view
+* Fix Python 3.14 compatibility issues
+* .
+
+
+### 3.33.15 (2025-08-12 15:45:00 UTC)
+
+* Update UnRar x64 for Windows 7.12 to 7.13
+* .
+
+
+### 3.33.14 (2025-08-11 19:25:00 UTC)
+
+* Change add support for Python 3.13.6
+* .
+
+
+### 3.33.13 (2025-08-11 19:20:00 UTC)
+
+* Change add support to autoProcessTV for Python 3.13.5, 3.13.4, 3.9.23
+* .
+
+
+### 3.33.12 (2025-07-15 17:25:00 UTC)
+
+* Remove RevolutionTT torrent provider
+* .
+
+
+### 3.33.11 (2025-06-26 11:15:00 UTC)
+
+* Update UnRar x64 for Windows 7.10 to 7.12
+* .
+
+
+### 3.33.10 (2025-06-19 19:50:00 UTC)
+
+* Change add support for Python 3.13.5, 3.13.4, 3.9.23
+* .
+
+
+### 3.33.9 (2025-05-20 16:45:00 UTC)
+
+* Change add support for Python 3.13.3, 3.12.9, 3.11.9 (Win), 3.10.17, 3.9.22
+* .
+
+
+### 3.33.8 (2025-05-16 14:30:00 UTC)
+
+* Fix port of onTXComplete.sh parsing spaces in pathname parameters on Linux
+* .
+
+
+### 3.33.7 (2025-03-27 01:30:00 UTC)
+
+* Remove MagnetDL torrent provider
+* .
+
+
+### 3.33.6 (2025-03-15 03:25:00 UTC)
+
+* Change improve security by sanitising input requests (thanks to xbow for reports)
+* .
+
+
+### 3.33.5 (2025-03-14 04:25:00 UTC)
+
+* Change limit get_image to only intended API direct calls
+* Change filter private methods and non method attrs to improve security
+* Fix don't use provider failure counter for caps (they can fail for different reasons)
+* Change add cast limit of 30 main actors to all data sources
+* .
+
+
+### 3.33.4 (2025-02-21 11:20:00 UTC)
+
+* Update UnRar x64 for Windows 7.01 to 7.1.0
+* Change update an nzb provider logo
+* .
+
+
+### 3.33.3 (2025-02-18 04:50:00 UTC)
+
+* Change add TraktFreemiumLimit exception for collection endpoint
+* Change revert hotfix 3.33.1 in release 3.33.2
+* Change add support for Python 3.13.2, 3.12.9
+* Change ensure autoprocess is run with a compatible Python version else exit
+* .
+
+
+### 3.33.2 (2025-01-20 14:50:00 UTC)
+
+* Fix revert 3.33.1 due to renamed case of module causing trouble
+* .
+
+
+### 3.33.1 (2025-01-20 14:50:00 UTC)
+
+* Fix incorrect case of recommended RapidFuzz
+* .
+
+
+### 3.33.0 (2025-01-20 00:20:00 UTC)
+
+* Update certifi 2024.06.02 to 2024.08.30
+* Update filelock 3.14.0 (8556141) to 3.15.4 (9a979df)
+* Update package resource API 68.2.2 (8ad627d) to 70.1.1 (222ebf9)
+* Update Tornado Web Server 6.4.1 (2a0e1d1) to 6.4.2 (27b3252)
+* Update urllib3 2.2.1 (54d6edf) to 2.2.2 (27e2a5c)
+* Change add TheTVDb v4 support
+* Add menu Shows/"TVDb Cards"
+* Add a persons available socials (Youtube, LinkedIn, Reddit, Fansite, TikTok, Wikidata)
+* Change increase viewable history menu items from 13 to 15
+* Change add parsing of 2160p releases that don't have a source tag
+* Change twitter.com to x.com and Twitter to X (Twitter) branding
+* Fix credits in Kodi episode nfo writer
+* .
+
+
+### 3.32.21 (2025-01-19 23:50:00 UTC)
+
+* Change update fallback zoneinfo to 2025a
+* .
+
+
+### 3.32.20 (2025-01-16 16:10:00 UTC)
+
+* Fix another Newznab save
+* .
+
+
+### 3.32.19 (2025-01-16 16:00:00 UTC)
+
+* Fix another Newznab save
+* .
+
+
+### 3.32.18 (2025-01-16 15:45:00 UTC)
+
+* Fix Newznab save
+* .
+
+
+### 3.32.17 (2025-01-16 14:50:00 UTC)
+
+* Change improve slash sanitisation for url in Newnab provider
+* .
+
+
+### 3.32.16 (2025-01-16 14:20:00 UTC)
+
+* Change ensure no double slash // in an url
+* .
+
+
+### 3.32.15 (2025-01-15 04:15:00 UTC)
+
+* Fix support a Newznab download link that deviates from the standard format
+* .
+
+
+### 3.32.14 (2024-12-19 01:45:00 UTC)
+
+* Change validate get_image path
+* Change remove Python 3.8 and add Python 3.13 to Gitlab and Github CI tests
+* .
+
+
+### 3.32.13 (2024-12-11 02:15:00 UTC)
+
+* Fix ignore empty SEASON_RESULT entries
+* Change add support for Python 3.9.21, 3.10.16, 3.11.11, 3.12.8
+* .
+
+
+### 3.32.12 (2024-11-29 19:20:00 UTC)
+
+* Fix split_result to return a list in the case of an internal exception
+* .
+
+
+### 3.32.11 (2024-11-26 20:15:00 UTC)
+
+* Fix nzbSplitter needs to use binary data for xml parser
+* .
+
+
+### 3.32.10 (2024-10-07 01:10:00 UTC)
+
+* Fix IndentationError, pt2/2
+* .
+
+
+### 3.32.9 (2024-10-07 00:45:00 UTC)
+
+* Fix restart issue
+* .
+
+
+### 3.32.8 (2024-10-07 00:30:00 UTC)
+
+* Change min required Python version to 3.9 
+* Change add support for Python 3.9.20, 3.10.15, 3.11.10, 3.12.7
+* Change update fallback zoneinfo to 2024b
+* Change improve config.ini save failure messages
+* Change add '-f' to copy_file command for 'posix' systems
+* Fix Fanart.tv and CF data fetch
+* Fix TVC images
+* Change add '.avif' extensions as valid image type (used by tvc cards)
+* Change hide lazy load animation when loading fails (unsupported image format)
+* .
+
+
+### 3.32.7 (2024-08-13 11:30:00 UTC)
+
+* Change to prevent saving config.ini before it's fully loaded
+* Change login form to be more password manager friendly
+* .
+
+
+### 3.32.6 (2024-08-12 17:10:00 UTC)
+
+* Fix saving config.ini after restart and startup
+* .
+
+
+### 3.32.5 (2024-08-12 00:15:00 UTC)
+
+* Fix to create initial config.ini when one doesn't exist
+* .
+
+
+### 3.32.4 (2024-08-10 11:40:00 UTC)
+
+* Change person cards to not display "eps" when number of eps is unknown
+* Fix wrong added death dates
+* Fix parsing changes to IMDb bio
+* Change improve efficiency when saving config.ini
+* Change improve efficiency when saving viewshow glide
+* Change allow Python 3.12.5
+* .
+
+
+### 3.32.3 (2024-06-26 18:10:00 UTC)
+
+* Fix votes on shows/IMDb cards
+* Fix ratings on shows/TMDB cards
+* Fix TVmaze parser
+* .
+
+
+### 3.32.2 (2024-06-26 07:20:00 UTC)
+
+* Fix systemd linefeed typo
+* .
+
+
+### 3.32.1 (2024-06-26 01:15:00 UTC)
+
+* Fix update tvinfo test data
+* Fix type of self.plays_self
+* .
+
+
+### 3.32.0 (2024-06-25 21:15:00 UTC)
+
+* Update apprise 1.6.0 (0c0d5da) to 1.8.0 (81caf92)
+* Update attr 23.1.0 (67e4ff2) to 23.2.0 (b393d79)
+* Update Beautiful Soup 4.12.2 (30c58a1) to 4.12.3 (7fb5175)
+* Update CacheControl 0.13.1 (783a338) to 0.14.0 (e2be0c2)
+* Update certifi 2024.02.02 to 2024.06.02
+* Update dateutil 2.8.2 (296d419) to 2.9.0.post0 (0353b78)
+* Update diskcache 5.6.3 (323787f) to 5.6.3 (ebfa37c)
+* Update feedparser 6.0.10 (9865dec) to 6.0.11 (efcb89b)
+* Update filelock 3.12.4 (c1163ae) to 3.14.0 (8556141)
+* Update idna library 3.4 (cab054c) to 3.7 (1d365e1)
+* Update imdbpie 5.6.4 (f695e87) to 5.6.5 (f8ed7a0)
+* Update package resource API 68.1.2 (1ef36f2) to 68.2.2 (8ad627d)
+* Update profilehooks module 1.12.1 (c3fc078) to 1.13.0.dev0 (99f8a31)
+* Update pytz 2023.3/2023c (488d3eb) to 2024.1/2024a (3680953)
+* Update Rarfile 4.1a1 (8a72967) to 4.2 (db1df33)
+* Update Requests library 2.31.0 (8812812) to 2.32.3 (0e322af)
+* Update Send2Trash 1.5.0 (66afce7) to 1.8.3 (91d0698)
+* Update Tornado Web Server 6.4 (b3f2a4b) to 6.4.1 (2a0e1d1)
+* Update unidecode module 1.3.6 (4141992) to 1.3.8 (dfe397d)
+* Update urllib3 2.0.7 (56f01e0) to 2.2.1 (54d6edf)
+* Change growl notifier location for Apprise update refactor
+* Change systemd remove py2 and add basic hardening options
+* Change alphabetically sort list at edit show/Exclude global ignore/require words
+* Add search on TVmaze, TMDb, or Trakt for other shows with the actor that is viewed on Person page
+* .
+
+
+### 3.31.2 (2024-06-23 18:20:00 UTC)
+
+* Fix parsing show names that contain the word "parts" by making parser more restrictive
+* .
+
+
+### 3.31.1 (2024-06-14 01:00:00 UTC)
+
+* Change allow Python 3.12.4
+* .
+
+
+### 3.31.0 (2024-06-05 08:00:00 UTC)
+
+* Update Apprise 1.3.0 (6458ab0) to 1.6.0 (0c0d5da)
+* Update attr 22.2.0 (683d056) to 23.1.0 (67e4ff2)
+* Update Beautiful Soup 4.12.2 to 4.12.2 (30c58a1)
+* Update dateutil 2.8.2 (28da62d) to 2.8.2 (296d419)
+* Update diskcache 5.6.1 (4d30686) to 5.6.3 (323787f)
+* Update hachoir 3.1.2 (f739b43) to 3.2.0 (38d759f)
+* Update Pytvmaze library 2.0.8 (81888a5) to 2.0.8 (b451391)
+* Update pytz 2022.7.1/2022g (d38ff47) to 2023.3/2023c (488d3eb)
+* Update Rarfile 4.1a1 (8a72967) to 4.1 (c9140d8)
+* Update soupsieve 2.4.1 (2e66beb) to 2.5.0 (dc71495)
+* Update thefuzz 0.19.0 (c2cd4f4) to 0.21.0 (0b49e4a)
+* Update Tornado Web Server 6.3.3 (e4d6984) to 6.4 (b3f2a4b)
+* Update urllib3 2.0.5 (d9f85a7) to 2.0.7 (56f01e0)
+* Add support for Brotli compression
+* Add ignore Plex extras
+* Fix apply filters to multiple episode releases
+* Add use multi episode result as fallback if it's better quality or has an episode that does not have a single ep result
+* .
+
+
+### 3.30.20 (2024-05-25 09:35:00 UTC)
+
+* Fix FST provider exception raised when no title
+* Update UnRar x64 for Windows 7.00 to 7.0.1
+* Change improve handling of invalid person id for get_person in Trakt indexer
+* Changes for py3.13 compatibility
+* .
+
+
+### 3.30.19 (2024-05-17 23:40:00 UTC)
+
+* Fix exclude lxml versions 5.2.0 and 5.2.1 on non Windows because of CPU requirements creating core dump failure
+* .
+
+
+### 3.30.18 (2024-04-24 23:55:00 UTC)
+
+* Change allow Python 3.12.3
+* .
+
+
+### 3.30.17 (2024-04-01 17:55:00 UTC)
+
+* Change restrict lxml to < 5.2.0 on non-windows OS's
+* .
+
+
+### 3.30.16 (2024-03-24 19:30:00 UTC)
+
+* Fix external site links that used a deprecated config/general/advanced/"Anonymous redirect"
+* Change enable legacy double quote support for SQLite when using Python 3.12+
+* .
+
+
+### 3.30.15 (2024-03-20 01:55:00 UTC)
+
+* Change allow Python 3.10.14, 3.9.19, and 3.8.19
+* .
+
+
+### 3.30.14 (2024-03-16 23:20:00 UTC)
+
+* Update certifi 2023.07.22 to 2024.02.02
+* Fix properly handle an error condition during process tv
+* .
+
+
+### 3.30.13 (2024-03-03 23:30:00 UTC)
+
+* Fix Shows/"Next Episode Cards" change to Trending
+* Fix unnecessary conversion of datetime object into str and back
+* .
+
+
+### 3.30.12 (2024-03-03 22:30:00 UTC)
+
+* Fix menu Shows/"Next Episode Cards"
+* .
+
+
+### 3.30.11 (2024-02-29 01:20:00 UTC)
+
+* Update UnRar x64 for Windows 6.24 to 7.00
+* .
+
+
+### 3.30.10 (2024-02-13 11:00:00 UTC)
+
+* Change prevent git update issue
+* .
+
+
+### 3.30.9 (2024-02-07 23:10:00 UTC)
+
+* Change allow Python 3.12.2
+* .
+
+
+### 3.30.8 (2024-02-01 23:30:00 UTC)
+
+* Change update fallback zoneinfo to 2024a
+* Change reduce mem used by cast/person credits with main show info from TVmaze
+* Fix mock data for CI tests
+* .
+
+
+### 3.30.7 (2024-01-10 14:20:00 UTC)
+
+* Fix limit loaded cast (max 30) and crew (max 5) from TVmaze API
+* .
+
+
+### 3.30.6 (2024-01-02 11:05:00 UTC)
+
+* Fix Shows IMDb cards to new layout at IMDb
+* Change update fallback zoneinfo to 2023d
+* Change add Python 3.12 to the unit tests
+* .
+
+
+### 3.30.5 (2023-12-10 05:00:00 UTC)
+
+* Change allow Python 3.12.1
+* Change improve Emby status check
+* .
+
+
+### 3.30.4 (2023-10-12 11:50:00 UTC)
+
+* Add metadata source attribution in footer
+* .
+
+
+### 3.30.3 (2023-10-10 07:30:00 UTC)
+
+* Change bad anon redirect service for an open source service
+* .
+
+
+### 3.30.2 (2023-10-08 02:00:00 UTC)
+
+* Update UnRar x64 for Windows 6.23 to 6.24
+* .
+
+
+### 3.30.1 (2023-10-02 22:50:00 UTC)
+
+* Change allow Python 3.12.0 and 3.11.6
+* .
+
+
+### 3.30.0 (2023-09-23 17:20:00 UTC)
+
+* Update Beautiful Soup 4.11.1 (r642) to 4.12.2
+* Update certifi 2023.05.07 to 2023.07.22
+* Update CacheControl 0.12.11 (c05ef9e) to 0.13.1 (783a338)
+* Update feedparser 6.0.10 (859ac57) to 6.0.10 (9865dec)
+* Update filelock 3.12.0 (b4713c9) to 3.12.4 (c1163ae)
+* Update idna library 3.4 (37c7d9b) to 3.4 (cab054c)
+* Update Msgpack 1.0.5 (0516c2c) to 1.0.6 (e1d3d5d)
+* Update package resource API 67.5.1 (f51eccd) to 68.1.2 (1ef36f2)
+* Update Requests library 2.29.0 (87d63de) to 2.31.0 (8812812)
+* Update soupsieve 2.3.2.post1 (792d566) to 2.4.1 (2e66beb)
+* Update Tornado Web Server 6.3.2 (e3aa6c5) to 6.3.3 (e4d6984)
+* Update urllib3 1.26.15 (25cca389) to 2.0.5 (d9f85a7)
+* Add thefuzz 0.19.0 (c2cd4f4) as a replacement with fallback to fuzzywuzzy 0.18.0 (2188520)
+* Fix regex that was not using py312 notation
+* Change sort backlog and manual segment search results episode number
+* Change sort episodes when set to wanted on display show page
+* Add search of grouped options in shows drop down at view-show
+* .
+
+
+### 3.29.11 (2023-09-22 23:00:00 UTC)
+
+* Fix pytvmaze country handling in NetworkBase
+* Update issue template
+* .
+
+
+### 3.29.10 (2023-09-19 12:55:00 UTC)
+
+* Fix Metacritic cards
+* Fix Linux CI tests 
+* .
+
+
+### 3.29.9 (2023-09-17 23:25:00 UTC)
+
+* Fix Emby notifier library update
+* .
+
+
+### 3.29.8 (2023-09-12 08:10:00 UTC)
+
+* Change omgwtfnzbs domain
+* .
+
+
+### 3.29.7 (2023-09-06 09:40:00 UTC)
+
+* Fix view show to handle "unknown name" on cast
+* Update UnRar x64 for Windows 6.22 to 6.23
+* .
+
+
+### 3.29.6 (2023-09-06 00:54:00 UTC)
+
+* Fix banner url validation for TheTVDb api v3 lib
+* Fix mock data for CI tests
+* .
+
+
+### 3.29.5 (2023-09-05 23:40:00 UTC)
+
+* Change allow Python 3.11.5, 3.10.13, 3.9.18, and 3.8.18
+* .
+
+
+### 3.29.4 (2023-06-07 13:45:00 UTC)
+
+* Change allow Python 3.8.17, 3.9.17, 3.10.12
+* Fix setting airtime timezone for "Wanted" episodes during auto search
+* .
+
+
+### 3.29.3 (2023-05-31 13:30:00 UTC)
+
+* Update UnRar x64 for Windows 6.21 to 6.22
+* Change allow Python 3.11.4
+* Change minimum required Python to version 3.8.2
+* Change remove Python 2 references from init-scripts
+* Remove provider Rarbg
+* .
+
+
+### 3.29.2 (2023-05-28 07:45:00 UTC)
+
+* Fix find show results returned as newest/oldest that are then sorted z to a
+* Fix add show "TheTVDB via Trakt"
+* .
+
+
+### 3.29.1 (2023-05-26 06:10:00 UTC)
+
+* Fix IMDB fetch from TheTVDb API
+* .
+
+
+### 3.29.0 (2023-05-22 00:25:00 UTC)
+
+* Change minimum required Python to version 3.8
+* Update Apprise 1.2.1 (3d07004) to 1.3.0 (6458ab0)
+* Update attr 22.2.0 (a9960de) to 22.2.0 (683d056)
+* Update certifi 2022.12.07 to 2023.05.07
+* Update diskcache 5.4.0 (1cb1425) to 5.6.1 (4d30686)
+* Update feedparser 6.0.10 (5fcb3ae) to 6.0.10 (6d032b8)
+* Update filelock 3.9.0 (ce3e891) to 3.12.0 (b4713c9)
+* Update Msgpack 1.0.4 (b5acfd5) to 1.0.5 (0516c2c)
+* Update Pytvmaze library 2.0.8 (16ed096) to 2.0.8 (81888a5)
+* Update Requests library 2.28.1 (ec553c2) to 2.29.0 (87d63de)
+* Update Send2Trash 1.8.1b0 (0ef9b32) to 1.8.2 (0244f53)
+* Update SimpleJSON 3.18.1 (c891b95) to 3.19.1 (aeb63ee)
+* Update Tornado Web Server 6.3.0 (7186b86) to 6.3.2 (e3aa6c5)
+* Update urllib3 1.26.14 (a06c05c) to 1.26.15 (25cca389)
+* Remove singledispatch
+* Change allow rapidfuzz update from 2.x.x to 3.x.x
+* Change remove redundant py2 import futures
+* Change add jobs to centralise scheduler activities
+* Change refactor scene_exceptions
+* Add to config/media-process/File Handling, "Rename TBA" and "Rename any"
+* Add config to change media process log message if there is no media to process
+* Change view-show text "invalid timeformat" to "time unknown"
+* Add menu Shows/"TMDB Cards"
+* Add a persons available socials (Youtube, LinkedIn, Reddit, Fansite, TikTok, Wikidata)
+* Change use TVDb genres on view-show if config/General/Interface/"Enable IMDb info" is disabled
+* Fix TVDb api episode issues
+* Change remove Python 3.7 from CI
+* .
+
+
+### 3.28.0 (2023-04-12 13:05:00 UTC)
+
+* Update html5lib 1.1 (f87487a) to 1.2-dev (3e500bb)
+* Update package resource API 63.2.0 (3ae44cd) to 67.5.1 (f51eccd)
+* Update Tornado Web Server 6.2.0 (a4f08a3) to 6.3.0 (7186b86)
+* Update urllib3 1.26.13 (25fbd5f) to 1.26.14 (a06c05c)
+* Change remove calls to legacy py2 fix encoding function
+* Change requirements for pure py3
+* Change codebase cleanups
+* Change improve perf by using generators with `any`
+* Change deprecate processEpisode used by nzbToMedia to advise how to configure API instead
+* Change optionally add disk free space in response to three Web API endpoints
+* Change increase API version number to 15
+* Add actually use mount points to get disk free space
+* Add optional "freespace" parameter to endpoints: sg.getrootdirs, sg.addrootdir, sg.deleterootdir
+* Change update help of affected endpoints
+* Fix explicitly save rootdirs after adding or deleting via Web API
+* Change add Rarbg UHD search category 
+* .
+
+
+### 3.27.13 (2023-04-12 10:15:00 UTC)
+
+* Change fix show id log output
+* Change handle exceptions thrown from pkg_resources parsing newly extended working set modules not even used by SG
+* Fix parsing shows where multiple same names are in SG and show_obj is set for parser
+* Change update fallback zoneinfo to 2023c
+* Change allow Python 3.11.3, 3.10.11
+* .
+
+
+### 3.27.12 (2023-03-08 23:30:00 UTC)
+
+* Change meta providers to new TVInfoAPI get_show to make sure language is used
+* .
+
+
+### 3.27.11 (2023-03-06 23:40:00 UTC)
+
+* Fix "Change File Date" not using timestamp of episode if available
+* .
+
+
+### 3.27.10 (2023-03-05 00:20:00 UTC)
+
+* Add UHD Bluray
+* Change an error text for Cheetah module availability
+* .
+
+
+### 3.27.9 (2023-02-27 01:10:00 UTC)
+
+* Fix remove incorrectly displayed NZBGet tip
+* .
+
+
+### 3.27.8 (2023-02-20 23:30:00 UTC)
+
+* Update UnRar x64 for Windows 6.20 to 6.21
+* .
+
+
+### 3.27.7 (2023-02-18 22:40:00 UTC)
+
+* Fix using recently updated torrent parser for py3 bytes
+* .
+
+
+### 3.27.6 (2023-02-18 20:10:00 UTC)
+
+* Fix show view edit language
+* Fix TVDb image parsing
+* .
+
+
+### 3.27.5 (2023-02-16 18:30:00 UTC)
+
+* Fix network for persons
+* .
+
+
+### 3.27.4 (2023-02-15 13:30:00 UTC)
+
+* Fix updating with running virtualenv
+* .
+
+
+### 3.27.3 (2023-02-15 02:00:00 UTC)
+
+* Fix reading legacy autoProcessTV.cfg
+* .
+
+
+### 3.27.2 (2023-02-10 19:25:00 UTC)
+
+* Fix revert update
+* Fix installations that don't have previously saved cleanup lock files 
+* .
+
+
+### 3.27.1 (2023-02-10 15:25:00 UTC)
+
+* Change display show status in Change show header
+* Fix TMDB language caching
+* .
+
+
+### 3.27.0 (2023-02-09 15:00:00 UTC)
+
+* Update Apprise 0.8.5 (55a2edc) to 1.2.1 (3d07004)
+* Update attr 20.3.0 (f3762ba) to 22.2.0 (a9960de)
+* Update Beautiful Soup 4.9.3 (r593) to 4.11.1 (r642)
+* Update cachecontrol 0.12.6 (167a605) to 0.12.11 (c05ef9e)
+* Add filelock 3.9.0 (ce3e891)
+* Remove lockfile no longer used by cachecontrol
+* Update Msgpack 1.0.0 (fa7d744) to 1.0.4 (b5acfd5)
+* Update certifi 2022.09.24 to 2022.12.07
+* Update chardet packages 4.0.0 (b3d867a) to 5.1.0 (8087f00)
+* Update dateutil 2.8.1 (c496b4f) to 2.8.2 (28da62d)
+* Update diskcache 5.1.0 (40ce0de) to 5.4.0 (1cb1425)
+* Update feedparser 6.0.1 (98d189fa) to 6.0.10 (5fcb3ae)
+* Update functools_lru_cache 1.6.1 (2dc65b5) to 1.6.2 (2405ed1)
+* Update humanize 3.5.0 (b6b0ea5) to 4.0.0 (a1514eb)
+* Update Js2Py 0.70 (92250a4) to 0.74 (2e017b8)
+* Update package resource API 49.6.0 (3d404fd) to 63.2.0 (3ae44cd)
+* Update pyjsparser 2.7.1 (5465d03) to 2.7.1 (cbd1e05)
+* Update profilehooks module 1.12.0 (3ee1f60) to 1.12.1 (c3fc078)
+* Update pytz 2016.6.1/2016f to 2022.7.1/2022g (d38ff47)
+* Update Rarfile 4.0 (55fe778) to 4.1a1 (8a72967)
+* Update UnRar x64 for Windows 6.11 to 6.20
+* Update Send2Trash 1.5.0 (66afce7) to 1.8.1b0 (0ef9b32)
+* Update SimpleJSON 3.16.1 (ce75e60) to 3.18.1 (c891b95)
+* Update soupsieve 2.0.2.dev (05086ef) to 2.3.2.post1 (792d566)
+* Update tmdbsimple 2.6.6 (679e343) to 2.9.1 (9da400a)
+* Update torrent_parser 0.3.0 (2a4eecb) to 0.4.0 (23b9e11)
+* Update unidecode module 1.1.1 (632af82) to 1.3.6 (4141992)
+* Change prevent included py3 requests module failure on NZBGet systems that by default, run py2 with py2 requests
+* Change prevent included py3 requests module failure on SABnzbd systems that by default, run py2 with py2 requests
+* Change re-enable fetching metadata banners and posters
+* Change add some missing network icons
+* .
+
+
+### 3.26.1 (2023-02-08 20:50:00 UTC)
+
+* Change forced show updates process during startup to prevent webUI blocking
+* Change allow Python 3.11.2, 3.10.10
+* .
+
+
+### 3.26.0 (2023-01-12 02:00:00 UTC)
+
+* Change bump to major version 3.xx to signal that this branch supports Python3+ only
+* Update Requests library 2.26.0 (b0e025a) to 2.28.1 (ec553c2)
+* Update urllib3 1.26.2 (eae04d6) to 1.26.13 (25fbd5f)
+* Update idna library 2.9 (1233a73) to 3.4 (37c7d9b)
+* Add support for scene episode number to multiple episodes
+* Add TMDB TV info source
+* Change return unknown.png flag if a requested flag image file doesn't exist
+* Change use regular cast from season as show cast
+* Change prefer recent cast in cast order
+* Change filter non-main appearance of main cast persons
+* Add direct match to relative sort as first priority of search results
+* Change improve memory management
+* Add select2 control to view-show/Change show
+* Add support or orjson, with fallback to simplejson then native json
+* Change migrate Kodi addon to Kodi (Matrix), (Leia) and older can use repo source url /kodi-legacy
+* Change ensure XML header in Kodi nfo files
+* Change fix some typos
+* .
+
+
+### 0.26.0 (2023-02-09 11:25:00 UTC)
+
+* Code frozen on 0.xx.x range. Releases continue at major 3.xx.x version on new named `main` and `dev` branches
+* Update Tornado_py3 Web Server 6.1.0 (2047e7a) to 6.2.0 (a4f08a3)
+* Add support for scene episode number to multiple episodes
+* Add TMDB TV info source
+* Change return unknown.png flag if a requested flag image file doesn't exist
+* Change use regular cast from season as show cast
+* Change prefer recent cast in cast order
+* Change filter non-main appearance of main cast persons
+* Add direct match to relative sort as first priority of search results
+* Change improve memory management
+* Add select2 control to view-show/Change show
+* Add support or orjson, with fallback to simplejson then native json
+* Change migrate Kodi addon to Kodi (Matrix), (Leia) and older can use repo source url /kodi-legacy
+* Change ensure XML header in Kodi nfo files
+* Change fix some typos
+* .
+
+
+### 0.25.61 (2023-01-25 02:00:00 UTC)
+
+* Change with the <span class="btn-text change-update" style="float:none; width:6em">NEW YEAR</span> comes an important <span class="btn-text change-port" style="float:none; background-color: rgb(147, 25,25)">change</span>...
+* Change installations running Python 3 will upgrade to a Python 3 only `main` or `dev` branch
+* Change installations running Python 2 must switch to Python 3 to continue getting new features and updates
+* Change the web UI footer that persists running Python 2 with a reminder to switch to Python 3 for features and updates  
+* Remove GitHub CI tests for deprecated branches
+* Update repo readme for `master` and `develop` deprecated branches
+* .
+
+
+### 0.25.60 (2023-01-03 13:30:00 UTC)
+
+* Fix search results sorting
+* Change add windows and macos GitHub unit test jobs
+* Change update GitHub actions/setup-python v3 to v4
+* Change fix typo on config providers view
+* .
+
+
+### 0.25.59 (2023-01-03 00:10:00 UTC)
+
+* Fix send mark=bad to NZBGet when minimum dir size test fails
+* Change create Python Unit test workflow
+* Fix ignore_and_require_words_tests.py
+* Change revert scene_helpers_tests.py
+* Change unit tests: force python to garbage collect all db connections
+* .
+
+
+### 0.25.58 (2022-12-21 20:30:00 UTC)
+
+* Fix improve data cleanse from TV info source
+* Fix issue where actor data is None
+* Fix update Black Lagoon scene helper test
+* Remove Sick Beard Index, inactive for 16 months since Aug 2021
+* .
+
+
+### 0.25.57 (2022-12-21 13:00:00 UTC)
+
+* Fix replace dead predb.ovh with predb.de for provider scene filter
+* .
+
+
+### 0.25.56 (2022-12-20 19:00:00 UTC)
+
+* Fix webapi search
+* Change add poster to webapi search results
+* .
+
+
+### 0.25.55 (2022-12-19 11:30:00 UTC)
+
+* Fix Trakt account error handling
+* Change enable failure monitor for tv show search (Trakt)
+* Change improve api/builder drop down colour to indicate sg vs sb endpoints
+* .
+
+
+### 0.25.54 (2022-12-17 17:40:00 UTC)
+
+* Fix Trakt API server error handler
+* .
+
+
+### 0.25.53 (2022-12-17 15:50:00 UTC)
+
+* Change update dateutil zoneinfo fallback to 2022g
+* Change allow Python 3.11.1, 3.10.9, 3.9.16, 3.8.16, and 3.7.16
+* Change remove unneeded old python-Levenshtein for py3
+* Change add a pypi package repo
+* Change update lxml for Windows to 4.9.2
+* Change update pip to final supported version for py2
+* .
+
+
+### 0.25.52 (2022-11-17 03:30:00 UTC)
+
+* Fix process media
+* .
+
+
+### 0.25.51 (2022-11-16 14:30:00 UTC)
+
+* Fix process media with a date in parentheses
+* Add rapid fuzz dependency
+* Change add a deprecated message where SickBeard.py is still being used
+* .
+
+
+### 0.25.50 (2022-10-31 14:30:00 UTC)
+
+* Change improve the scope of auth dupe checker
+* .
+
+
+### 0.25.49 (2022-10-30 17:30:00 UTC)
+
+* Change update dateutil zoneinfo fallback to 2022f
+* Change improve performance when fetching logs
+* Change Cheetah3 min version to 3.3.0 on py3
+* Fix Cryptography yanked module
+* Change providers config page, add warning if duplicate api/pass keys exist at different providers
+* Fix issue where apikey field can be invisible on /api/builder/
+* Change view-log page, Logs command of /api/builder/ and starify auth data
+* Fix log typo in NZBGet Mark Good/Success postprocess action
+* Remove providers HDME, Torrentsdb, and Zooqle
+* .
+
+
+### 0.25.48 (2022-10-18 01:40:00 UTC)
+
+* Change allow Python 3.11
+* Remove provider Grabtheinfo
+* Fix TVChaosUK and Nebulance on py3.11
+* .
+
+
+### 0.25.47 (2022-10-15 01:05:00 UTC)
+
+* Change improve clarity of Telegram notification chat id field
+* .
+
+
+### 0.25.46 (2022-10-12 17:10:00 UTC)
+
+* Change allow Python 3.10.8, 3.9.15, 3.8.15, and 3.7.15
+* Change update dateutil zoneinfo fallback to 2022e
+* .
+
+
+### 0.25.45 (2022-10-11 16:20:00 UTC)
+
+* Fix timeout on "Add from TV info source" 
+* Update certifi 2021.10.08 to 2022.09.24
+* Fix Torrentleech, a new session is required using the URL under the TL provider options/Cookies
+* .
+
+
+### 0.25.44 (2022-10-09 10:45:00 UTC)
+
+* Change add 4 digit episode name parsing
+* .
+
+
+### 0.25.43 (2022-10-05 11:30:00 UTC)
+
+* Change python-Levenshtein to Levenshtein for py3.7-py3.11
+* Change allow regex for py3.11
+* Change make genre list output consistent on search results
+* .
+
+
+### 0.25.42 (2022-09-30 14:40:00 UTC)
+
+* Change update dateutil zoneinfo fallback to 2022d
+* Fix genre strings when converted to list to not contain leading/trailing empty items
+* .
+
+
+### 0.25.41 (2022-09-23 01:25:00 UTC)
+
+* Fix a particular date handling that resulted in an UI issue
+* .
+
+
+### 0.25.40 (2022-09-09 11:20:00 UTC)
+
+* Change allow Python 3.10.7, 3.9.14, 3.8.14, and 3.7.14
+* .
+
+
+### 0.25.39 (2022-08-25 08:50:00 UTC)
+
+* Fix recommended.txt for package updates
+* .
+
+
+### 0.25.38 (2022-08-23 16:10:00 UTC)
+
+* Change allow Python 3.10.6
+* Change update fallback zoneinfo to 2022c
+* Change handle invalid date strings in search results
+* Change don't load entire file at once when calling download_file
+* Change don't request cache images for CachedImages class
+* Fix role(), if character_name is empty use 'unknown name'
+* .
+
+
+### 0.25.37 (2022-06-23 13:40:00 UTC)
+
+* Change try to auto add repo path to git `safe.directory` setting
+* Change if auto adding git setting fails, post message to update section that SickGear path must be marked safe in git
+* Change force English output for git runner
+* Change about page, add more credits and a support link for TheTVDb
+* .
+
+
+### 0.25.36 (2022-06-22 14:45:00 UTC)
+ 
+* Fix if config file doesn't exist and git is installed try to find current hash or set dummy
+* .
+
+
+### 0.25.35 (2022-06-08 00:28:00 UTC)
+
+* Fix catch ShowDirNotFoundException during prostprocessing
+* .
+
+
+### 0.25.34 (2022-06-06 23:00:00 UTC)
+
+* Change allow Python 3.10.5
+* .
+
+
+### 0.25.33 (2022-05-19 09:45:00 UTC)
+
+* Change allow Python 3.9.13
+* .
+
+
+### 0.25.32 (2022-05-15 23:00:00 UTC)
+
+* Remove provider Baconbits
+* .
+
+
+### 0.25.31 (2022-03-28 15:10:00 UTC)
+
+* Change allow Python 3.10.4, 3.9.12, 3.8.13, and 3.7.13
+* Update zoneinfo fallback to 2022a
+* Change enable cryptography wheels on Windows amd64, Linux x86_64 or aarch64, and Darwin x86_64
+* Change use cryptography <= 3.3.2 on systems that don't have prebuild wheels to avoid rust requirement
+* .
+
+
+### 0.25.30 (2022-03-11 14:55:00 UTC)
+
+* Change improve onTxComplete shell compatibility
+* Change bump onTxComplete Linux version 1.2 to 1.3
+* .
+
+
+### 0.25.29 (2022-03-10 20:30:00 UTC)
+
+* Fix onTxComplete Linux port omissions from the Windows original
+* Change bump onTxComplete Linux version 1.1 to 1.2
+* .
+
+
+### 0.25.28 (2022-03-04 23:55:00 UTC)
+
+* Update UnRar x64 for Windows 6.02 to 6.11
+* .
+
+
+### 0.25.27 (2022-03-03 11:50:00 UTC)
+
+* Fix don't use invalid timestamps for episodes
+* Update recommended modules
+* .
+
+
+### 0.25.26 (2022-02-01 13:00:00 UTC)
+
+* Remove ETTV provider
+* Change add logging message when no season folder is set for path creation
+* .
+
+
+### 0.25.25 (2022-01-18 14:55:00 UTC)
+
+* Change allow Python 3.10.2 and 3.9.10
+* .
+
+
+### 0.25.24 (2021-12-22 22:05:00 UTC)
+
+* Fix person text spacing in regular layout
+* .
+
+
+### 0.25.23 (2021-12-18 19:45:00 UTC)
+
+* Fix handle bad data fetched from tvinfo source and passed to get_network_timezone
+* .
+
+
+### 0.25.22 (2021-12-14 00:30:00 UTC)
+
+* Fix recognition of unreadable media quality to type UKNOWN
+* .
+
+
+### 0.25.21 (2021-12-07 00:40:00 UTC)
+
+* Change allow Python 3.10.1
+* .
+
+
+### 0.25.20 (2021-11-21 16:25:00 UTC)
+
+* Fix display show when IMDb returns no episodes or runtimes
+* .
+
+
+### 0.25.19 (2021-11-15 23:00:00 UTC)
+
+* Change allow Python 3.9.9
+* .
+
+
+### 0.25.18 (2021-11-12 15:00:00 UTC)
+
+* Change filter irrelevant results from Trakt API
+* .
+
+
+### 0.25.17 (2021-11-12 00:15:00 UTC)
+
+* Fix daily schedule JavaScript error
+* .
+
+
+### 0.25.16 (2021-11-10 19:00:00 UTC)
+
+* Fix TVmaze search
+* Fix comparison of episode name with numbers during parsing of multi episode releases
+* Add name_parser unittest multi episode with episode name comparison
+* .
+
+
+### 0.25.15 (2021-11-09 12:00:00 UTC)
+
+* Fix tvc cards returning view
+* .
+
+
+### 0.25.14 (2021-11-06 04:30:00 UTC)
+
+* Change allow Python 3.9.8
+* Update recommended modules cffi, lxml, and regex
+* .
+
+
+### 0.25.13 (2021-11-05 12:25:00 UTC)
+
+* Update zoneinfo fallback to 2021e
+* Add episode number in api history results
+* Change prevent backups when creating a new db
+* Fix update only existing Kodi .nfo files during SG update
+* Fix config/search "Test fs" button
+* Add additional cleanup for cast
+* .
+
+
+### 0.25.12 (2021-10-17 23:00:00 UTC)
+
+* Fix large sickbeard db's that occured from using subtitle settings
+* Update zoneinfo fallback to 2021d
+* .
+
+
+### 0.25.11 (2021-10-12 17:00:00 UTC)
+
+* Fix edit-show alert "set main" malfunction on shows with no main to edit
+* .
+
+
+### 0.25.10 (2021-10-12 11:55:00 UTC)
+                             
+* Update certifi 2021.05.30 to 2021.10.08
+* .
+
+
+### 0.25.9 (2021-10-11 13:45:00 UTC)
+
+* Update zoneinfo fallback to 2021c
+* Update regex for Python 3.10 on Windows
+* Change deprecated anon redirect service
+* .
+
+
+### 0.25.8 (2021-10-10 21:00:00 UTC)
+
+* Fix add show and browse TVmaze cards on Solaris Hipster
+* .
+
+
+### 0.25.7 (2021-09-29 18:40:00 UTC)
+
+* Fix ignore entire show runtimes when getting runtimes from IMDb
+* Change enable failure monitor for search_tvs
+* Change thexem server
+* .
+
+
+### 0.25.6 (2021-09-26 17:45:00 UTC)
+
+* Fix view-show on new browsers
+* Fix remove box in footer on certain setups
+* Update zoneinfo fallback to 2021b
+* .
+
+
+### 0.25.5 (2021-09-24 14:55:00 UTC)
+
+* Change upgrade Snap unrar 5.6.8 to 6.0.2
+* Fix workaround snap certificate failure to access rarlab server
+* .
+
+
+### 0.25.4 (2021-09-24 10:30:00 UTC)
+
+* Fix logging during media process where setting airdate is unavailable
+* .
+
+
+### 0.25.3 (2021-09-21 22:00:00 UTC)
+
+* Fix filter in history API endpoint
+* Fix multiep magnets are not downloadable
+* Change remove dead magnet cache services
+* .
+
+
+### 0.25.2 (2021-09-20 20:00:00 UTC)
+
+* Fix history API endpoint for all snatch and download statuses (including archived, failed)
+* .
+
+
+### 0.25.1 (2021-09-18 00:06:00 UTC)
+
+* Fix history API endpoint to respect clear history
+* .
+
+
+### 0.25.0 (2021-09-15 00:05:00 UTC)
+
+* Add ability to switch a TV info source for a show, initial support is for TheTVDb and TVmaze
+* Add column on manage/Bulk Change for TV info source so that shows can be sorted to isolate by source for switching
+* Add TV info source selection to manage/Bulk Change/Edit
+* Add auto redirect from manage/Bulk Change/Edit/Submit to manage/show-tasks if a TV info source is tasked for change
+* Add after a restart, auto resume switching shows that didn't finish the switch TV info source process
+* Change improve loading speed of shows at startup
+* Change improve main execution loop speed
+* Add new sort option "Combine source" to add show search show results
+* Add support list of names to search for in add show search
+* Add support for more URLs in add show search
+* Add ability to search tvid:prodid as found in URLs and at other UI places
+* Add dynamic search examples to add show search
+* Add placeholder syntax hints to add show search
+* Add source provider images to add show search result items
+* Fix add show search box width now that the other select is reinstated
+* Fix add show search TVDb links only to contain lang arg, not all
+* Change "exists in db" link on search results page to support any info source
+* Change browse cards interface to new add show search
+* Change assist user search terms when the actual title of a show is unknown
+* Change remove problematic buffering of 20 items on search results
+* Change remove year from add show search term ... year is still used for relevancy order
+* Change "Import" title to "Path conflict" for clarity
+* Add when a path conflict occurs during add show, users may enter a new show folder name
+* Add parsing Kodi show.nfo so import existing page selects any known info source
+* Change improve speed getting list in the import page
+* Change refactor mass_add_table to improve performance, and code clarity
+* Change improve find_show_by_id performance
+* Add glide.js 3.4.0 (f7ff0dd)
+* Add object fit image 3.2.4 (f951d2a)
+* Update fancyBox 2.1.6 to 3.5.7 (c4fd903)
+* Update jQ collapser 2.0 to 3.0.1 (c3f95ba)
+* Add person/character glide slider to view-show
+* Change replace swipe with move event to act on any input type event (e.g. keyboard) for glide on view-show
+* Add a vertical dotted line indication to the final cast glide slide on view-show
+* Add glide arrows to view-show
+* Add click the glide number button on view-show to change slide times or pause the glider
+* Add cast displayed on view-show is saved whenever the glide is paused
+* Add restore view-show glide to the left-most image shown while ever the glide slider is in the pause state
+* Fix layout of multiline genre labels on view-show
+* Change view-show, during adding of a show, cast links will only become active when ready to be linked, otherwise, display as text
+* Add third-person singular pronoun on view-show to a character who is portrayed by themselves
+* Add force cast update to view-show
+* Add person view link to view-show glider
+* Add character view link to view-show glider
+* Add to view-show a notification message if a show fails to switch main TV info source
+* Add visual cue of main TV info source to view-show
+* Add imdb miniseries average runtime to view-show
+* Change improve ui glide panel generally and also on startup
+* Add prevent user error on edit-show where "set main" is pending but Update or Cancel Edit is used instead of "Save Changes"
+* Change add character relationship "Presenter" to "Host"
+* Add where a character is in multiple shows to the character view
+* Change display on ui when update cast is in progress and not just queued
+* Rename from TVMaze to TVmaze in line with their branding
+* Add 5 mins to Trakt failure retries times
+* Change improve speed reading for many processes
+* Change correct log messages grammar
+* Change improve manage/Show Tasks template
+* Change use proper section dividers on manage/Show Tasks
+* Change replace inline styles with CSS classes to improve readability and load perf
+* Add characters, person to clean-up cache (30 days)
+* Add reload person, character images every 7 days
+* Add suppress UI notification for scheduled people updates during show updates and during switching TV info source
+* Add failed TV info source switches to manage/Show Tasks
+* Add remove item from queue and clear queue test buttons to manage/Show Tasks and manage/Search Tasks
+* Change improve show update logic
+* Add check for existing show with new id pair before switching
+* Change prioritize first episode start year over the start year set at the TV info source
+* Change delete non existing episodes when switching TV info source
+* Add TMDB person pics as fallback
+* Add use person fallback for character images
+* Add logic to add start, end year in case of multiple characters per person
+* Add spoken height to person view
+* Add abort people cast update when show is deleted, also remove show from any queued show item or search item
+* Add updating show.nfo when a cast changes
+* Change use longest biography available for output
+* Add UI requests of details for feb 28 will also return feb 29 in years without feb 29
+* Add fetch extra data fallback from TMDB for persons
+* Change fanart icon
+* Add provider TorrentDB
+* Add menu Shows/"TVmaze Cards"
+* Add show name/networks card user input filter
+* Change only auto refresh card view if a recoverable error occurs
+* Update Requests library 2.25.1 (bdc00eb) to 2.26.0 (b0e025a)
+* Fix handling of card filters and sort states
+* Add view paused "Only" to Daily Schedule
+* Add return paused "Only" to API
+* Change Add shows/Search results first aired dates to UI date format setting
+* Change improve the search progress text
+* Add "Size" filter '<0' in history view to filter already deleted media
+* Change swap `Episode` and `Label` columns in history view
+* .
+
+
+### 0.24.17 (2021-08-31 01:00:00 UTC)
+
+* Change allow Python 3.8.12, 3.9.7, and 3.10.0
+* .
+
+
+### 0.24.16 (2021-08-28 16:05:00 UTC)
+
+* Update Windows recommended modules lxml, pip, regex, setuptools, and add cffi, python-Levenshtein
+* Change newznab provider add handler for http response code 401
+* .
+
+
+### 0.24.15 (2021-08-05 11:45:00 UTC)
+
+* Change media process move process method for *nix systems that don't support native move
+* Fix do not display empty show name results returned from TVDb
+* .
+
+
+### 0.24.14 (2021-07-31 08:50:00 UTC)
+
+* Change add compatibility for Transmission 3.00 client with label support
+* Change ensure cookies are split only into 2 parts at the lhs of multiple occurrences of '='
+* Remove provider Skytorrents
+* .
+
+
+### 0.24.13 (2021-07-27 02:20:00 UTC)
+
+* Fix incorrect reporting of missing provider detail
+* .
+
+  
+### 0.24.12 (2021-07-17 08:10:00 UTC)
+
+* Fix snap build
+* .
+
+
+### 0.24.11 (2021-07-14 10:30:00 UTC)
+
+* Fix handle a provider response when in error case
+* Change use wider min width for left column on About page
+* Fix misaligned columns when expanding/collapsing a show on Episode Overview
+* .
+
+
+### 0.24.10 (2021-07-06 20:00:00 UTC)
+
+* Fix package update detection
+* Change add DSM 7 error messages
+*  .
+
+
+### 0.24.9 (2021-07-05 10:25:00 UTC)
+
+* Change add Synology DSM 7 compatibility
+* Fix exception when removing a show
+* .
+
+
+### 0.24.8 (2021-06-30 23:05:00 UTC)
+
+* Fix nameparser unit tests
+* .
+
+
+### 0.24.7 (2021-06-30 22:10:00 UTC)
+
+* Fix parse correct animes during recent and backlog search
+* .
+
+
+### 0.24.6 (2021-06-28 23:59:00 UTC)
+
+* Change allow Python 3.7.11, 3.8.11, and 3.9.6
+* .
+
+
+### 0.24.5 (2021-06-26 16:45:00 UTC)
+
+* Fix restart after "Update Now" is clicked on UI, must manually restart from 0.24.0 until this release
+* .
+
+
+### 0.24.4 (2021-06-25 03:00:00 UTC)
+
+* Fix issue on certain py2 setups that created mishandling of 404's
+* Add SpeedApp torrent provider
+* .
+
+
+### 0.24.3 (2021-06-17 23:00:00 UTC)
+
+* Fix view-show poster click zoom area is only accessible from top of poster image
+* Change move view-show paused "II" indicator as it wasn't in a good spot anyway
+* .
+
+### 0.24.2 (2021-06-14 13:50:00 UTC)
+
+* Update UnRar x64 for Windows 6.01 to 6.02
+* .
+
+
+### 0.24.1 (2021-06-10 11:30:00 UTC)
+
+* Fix handle whitespaced queries
+* .
+
+
+### 0.24.0 (2021-06-08 12:50:00 UTC)
+
+* Add option "Add paused" to Options/"More Options" at the final step of adding a show
+* Add menu Shows/"Next Episode Cards"
+* Change free up some screen real estate on manage/Bulk Change
+* Change rotate column headers on manage/Bulk Change for supported browsers to reduce screen estate waste
+* Add column to manage/Bulk Change to display the show folder location size
+* Add media stats to manage/Bulk Change and view-show when hovering over folder size
+* Add to manage/Bulk Change an icon where show location no longer exists and group the icon/non icon shows
+* Add a hover tip to the edit column on manage/Bulk Change to remind about using multi-select
+* Change add tooltips on manage/Bulk Change checkbox actions to display what each are used for
+* Add to manage/Bulk Change confirm dialog before removing or deleting a show
+* Change manage/Bulk Change add sort by size options to table, (Total, Largest, Smallest, Average)
+* Change manage/Bulk Change add busy spinner for processing when changing size sort type
+* Change manage/Bulk Change table make header stick when page is scrolled
+* Change manage/Bulk Change table make footer stick when page is scrolled
+* Change manage/Bulk Change add filter to table, showname, quality, and status
+* Change number of shows listed after a filter is displayed at the bottom of Bulk Change
+* Change edit and submit buttons are disabled when there is no selection on Bulk Change
+* Change edit and submit buttons display number of selected items on Bulk Change
+* Change tidy up html markup and JavaScript for manage/Bulk Change
+* Change refactor to simplify bulk_change logic
+* Add to config/General, "Package updates" and list packages, check packages by default on Windows, others must enable
+* Change simplify section config/General/Updates
+* Add check for package updates to menu item action "Check for Updates"
+* Add known failures are cleared for a fresh check when "Check for Updates" is used
+* Add FileSharingTalk nzb provider
+* Change optimize .png images to improve file/transfer size
+* Add tz version info to the about page
+* Change auto-install Cheetah dependency on first time installations (tested on Win)
+* Change add cryptography to recommended.txt
+* Change add prebuilt AMD64 python-Levenshtein to recommended.txt
+* Change add prebuilt Windows Python 3.10 lxml to recommended.txt
+* Change add prebuilt Windows Python 3.10 regex to recommended.txt
+* Change replace deprecated `currentThread` with `current_thread` calls
+* Change initialise Manage/Media Process folder and method from Config/Media Process when no previous values are stored
+* Change remember Manage/Media Process folder and method when button 'Process' is used
+* Change abbreviate long titles under menu tab
+* Change add fallback to unar if unrar binary is unavailable on Linux
+* Update attr 20.2.0 (4f74fba) to 20.3.0 (f3762ba)
+* Update certifi 2020.11.08 to 2021.05.30
+* Update diskcache_py3 5.0.1 (9670fbb) to 5.1.0 (40ce0de)
+* Update diskcache_py2 4.1.0 (b0451e0) from 5.1.0 (40ce0de)
+* Update humanize 3.1.0 (aec9dc2) to 3.5.0 (b6b0ea5)
+* Update Rarfile 3.1 (a4202ca) to 4.0 (55fe778)
+* Update Requests library 2.24.0 (2f70990) to 2.25.1 (bdc00eb)
+* Update Six compatibility library 1.15.0 (c0be881) to 1.16.0 (b620447)
+* Update urllib3 1.25.11 (00f1769) to 1.26.2 (eae04d6)
+* Change improve SQL performance
+* .
+
+
+### 0.23.22 (2021-05-27 00:10:00 UTC)
+
+* Change officially move chat support to channel: #sickgear at network: irc.libera.chat
+* Change tweak NBL API tip
+* .
+
+
+### 0.23.21 (2021-05-17 10:20:00 UTC)
+
+* Fix provider Nebulance
+* Fix provider MoreThan
+* .
+
+
+### 0.23.20 (2021-05-13 18:35:00 UTC)
+
+* Fix restart to release and free resources from previous run process
+* Change fanart lib to get_url
+* .
+
+
+### 0.23.19 (2021-05-05 21:40:00 UTC)
+
+* Fix MoreThan provider and add provider option only allow releases that are site trusted
+* Add Python 3.9 to Travis
+* .
+
+
+### 0.23.18 (2021-05-03 23:10:00 UTC)
+
+* Change allow Python 3.8.10 and 3.9.5
+* Remove PiSexy provider
+* Fix refreshShow, prevent another refresh of show if already in queue and not forced
+* Fix webapi set scene season
+* Fix set path in all_tests for py2
+* Fix webapi exception if no backlog was done before (CMD_SickGearCheckScheduler)
+* Change webapi don't allow setting of scene numbers when show hasn't activated scene numbering
+* Add webapi unit tests
+* .
+
+
+### 0.23.17 (2021-04-12 12:40:00 UTC)
+
+* Update UnRar for Windows 6.00 to 6.01 x64
+* .
+
+
+### 0.23.16 (2021-04-05 23:45:00 UTC)
+
+* Change allow Python 3.9.4
+* Change prevent use of Python 3.9.3 and alert users to upgrade to 3.9.4 due to a recall
+* .
+
+
+### 0.23.15 (2021-04-03 10:05:00 UTC)
+
+* Change allow Python 3.8.9 and 3.9.3
+* .
+
+
+### 0.23.14 (2021-03-10 01:40:00 UTC)
+
+* Add config/Search/Search Tasks/"Host running FlareSolverr" to handle CloudFlare providers
+* Change the cf_clearance cookie to an undocumented optional config instead of a requirement
+* Change where cf_clearance does not exist or expires, config/Search/Search Tasks/"Host running FlareSolverr" is required
+* Fix saving magnet from PAs as files under py3
+* Fix SkyTorrents provider
+* Fix Torlock provider
+* Fix TBP provider
+* .
+
+
+### 0.23.13 (2021-02-26 19:05:00 UTC)
+
+* Add Newznab providers can use API only or API + RSS cache fallback. Tip added to Newznab config/Media Providers/API key
+* Add correct user entry mistakes for nzbs2go api url
+* .
+
+
+### 0.23.12 (2021-02-19 17:00:00 UTC)
+
+* Change allow Python 3.8.8 and 3.9.2
+* .
+
+
+### 0.23.11 (2021-02-04 23:30:00 UTC)
+
+* Fix report correct number of items found during nzb search
+* Change recognise custom spotweb providers
+* .
+
+
+### 0.23.10 (2021-01-30 11:20:00 UTC)
+
+* Fix change file date on non Windows
+* .
+
+
+### 0.23.9 (2021-01-28 19:45:00 UTC)
+
+* Fix provider nCore
+* Change update dateutil fallback zoneinfo to 2021a
+* .
+
+
+### 0.23.8 (2021-12-31 20:40:00 UTC)
+
+* Update dateutil zoneinfo fallback to 2020f
+* Fix notifiers Pushover and Boxcar2 under py3
+* Fix need to restart SG for a change in TVChaosUK password to take effect
+* .
+
+
+### 0.23.7 (2020-12-13 20:40:00 UTC)
+
+* Fix remove need to page refresh after entering an anime scene absolute number on view-show
+* Change add TVChaosUK custom name regulator to prevent a false trigger from the wordlist filter
+* .
+
+
+### 0.23.6 (2020-12-11 01:50:00 UTC)
+
+* Update UnRar for Windows 5.91 to 6.00 x64
+* Fix providers BitHDTV, Blutopia, HDTorrents, Pretome, PrivateHD, PTFiles, SceneHD, TVChaosUK
+* Change handle redirects from POST requests
+* Change Kodi Addon 1.0.8
+* .
+
+
+### 0.23.5 (2020-12-05 13:45:00 UTC)
+
+* Change improve dark theme text legibility with green/gold background under "Downloads" in view-shows/simple layout
+* .
+
+
+### 0.23.4 (2020-12-02 11:30:00 UTC)
+
+* Change allow Python 3.9.1
+* .
+
+
+### 0.23.3 (2020-11-30 17:20:00 UTC)
+
+* Change remove use of native Py 7zip as compressor found to crash Python binary under Linux with low memory conditions
+* .
+
+
+### 0.23.2 (2020-11-21 18:40:00 UTC)
+
+* Change allow Python 3.8.7
+* Change suppress py27 startup cryptography deprecation warning
+* Fix filter out history items that don't qualify for status snatched/good
+* .
+
+
+### 0.23.1 (2020-11-16 23:00:00 UTC)
+
+* Fix image failure for a show that is force updated, removed, then readded
+* .
+
+
+### 0.23.0 (2020-11-11 13:30:00 UTC)
+
+* Change improve search performance for backlog, manual, failed, and proper
+* Add overview of the last release age/date at each newznab provider to History/Layout "Connect fails" 
+* Add "History new..." to Shows menu by clicking the number
+* Add db backup to the scheduled daily update
+* Add display "Database backups" location at config/about if feature available
+* Add option "Backup database plan" to config/general/advanced if feature available
+* Add py7zr to recommended.txt for optional 7z compression
+* Add `backup_db_path` setting to config.ini to customise backup db location
+* Add `backup_db_max_count` to config.ini with range 0-90 where 0 = disable backup, 14 = default
+* Change improve list performance for file/directory browser
+* Change improve import shows listing performance
+* Change improve performance during show rescan process
+* Change improve performance during media processing
+* Change improve scantree performance with regex params of what to include and/or exclude
+* Change rename remove_file_failed to remove_file_perm and make it return an outcome
+* Add config/General/Updates/Alias Process button, minimum interval for a fetch of custom names/numbering is 30 mins
+* Add Export alternatives button to edit show
+* Change season specific alt names now available not just for anime
+* Change improve tooltip over show title in display show for multiple alternatives
+* Add display season alternatives on hover over season titles in display show
+* Change single digit season display to zero-padded double digits in edit show
+* Change add note on edit show for season specific search rule
+* Add mark next to season titles that have exceptions
+* Add support for centralised sg alternative names and numbers
+* Change sg alts can overwrite scene number field only if field value is blank
+* Change add note on edit show for season specific search rule
+* Change add has_season_exceptions to control newznab id search
+* Change add season exceptions to torrent providers
+* Change give remove_file functions time to process
+* Add ignore folders that contain ".sickgearignore" flag file
+* Change add 3 days cache for tmdb base info only
+* Change `Discordapp` to `Discord` in line with company change
+* Change remove `app` from URL when calling webhook
+* Change remind user when testing Notifications config / Discord to update URL
+* Change Trim/Clear history to hide items because the data is needed for core management
+* Fix incorrect text for some drop down list items in the apiBuilder view that affected some browsers
+* Fix connection skip error handling in tvdb_api
+* Add client parameter to pp class and add it to API sg.postprocess
+* Change API version to 14
+* Change add a test for both require and ignore show specific words with partial match, both should fail
+* Change expand to all providers, and season results, applying filters to .torrent content and not just search result...
+  name for where a found torrent result `named.this` contains `name.that` and ignore `that` did not ignore `named.this`
+* Change init showDict for all unit tests
+* Change add error handling for zoneinfo update file parsing
+* Change downgrade network conversions/timezone warnings on startup to debug level
+* Add enum34 1.1.10
+* Add humanize 3.1.0 (aec9dc2)
+* Add Torrent file parse 0.3.0 (2a4eecb)
+* Update included fallback timezone info file to 2020d
+* Update attr 20.1.0.dev0 (4bd6827) to 20.2.0 (4f74fba)
+* Update Beautiful Soup 4.8.2 (r559) to 4.9.3 (r593)
+* Update cachecontrol library 0.12.5 (007e8ca) to 0.12.6 (167a605)
+* Update certifi 2020.06.20 to 2020.11.08
+* Update dateutil 2.8.1 (43b7838) to 2.8.1 (c496b4f)
+* Change add diskcache_py3 5.0.1 (9670fbb)
+* Change add diskcache_py2 4.1.0 (b0451e0)
+* Update feedparser_py3 6.0.0b3 (7e255f0) to 6.0.1 (98d189fa)
+* Update feedparser_py2 backport
+* Update hachoir_py3 3.0a6 (5b9e05a) to 3.1.2 (f739b43)
+* Update hachoir_py2 2.0a6 (5b9e05a) to 2.1.2
+* Update Js2Py 0.70 (f297498) to 0.70 (92250a4)
+* Update package resource API to 49.6.0 (3d404fd)
+* Update profilehooks module 1.11.2 (d72cc2b) to 1.12.0 (3ee1f60)
+* Update Requests library 2.24.0 (1b41763) to 2.24.0 (2f70990)
+* Update soupsieve_py3 2.0.0.final (e66c311) to 2.0.2.dev (05086ef)
+* Update soupsieve_py2 backport
+* Update Tornado_py3 Web Server 6.0.4 (b4e39e5) to 6.1.0 (2047e7a)
+* Update tmdbsimple 2.2.6 (310d933) to 2.6.6 (679e343)
+* Update urllib3 1.25.9 (a5a45dc) to 1.25.11 (00f1769)
+* Change add remove duplicates in newznab provider list based on name and url
+* Change remove old provider dupe cleanup
+* Change add response rate limit handling for generic providers
+* Change add newznab retry handling
+* Change add 2s interval fetch retry for Github as it can sometimes return no data
+* Change rename misuse of terminology `frequency` to `interval`
+* .
+
+
+### 0.22.16 (2020-11-10 20:15:00 UTC)
+
+* Fix anime name parser tests failing on assumed season number 1
+* Change increase number of IMDb ID digits parsed in TVDb lib
+* Change add Trakt requested guidance to the log for locked user accounts
+* .
+
+
+### 0.22.15 (2020-11-09 14:10:00 UTC)
+
+* Fix IMDb cards not always displayed as `in library`
+* .
+
+
+### 0.22.14 (2020-11-06 21:55:00 UTC)
+
+* Fix RarBG in cases where home page cannot be reached
+* .
+
+
+### 0.22.13 (2020-11-05 01:00:00 UTC)
+
+* Fix SpeedCD provider
+* Remove HorribleSubs provider
+* .
+
+
+### 0.22.12 (2020-11-03 16:05:00 UTC)
+
+* Fix IPTorrents
+* .
+
+
+### 0.22.11 (2020-10-30 01:45:00 UTC)
+
+* Fix an old and rare thread timing case that can change a show to the wrong type while fetching alternative names
+* .
+
+
+### 0.22.10 (2020-10-28 14:10:00 UTC)
+
+* Fix clear of old fail times for providers
+* .
+
+
+### 0.22.9 (2020-10-21 11:55:00 UTC)
+
+* Change remove DB file logging level from config/General and reduce DB levels to Debug to reduce log file noise
+* Add Trakt rate-limiting http response code 429 handling to prevent request failure
+* .
+
+
+### 0.22.8 (2020-10-19 13:45:00 UTC)
+
+* Fix rare timing case on first-time startup with a network timezone update failure and an endless loop
+* Change ensure `autoProcessTV/sabToSickGear.py` is set executable
+* .
+
+
+### 0.22.7 (2020-10-19 10:15:00 UTC)
+
+* Add `autoProcessTV/sabToSickGear.py` that works with SABnzbd under both py2 and py3
+* .
+
+
+### 0.22.6 (2020-10-19 01:05:00 UTC)
+
+* Fix libtrakt logging error that created a Trakt notifier issue during media process
+* .
+
+
+### 0.22.5 (2020-10-16 00:45:00 UTC)
+
+* Fix reading scene numbers from db
+* Change improve clarity of notes when config/Media Process/Failed Download Handling is enabled
+* .
+
+
+### 0.22.4 (2020-10-15 13:20:00 UTC)
+
+* Fix enable "Perform search tasks" at config/Media Providers/Options for custom RSS
+* Fix remove enable_scheduled_backlog as it is not appropriate for custom RSS
+* Fix if no anime release group parsed, provider id is used to prevent skipping result
+* Fix if no anime season is parsed, assume season 1 to prevent skipping result
+* Change add some anime quality recognition to assist search
+* .
+
+
+### 0.22.3 (2020-10-14 15:00:00 UTC)
+
+* Fix use qualities saved as default during Add Show to set up qualities in Bulk Change
+* Fix add manual indents to Quality dropdown select that browsers removed from CSS styles
+* Change allow Python 3.9.0
+* Fix English flag
+* .
+
+
+### 0.22.2 (2020-09-25 09:00:00 UTC)
+
+* Change allow Python 3.8.6
+* Fix show saved require word list to require at least one word during search
+* .
+
+
+### 0.22.1 (2020-09-24 13:00:00 UTC)
+
+* Fix rare case with import existing shows where shows are not listed due to a corrupt `.nfo` file
+* .
+
+
+### 0.22.0 (2020-09-19 20:50:00 UTC)
+
+* Add menu Shows/"Metacritic Cards"
+* Add menu Shows/"TV Calendar Cards"
+* Add country and language to Shows/"Trakt Cards"
+* Add persistence to views of Shows/Browse Cards
+* Change make web UI calls async so that, for example, process media will not block page requests
+* Change improve speed of backlog overview
+* Fix the missing snatched low quality on backlog overview
+* Fix print trace to webinterface
+* Fix creating show list when there is no list at the cycle of backlog search spread
+* Change improve Python performance of handling core objects
+* Change improve performance for find_show_by_id
+* Change episode overview, move pulldown from 'Set/Failed' to 'Override/Failed'
+* Change add rarfile_py3 3.1 (a4202ca)
+* Change backport rarfile_py2; Fixes for multivolume RAR3 with encrypted headers
+* Update Apprise 0.8.0 (6aa52c3) to 0.8.5 (55a2edc)
+* Update attr 19.2.0.dev0 (daf2bc8) to 20.1.0.dev0 (4bd6827)
+* Update Beautiful Soup 4.8.1 (r540) to 4.8.2 (r559)
+* Update Certifi 2019.06.16 (84dc766) to 2020.06.20 (f7e30d8)
+* Update dateutil 2.8.1 (fc9b162) to 2.8.1 (43b7838)
+* Update DiskCache library 4.0.0 (2c79bb9) to 4.1.0 (b0451e0)
+* Update feedparser 6.0.0b1 (d12d3bd) to feedparser_py2 6.0.0b3 (7e255f0)
+* Add feedparser_py3 6.0.0b3 (7e255f0)
+* Update Fuzzywuzzy 0.17.0 (0cfb2c8) to 0.18.0 (2188520)
+* Update html5lib 1.1-dev (4b22754) to 1.1 (f87487a)
+* Update idna library 2.8 (032fc55) to 2.9 (1233a73)
+* Update isotope library 3.0.1 (98ba374) to 3.0.6 (ad00807)
+* Update functools_lru_cache 1.5 (21e85f5) to 1.6.1 (2dc65b5)
+* Update MsgPack 0.6.1 (05ff11d) to 1.0.0 (fa7d744)
+* Update profilehooks module 1.11.0 (e17f378) to 1.11.2 (d72cc2b)
+* Update PySocks 1.7.0 (91dcdf0) to 1.7.1 (c2fa43c)
+* Update Requests library 2.22.0 (3d968ff) to 2.24.0 (1b41763)
+* Update Six compatibility library 1.13.0 (ec58185) to 1.15.0 (c0be881)
+* Update soupsieve_py3 2.0.0.dev (69194a2) to 2.0.0.final (e66c311)
+* Update soupsieve_py2 1.9.5 (6a38398) to 1.9.6 final (f9c96ec)
+* Update tmdbsimple 2.2.0 (ff17893) to 2.2.6 (310d933)
+* Update Tornado_py3 Web Server 6.0.3 (ff985fe) to 6.0.4 (b4e39e5)
+* Update urllib3 release 1.25.6 (4a6c288) to 1.25.9 (a5a45dc)
+* Add Telegram notifier
+* Change enable image caching on browse pages
+* Change update sceneNameCache after scene names are updated
+* Change add core dedicated base class tvinfo_base to unify future info sources
+* Add exclude ignore words and exclude required words to settings/Search, Edit and View show
+* Add API response field `global exclude ignore` to sg.listignorewords endpoint
+* Add API response field `global exclude require` to sg.listrequirewords endpoint
+* Change improve Popen resource usage under py2
+* Add overall failure monitoring to History/Connect fails (renamed from "Provider fails")
+* Change log exception during updateCache in newznab
+* Change make Py3.9 preparations
+* Change anime "Available groups" to display "No groups listed..." when API is fine with no results instead of blank
+* Change improve clarity of anime group lists by using terms Allow list and Block list
+* Change add alternative locations for git.exe on Windows with a log warning
+* Add link to the wiki setup guide for NZBGet and SABnzbd at Search Settings/"NZB Results"
+* Change API version to 13
+* .
+
+
+### 0.21.49 (2020-09-19 20:40:00 UTC)
+
+* Change make make test_encrypt hardware independent
+* Fix add `cf_clearance` to two providers that use CF IUAM, Scenetime and Torrenting
+* Change convert Scenetime Quicktime SD release titles to formal SD quality title
+* .
+
+
+### 0.21.48 (2020-09-18 21:00:00 UTC)
+
+* Change typo on search_episode_subtitles when subtitles are disabled
+* Fix enabled encrypt option on startup under py3
+* .
+
+
+### 0.21.47 (2020-09-17 16:10:00 UTC)
+
+* Change add warning to logs for enabled providers where `cf_clearance` cookie is missing
+* Fix backlog search in season search mode
+* Fix don't search if subtitles disabled
+* .
+
+
+### 0.21.46 (2020-09-16 20:00:00 UTC)
+
+* Fix TorrentDay and IPTorrents. Important: user must add browser cookie `cf_clearance` to provider 'Cookies' setting.
+  If `cf_clearance` not found in browser, log out, delete site cookies, refresh browser, `cf_clearance` will be created.
+* .
+
+
+### 0.21.45 (2020-09-11 16:25:00 UTC)
+
+* Fix autoProcessTV.py to use `config.readfp` under py2 as `config.read_file` is py3.x+.
+* .
+
+
+### 0.21.44 (2020-09-11 10:10:00 UTC)
+
+* Fix thesubdb subtitle service under py3
+* Change autoProcessTV.py to remove bytestring identifiers that are printed under py3
+* Fix saving nzb data to blackhole under py3
+* .
+
+
+### 0.21.43 (2020-09-09 19:20:00 UTC)
+
+* Add missing parameter 'failed' to sg.postprocess
+* Change API rename sg.`listrequiedwords` typo endpoint to sg.`listrequirewords`
+* Change API rename sg.`setrequiredwords` endpoint to sg.`setrequirewords`
+* Change API responses of sg.listrequirewords and sg.setrequirewords to `require words` instead of `required words`
+* Add API aliases for old endpoint names with old responses for backwards compatibility
+* Fix legacy command help for episode.search
+* Fix sg.show.ratefanart
+* Fix sg.logs command wrongly mapped to legacy logs command
+* Change return API data depending on old/new method call used for require words
+* Change add missing parameter docs for CMD_SickGearSetDefaults
+* Fix API CMD_SickGearSetDefaults save to config
+* Change increase API version to 12
+* Change remove whitespaces from parameter docu
+* .
+
+
+### 0.21.42 (2020-08-04 16:10:00 UTC)
+
+* Fix SickBeard search API compatibility issue
+* .
+
+
+### 0.21.41 (2020-07-31 09:25:00 UTC)
+
+* Update NZBGet extension 2.5 to 2.6
+* .
+
+
+
+### 0.21.40 (2020-07-20 22:00:00 UTC)
+
+* Change allow Python 3.8.5
+* .
+
+
+### 0.21.39 (2020-07-14 01:15:00 UTC)
+
+* Change allow Python 3.8.4
+* .
+
+
+### 0.21.38 (2020-07-08 23:15:00 UTC)
+
+* Change add handling for when a dev db is based on an older production db
+* Update UnRar for Windows 5.90 to 5.91 x64
+* Fix saving Trakt notification under py3
+* .
+
+
+### 0.21.37 (2020-06-20 19:20:00 UTC)
+
+* Fix Anime cards images
+* Fix ETTV torrent provider
+* .
+
+
+### 0.21.36 (2020-05-26 16:45:00 UTC)
+
+* Change improve Cloudflare connectivity
+* Change Cheetah3 min version to 3.2.5 (Admin user upgrade: `python.exe -m pip install --no-cache-dir --force-reinstall --upgrade Cheetah3`)
+* .
+
+
+### 0.21.35 (2020-05-25 01:30:00 UTC)
+
+* Fix RarBG under py2
+* .
+
+
+### 0.21.34 (2020-05-21 14:50:00 UTC)
+
+* Fix edit show "Upgrade once"
+* .
+
+
+### 0.21.33 (2020-05-15 08:25:00 UTC)
+
+* Change allow Python 3.8.3
+* .
+
+
+### 0.21.32 (2020-05-14 15:00:00 UTC)
+
+* Change improve Cloudflare connectivity
+* .
+
+
+### 0.21.31 (2020-05-13 19:10:00 UTC)
+
+* Fix correct type for hashlib call under py3
+* Change improve loading logic, stop loop when reloading and only call location.reload(); once
+* Fix RarBG under py3
+* .
+
+
+### 0.21.30 (2020-04-30 10:20:00 UTC)
+
+* Fix Milkie torrent provider breaking changes
+* .
+
+
+### 0.21.29 (2020-04-29 02:10:00 UTC)
+
+* Change update fallback timezone info file to 2020a
+* Fix TVEpisodeSample to fix comparison on patterns with limited multi ep naming
+* Update Js2Py 0.64 (7858d1d) to 0.70 (f297498)
+* .
+
+
+### 0.21.28 (2020-04-24 09:40:00 UTC)
+
+* Change improve Cloudflare connectivity 
+* .
+
+
+### 0.21.27 (2020-04-22 20:35:00 UTC)
+
+* Update TZlocal 2.0.0b3 (410a838) to 2.1b1 (dd79171)
+* Change Emby notifier to add unofficial support for Jellyfin
+* Change Filelist torrent provider
+* Fix regex references in sgmllib3k
+* Fix settings/Notifications/Emby/"Discover" Emby/Jellyfin server in py3
+* Change add allow_base to clean_host, clean_hosts to permit the base address format Jellyfin introduced at 10.4.0
+* .
+
+
+### 0.21.26 (2020-04-13 00:30:00 UTC)
+
+* Fix AttributeError in anime manager while editing show (part deux)
+* Fix using lib logger and not global logger in anime lib
+* .
+
+
+### 0.21.25 (2020-04-10 01:50:00 UTC)
+
+* Fix Kodi uniqueid tag not validated during import
+* Change slightly improve performance iterating metadata providers
+* Fix AttributeError in anime manager while editing show
+* Remove DigitalHive torrent provider
+* Fix failure time reset of service URLs
+* Change improve clarity of show update/refresh API failure message
+* .
+
+
+### 0.21.24 (2020-04-04 00:30:00 UTC)
+
+* Fix use release group for Propers check from history if status is snatched
+* Change add provider filter fallbacks into Propers search flow
+* .
+
+
+### 0.21.23 (2020-03-31 10:00:00 UTC)
+
+* Update UnRar for Windows 5.80 to 5.90 x64
+* Fix viewing Manage/Bulk Change" page skews "Added last..." list
+* .
+
+
+### 0.21.22 (2020-03-20 20:00:00 UTC)
+
+* Fix Bulk Change/Edit for py3
+* .
+
+
+### 0.21.21 (2020-03-11 21:15:00 UTC)
+
+* Fix get_network_timezone
+* .
+
+
+### 0.21.20 (2020-03-11 18:35:00 UTC)
+
+* Fix timezone handling on Windows to correct timestamps related to file system and db episode management
+* .
+
+
+### 0.21.19 (2020-03-08 15:45:00 UTC)
+
+* Change update provider TL from v4/classic to V5
+* Fix webapi (add show) wrong error message if show is not at info source
+* .
+
+
+### 0.21.18 (2020-03-04 19:20:00 UTC)
+
+* Fix NotifierFactory AttributeError on first run init
+* .
+
+
+### 0.21.17 (2020-03-03 21:35:00 UTC)
+
+* Fix do not process magnet links in search results
+* Fix saving media process settings
+* Add handler for Emby user access 'Enable access to all libraries', specifying folder access rights operate as normal
+* .
+
+
+### 0.21.16 (2020-02-26 15:10:00 UTC)
+
+* Change alert users of Python 3.8.1 or 3.7.6 to change Python version due to a known critical issue parsing URLs
+* .
+
+
+### 0.21.15 (2020-02-25 08:50:00 UTC)
+
+* Fix disable Media Process/Extra Scripts due to security alert
+* Fix missing __hash__ for tvshow/tvepisode obj's
+* .
+
+
+### 0.21.14 (2020-02-22 17:55:00 UTC)
+
+* Fix manual search status change on display show
+* Fix encoding issue in Boxcar2, Pushbullet, and Pushover notifiers
+* Fix ParseResult logging during Process Media
+* Fix subtitle providers that don't use auth
+* Fix rTorrent exception handling
+* .
+
+
+### 0.21.13 (2020-02-08 20:55:00 UTC)
+
+* Fix Windows Kodi episode library update
+* .
+
+
+### 0.21.12 (2020-02-02 00:40:00 UTC)
+
+* Fix handling the error when failing to remove a file
+* .
+
+
+### 0.21.11 (2020-02-01 21:40:00 UTC)
+
+* Change ended show mark "[ ! ]" of view-show/"Change show" pull down because Chromium removed the CSS method
+* Fix creating show list when there is no list at the cycle of backlog search spread
+* .
+
+
+### 0.21.10 (2020-01-30 21:00:00 UTC)
+
+* Fix init of custom newznab categories
+* Change improve clarity of custom newznab category selection with "+/-" and usage text
+* .
+
+
+### 0.21.9 (2020-01-28 01:00:00 UTC)
+
+* Fix reading service.py under Docker/Linux
+* Fix a particular case with Add show for imported shows
+* Change enforce reading text files as utf8 on environments that don't e.g. Docker
+* .
+
+
+### 0.21.8 (2020-01-27 09:00:00 UTC)
+
+* Fix issue processing files with no quality parsed
+* Change remove nonsense text that quality of pp item is from snatch history given that it may not be
+* Fix update NameCache in case show name changes
+* .
+
+
+### 0.21.7 (2020-01-24 15:05:00 UTC)
+
+* Fix rTorrent py3 compat
+* Fix edit show with multiple list values under py3
+* Change improve search performance of some providers
+* Change cache control of static files sent to browser to ensure page content is updated
+* .
+
+
+### 0.21.6 (2020-01-21 22:30:00 UTC)
+
+* Fix Kodi service addon + bump to 1.0.7 (select "Check for updates" on menu of "SickGear Add-on repository")
+* Change Kodi Add-on/"What's new" list order to be latest version info at top
+* Add output to SG log when a new Kodi Add-on version is available for upgrade
+* Fix a rare post processing issue that created `dictionary changed size` error
+* Fix ensure PySocks is available for Requests/urllib3
+* Fix fanart image update issue
+* Change add examples that show scheme and authentication usage to config/general/advanced/"Proxy host"
+* Change add warning that Kodi Add-on requires IP to setting config/general/"Allow IP use for connections"
+* Change About page version string
+* .
+
+
+### 0.21.5 (2020-01-15 02:25:00 UTC)
+
+* Update Fuzzywuzzy 0.17.0 (778162c) to 0.17.0 (0cfb2c8)
+* Fix multi-episode .nfo files
+* .
+
+
+### 0.21.4 (2020-01-12 17:40:00 UTC)
+
+* Change try to integrity verify episode .nfo files even if tvshow.nfo can't be parsed
+* .
+
+
+### 0.21.3 (2020-01-12 17:11:00 UTC)
+
+* Fix gracefully handle tvshow.nfo files that fail to be xml parsed
+* .
+
+
+### 0.21.2 (2020-01-12 14:00:00 UTC)
+
+* Fix Kodi meta Nfo files to workaround a Kodi library update crash bug that may occur on particular systems
+* .
+
+
+### 0.21.1 (2020-01-10 14:45:00 UTC)
+
+* Fix viewing a show added before any application configuration is saved (very rare under normal use)
+* .
+
+
+### 0.21.0 (2020-01-10 00:40:00 UTC)
+
+* Change core system to improve performance and facilitate multi TV info sources
+* Change migrate core objects TVShow and TVEpisode and everywhere that these objects affect.
+* Add message to logs and disable ui backlog buttons when no media provider has active and/or scheduled searching enabled
+* Change views for py3 compat
+* Change set default runtime of 5 mins if none is given for layout Day by Day
+* Change if no qualities are wanted, exit manual search thread
+* Change add case insensitive ordering to anime black/whitelist
+* Fix anime groups list not excluding whitelisted stuff
+* Add OpenSubtitles authentication support to config/Subtitles/Subtitles Plugin
+* Add "Enforce media hash match" to config/Subtitles Plugin/Opensubtitles for accurate subs if enabled, but if disabled,
+  search failures will fallback to use less reliable subtitle results
+* Update NZBGet Process Media extension, SickGear-NG 1.7 to 2.4
+* Update Kodi addon to 1.0.3 to 1.0.4
+* Change requirements.txt for Cheetah3 to minimum 3.2.4
+* Change update SABnzbd sabToSickBeard
+* Change update autoProcessTV
+* Add Apprise 0.8.0 (6aa52c3)
+* Change use GNTP (Growl Notification Transport Protocol) from Apprise
+* Change add multi host support to Growl notifier
+* Fix Growl notifier when using empty password
+* Change update links for Growl notifications
+* Change config/Notifications/Growl links and guidance
+* Change deprecate confg/Notifications/Growl password field as these are now stored with host setting
+* Add hachoir_py3 3.0a6 (5b9e05a)
+* Add sgmllib3k 1.0.0
+* Update soupsieve 1.9.1 (24859cc) to soupsieve_py2 1.9.5 (6a38398)
+* Add soupsieve_py3 2.0.0.dev (69194a2)
+* Add Tornado_py3 Web Server 6.0.3 (ff985fe)
+* Add xmlrpclib_to 0.1.1 (c37db9e)
+* Remove ancient Growl lib 0.1
+* Change remove Twitter notifier
+* Remove redundant httplib2 
+* Remove redundant oauth2
+* Fix prevent infinite memoryError from a particular jpg data structure
+* Change browser_ua for py3
+* Change feedparser for py3
+* Change Subliminal for py3
+* Change Enzyme for py3
+* Fix Guessit
+* Fix parse_xml for py3
+* Fix name parser with multi eps for py3
+* Fix tvdb_api fixes for py3 (search show)
+* Fix config/media process to only display "pattern is invalid" qtip on "Episode naming" tab if the associated field is
+  actually visible. Also, if the field becomes hidden due to a setting change, hide any previously displayed qtip.
+* Remove xmltodict library
+* Update ADBA for py3
+* Add ability to use multiple SG apikeys 
+* Add UI for multiple apikeys to config/General/Web Interface
+* Add jquery-qrcode 0.17.0
+* Change add apikey name to ERROR log messages
+* Change add logging of errors from api
+* Change add remote ip to error message
+* Change add print command name for api in debug log
+* Change add warning message to log if old Sick-Beard api call is used
+* Change add an api call mapping helper for name changed functions (for printed warnings)
+* Change ui typo in apiBuilder
+* Fix display of fanart in apibuilder
+* Add help command to apiBuilder and fix help call
+* Fix api add shows
+* Change fix api sg.searchqueue output
+* Add missing api sg.show.delete parameter "full"
+* Add missing api sg.setdefaults and sg.shutdown methods
+* Change increase api version because missing sg.* methods are added
+* Change add some extra checks for Sick-Beard call add (existing) show
+* Change patch imdbpie to add cachedir folder and set imdbpie cachedir in SG
+* Fix force search return values
+* Update attr 19.2.0.dev0 (154b4e5) to 19.2.0.dev0 (daf2bc8)
+* Update Beautiful Soup 4.7.1 (r497) to 4.8.1 (r540)
+* Update bencode to 2.1.0 (e8290df)
+* Update cachecontrol library 0.12.4 (bd94f7e) to 0.12.5 (007e8ca)
+* Update Certifi 2019.03.09 (401100f) to 2019.06.16 (84dc766)
+* Update ConfigObj 5.1.0 (a68530a) to 5.1.0 (45fbf1b)
+* Update dateutil 2.8.0 (c90a30c) to 2.8.1 (fc9b162)
+* Update DiskCache library 3.1.1 (2649ac9) to 4.0.0 (2c79bb9)
+* Update feedparser 5.2.1 (2b11c80) to 6.0.0b1 (d12d3bd)
+* Update Fuzzywuzzy 0.15.1 to 0.17.0 (778162c)
+* Update Hachoir library 2.0a6 (c102cc7) to 2.0a6 (5b9e05a)
+* Update Js2Py 0.64 (efbfcca) to 0.64 (7858d1d)
+* Update MsgPack 0.6.1 (737f08a) to 0.6.1 (05ff11d)
+* Update rarfile 3.0 (2704344) to 3.1 (1b14c85)
+* Update Requests library 2.22.0 (0b6c110) to 2.22.0 (3d968ff)
+* Update Send2Trash 1.3.0 (a568370) to 1.5.0 (66afce7)
+* Update Six compatibility library 1.12.0 (8da94b8) to 1.13.0 (ec58185)
+* Update tmdb_api to tmdbsimple 2.2.0 (ff17893)
+* Update TZlocal 2.0.0.dev0 (b73a692) to 2.0.0b3 (410a838)
+* Update unidecode module 1.0.22 (a5045ab) to 1.1.1 (632af82)
+* Update urllib3 release 1.25.2 (49eea80) to 1.25.6 (4a6c288)
+* Change simplify parsing TVDB images
+* Fix setting episodes wanted when adding show
+* Fix _get_wanted and add test for case when all episodes are unaired
+* Change add a once a month update of tvinfo show mappings to the daily updater
+* Change autocorrect ids of new shows by updating from -8 to 31 days of the airdate of episode one
+* Add next run time to Manage/Show Tasks/Daily show update
+* Change when fetching imdb data, if imdb id is an episode id then try to find and use real show id
+* Change delete diskcache db in imdbpie when value error (due to change in Python version)
+* Change during startup, cleanup any cleaner.pyc/o to prevent issues when switching python versions
+* Add .pyc cleaner if python version is switched
+* Change rebrand "SickGear PostProcessing script" to "SickGear Process Media extension"
+* Change improve setup guide to use the NZBGet version to minimise displayed text based on version
+* Change NZBGet versions prior to v17 now told to upgrade as those version are no longer supported - code has actually
+  exit on start up for some time but docs were outdated
+* Change comment out code and unused option sg_base_path
+* Change supported Python version 2.7.9-2.7.18 inclusive expanded to 3.7.1-3.8.1 inclusive
+* Change pidfile creation under Linux 0o644
+* Fix long path issues with Windows process media
+* Fix search result priority for nzbget
+* Change move priority property to SearchResult base class
+* Add new test for wanted whole first season (add show)
+* Change SickGear-NG version
+* Add persistent meta language selection to first step of add show + flag images to the drop down
+* Change Kodi show nfo tag 'episodeguide' to use v2.0 format
+* Change Kodi show nfo add tag show/premiered and use full date
+* Change Kodi show nfo add tag uniqueid and add missing attributes for episode nfo
+* Change use Kodi metadata.tvdb.com repo api_key for requests that the addon will make
+* Change Kodi show nfo remove tags 'episodeguideurl', 'indexer', and 'year' as deprecated
+* Change Kodi show nfo remove tags 'id'
+* Change output non valid xml that Kodi will accept
+* Change remove redundant py26 version check
+* Fix reduce quote usage to optional
+* Change improve Scenetime + SkyTorrent provider recent search performance to process new items since the previous cycle
+* .
+
+
+### 0.20.18 (2019-12-30 12:15:00 UTC)
+
+* Update UnRar for Windows 5.71 to 5.80 x64
+* .
+
+
+### 0.20.17 (2019-12-25 01:40:00 UTC)
+
+* Fix Synology DownloadStation test dev mode
+* .
+
+
+### 0.20.16 (2019-12-25 00:40:00 UTC)
+
+* Fix SkyTorrents provider
+* Fix download link quote url process
+* Fix remove Synology DownloadStation test dev mode
+* .
+
+
+### 0.20.15 (2019-12-23 22:40:00 UTC)
+
+* Change overhaul qBittorrent 4.2.1 client to add compatibility for breaking API 2.4
+* Add search setting for qBittorrent client "Start torrent paused"
+* Add search setting for qBittorrent client "Add release at top priority"
+* Add option choose custom variable to use for label in rTorrent Torrent Results
+* Add warning to rTorrent users not to use space in label
+* Change overhaul DiskStation client to add compatibility for latest API
+* Change improve Synology DownloadStation functions
+* Add search setting for DiskStation client "Start torrent paused"
+* Fix the priority set for snatched items is now also set for episodes without air date
+* Change NZBGet client to use property .priority of SearchResult
+* .
+
+
+### 0.20.14 (2019-12-20 00:15:00 UTC)
+
+* Fix fetching static files for Kodi repo
+* .
+
+
+### 0.20.13 (2019-12-16 04:00:00 UTC)
+
+* Fix TL provider - replace user/pass with digest auth method
+* Change improve TL and IPT provider recent search performance to process new items since the previous cycle
+* Change log a tip for TL and IPT users who have not improved on the default site setting "Torrents per page"
+* Add recommended.txt file with recommended libs that can be installed via: python -m pip install -r recommended.txt
+* Fix saving .nfo metadata where the file name contains unicode on certain Linux OS configurations
+* .
+
+
+### 0.20.12 (2019-12-09 16:30:00 UTC)
+
+* Fix using multiple hostnames with config General/Interface/"Allowed browser hostnames"
+* Add config General/Interface/"Allow IP use for connections"
+* Change add WrongHostWebHandler to handle a bad hostname request with a 404 response
+* Fix Shazbat torrent provider backlog issue
+* .
+
+
+### 0.20.11 (2019-11-30 02:45:00 UTC)
+
+* Remove redundant tvdb_api v1
+* Change update Emby api
+* Fix update CF IUAM handler
+* .
+
+
+### 0.20.10 (2019-11-25 23:45:00 UTC)
+
+* Fix history activity hits when there are no stats
+* Fix 401 authentication issues caused by Requests lib using Linux environment vars
+* .
+
+
+### 0.20.9 (2019-11-24 21:35:00 UTC)
+
+* Change improve handling of poster/banner thumb URLs
+* .
+
+
+### 0.20.8 (2019-11-24 13:40:00 UTC)
+
+* Change improve TD provider recent search performance to process new items since the previous cycle
+* Change log a tip for TD users who have not improved on the default site setting "Torrents per page" 
+* Change tweak hoverover highlight on menu item Shows/History for when History is the home page
+* Change update tvdb_api to 3.0.0
+* Change improve fetching TVDB thumbnails
+* Change add new 'banner_thumb' and 'poster_thumb' direct links
+* Change artwork domain to new artwork domain with fallback URLs
+* Change improve handling of Plex auth failure
+* .
+
+
+### 0.20.7 (2019-11-10 14:40:00 UTC)
+
+* Fix configured Plex notification hosts that don't start with "http"
+* Add exclude "Specials" when pruning with option edit show/Other/"Keep up to"
+* .
+
+
+### 0.20.6 (2019-11-04 22:15:00 UTC)
+
+* Change move config migrator earlier up in the startup phase and add capability to gracefully downgrade config file
+* Remove POTuk torrent provider
+* Remove WOP torrent provider
+* .
+
+
+### 0.20.5 (2019-10-18 00:01:00 UTC)
+
+* Fix order for option edit show/Other/"Keep up to"
+* .
+
+
+### 0.20.4 (2019-09-10 16:30:00 UTC)
+
+* Change improve TVChaosUK search range, and also to recognise more of its random release names in results
+* .
+
+
+### 0.20.3 (2019-08-27 18:50:00 UTC)
+
+* Fix provider LimeTorrents
+* .
+
+
+### 0.20.2 (2019-08-10 00:25:00 UTC)
+
+* Fix some missing reference issues in webserve
+* Add a link 'FAQ: Episode not found / Snatch failed' to 'View Log File'
+* Fix Shazbat torrent provider
+* .
+
+
+### 0.20.1 (2019-08-02 20:45:00 UTC)
+
+* Change ensure TVDb statuses display as "Continuing" on home page where applicable
+* Change improve handling an enabled Emby server that becomes unreachable
+* Change improve performance of parsing provider search results
+* .
+
+
+### 0.20.0 (2019-07-15 21:25:00 UTC)
+
+* Change if episode name is not known at point of rename, then use 'tba'
+* Add "Use dots in show.name path" to config/General/Misc, this will only affect newly added shows
+* Change displayed folder on add show page to update based on "Use dots in show.name path" setting
+* Update attr 18.3.0.dev0 (55642b3) to 19.2.0.dev0 (de84609) 
+* Update Beautiful Soup 4.6.3 (r475) to 4.7.1 (r497)
+* Add soupsieve 1.9.1 (24859cc)
+* Add functools_lru_cache (soupsieve dep) 1.5 (21e85f5)
+* Update CacheControl library 0.12.5 (0fedbba) to 0.12.5 (007e8ca)    
+* Update Certifi 2018.11.29 (10a1f8a) to 2019.03.09 (401100f)
+* Update dateutil 2.7.5 (e954819) to 2.8.0 (c90a30c)
+* Update DiskCache library 3.1.1 (05cac6a) to 3.1.1 (2649ac9)
+* Update Hachoir library 2.0a3 to 2.0a6 (c102cc7)
+* Update html5lib 1.1-dev (4f92357) to 1.1-dev (4b22754)
+* Update IMDb-pie 5.6.3 (4220e83) to 5.6.4 (f695e87)
+* Update MsgPack 0.6.0 (197e307) to 0.6.1 (737f08a)
+* Update profilehooks module 1.10.1 (fdbf19d) to 1.11.0 (e17f378)
+* Update pyjsparser 2.4.5 (39b468e) to 2.7.1 (5465d03)
+* Update PySocks 1.6.8 (b687a34) to 1.7.0 (91dcdf0)
+* Update Requests library 2.21.0 (e52932c) to 2.22.0 (aeda65b)
+* Update scandir 1.9.0 (9ab3d1f) to 1.10.0 (982e6ba)
+* Update Six compatibility library 1.12.0 (d927b9e) to 1.12.0 (8da94b8)
+* Update Tornado Web Server 5.1.1 (cc2cf07) to 5.1.1 (a99f1471)
+* Update TZlocal 1.4 to 2.0.0.dev0 (b73a692)
+* Update unidecode module 1.0.22 (578cdb9) to 1.0.22 (a5045ab)
+* Update urllib3 release 1.24.3 (324e47a) to 1.25.2 (49eea80)
+* Update win_inet_pton 1.0.1 (934a852) to 1.1.0 (57e3558)
+* Update xmltodict library 0.11.0 (79ac9a4) to 0.12.0 (f3ab7e1)
+* Change sickgear.py can now be run as start up instead of SickBeard.py
+* Change refactor startup functions to prevent possible latency issues with systemd
+* Add startup loading page
+* Change restart to use loading page
+* Add upgrade messages for sickbeard, cache, and failed db upgrade processes to loading page
+* Change add WorkingDirectory to systemd startup prevents startup git issue
+* Change improve MagnetDLProvider latest releases search
+* Add option to TVChaosUK settings, 'Send "Say thanks!"'
+* .
+
+
+### 0.19.10 (2019-07-10 17:42:00 UTC)
+
+* Fix catch error on systems with no local timezone
+* .
+
+
+### 0.19.9 (2019-07-05 23:30:00 UTC)
+
+* Change Anonymous redirect misuse of dereferer.org (was removed from SG in 2015) to nullrefer.com service
+* .
+
+
+### 0.19.8 (2019-07-01 12:00:00 UTC)
+
+* Fix the develop branch Travis build badge on GitHub homepage
+* .
+
+
+### 0.19.7 (2019-06-27 12:05:00 UTC)
+
+* Fix FF/WF display images on viewing show list
+* .
+
+
+### 0.19.6 (2019-06-24 00:15:00 UTC)
+
+* Change add rTorrent 0.9.7 compatibility
+* Change improve Cloudflare connectivity
+* .
+
+
+### 0.19.5 (2019-06-13 18:25:00 UTC)
+
+* Update Js2Py 0.43 (da310bb) to 0.64 (efbfcca)
+* Change update Cloudflare anti-bot handler
+* Fix force reload all images and don't force reload all images for ended shows during show update
+* .
+
+
+### 0.19.4 (2019-06-09 02:30:00 UTC)
+
+* Change improve post processing checks for complete folder names
+* .
+
+
+### 0.19.3 (2019-06-07 21:40:00 UTC)
+
+* Fix "too many SQL variables" with over 999 shows when updating name cache
+* .
+
+
+### 0.19.2 (2019-06-07 11:55:00 UTC)
+
+* Change prevent post processing under a parent (or show root) folder
+* .
+
+
+### 0.19.1 (2019-06-06 00:00:00 UTC)
+
+* Change ignore word "Spanish" to not match Spanish Princess
+* Remove BeyondHD torrent provider (API nuked)
+* Change TVDb mappings
+* .
+
+
+### 0.19.0 (2019-05-08 01:10:00 UTC)
+
+* Update attrs 18.2.0.dev0 (c2bc831) to 18.3.0.dev0 (55642b3)
+* Update CacheControl library 0.12.5 (cd91309) to 0.12.5 (0fedbba)
+* Update Certifi 2018.10.15 (a462d21) to 2018.11.29 (10a1f8a)
+* Update dateutil 2.7.2 (49690ee) to 2.7.5 (e954819)
+* Update DiskCache library 3.0.6 (6397269) to 3.1.1 (05cac6a)
+* Update html5lib 1.1-dev (e9ef538) to 1.1-dev (4f92357)
+* Update idna library 2.7 (0f50bdc) to 2.8 (032fc55)
+* Update MsgPack 0.5.6 (d4675be) to 0.6.0 (197e307)
+* Update Requests library 2.21.0 (c452e3b) to 2.21.0 (e52932c)
+* Update SimpleJSON 3.16.0 (e2a54f7) to 3.16.1 (ce75e60)
+* Update Six compatibility library 1.11.0 (0b4265e) to 1.12.0 (d927b9e)
+* Update urllib3 release 1.24.1 (a6ec68a) to 1.24.3 (324e47a)
+* Change suppress logging false positive of bad Emby request
+* .
+
+
+### 0.18.23 (2019-05-07 12:15:00 UTC)
+
+* Fix Milkie torrent provider
+* .
+
+
+### 0.18.22 (2019-05-06 19:25:00 UTC)
+
+* Update UnRar for Windows 5.70 to 5.71 x64
+* Change improve clarity for media provider search task
+* Add Milkie torrent provider
+* Change check manual search of illegal UNKNOWN status and change it to SKIPPED
+* Change set status for shows without location
+* Change set status to SKIPPED/UNAIRED when update is exited early
+* .
+
+
+### 0.18.21 (2019-04-26 09:35:00 UTC)
+
+* Change torrent client post process script to be compatible with Dash (tested with Ubuntu 18.04 LTS)
+* .
+
+
+### 0.18.20 (2019-04-23 23:10:00 UTC)
+
+* Add NinjaCentral usenet provider
+* Remove Nzb.org usenet provider (r.i.p)
+* Remove Milkie torrent provider (last activity > 3 months)
+* Fix setting ignore/require words in webapi
+* Change handle TVDb api returns None for some shows as 'seriesName'
+* .
+
+
+### 0.18.19 (2019-04-19 02:00:00 UTC)
+
+* Fix season search at provider ETTV
+* Change improve IMDb id parsing
+* .
+
+
+### 0.18.18 (2019-03-25 16:45:00 UTC)
+
+* Fix "Search now" under reverse proxy configurations (credit: nojp)
+* .
+
+
+### 0.18.17 (2019-03-17 08:50:00 UTC)
+
+* Fix Cloudflare issue (affects TorrentDay and others)
+* Fix provider Blutopia
+* Change keep ignored status even when file exists during show update
+* Change improve TVDb invalid show detection
+* .
+
+
+### 0.18.16 (2019-02-26 21:15:00 UTC)
+
+* Update UnRar for Windows 5.61 to 5.70
+* Fix provider WOP 
+* .
+
+
+### 0.18.15 (2019-02-21 15:30:00 UTC)
+
+* Change improve Zooqle
+* Change log bad torrent data
+* Change search HorribleSubs without fansub groups
+* Remove provider Anizb
+* Change improve handling Trakt API response errors with watchlists
+* Fix TV info source locked id check
+* .
+
+
+### 0.18.14 (2019-02-11 15:10:00 UTC)
+
+* Fix ETTV provider cache search
+* Fix Snowfl provider
+* Fix HorribleSubs provider single digit episode search 
+* Change TokyoToshokan provider to prefer magnets and ignore invalid nyaa links
+* Fix saving duplicate filename extension .nzb and .torrent
+* .
+
+
+### 0.18.13 (2019-02-09 16:00:00 UTC)
+
+* Fix Nyaa provider
+* Fix HorribleSubs provider
+* .
+
+
+### 0.18.12 (2019-02-07 03:55:00 UTC)
+
+* Change improve DiskStation 6.2 connectivity and error logging
+* Fix TokyoToshokan
+* .
+
+
+### 0.18.11 (2019-02-03 13:50:00 UTC)
+
+* Add hd/sd quality detection for x265 hevc (to use; remove x265 and hevc from global ignore list)
+* Add prefer x265/hevc releases over x264 at equal qualities
+* Fix EpisodeView Webcal link for proxy use
+* Fix UI issue with /api/builder -> SickGear.Episode.SetStatus
+* Change provider Rarbg
+* .
+
+
+### 0.18.10 (2019-01-11 14:00:00 UTC)
+
+* Fix using ampersand with find show search input
+* .
+
+
+### 0.18.9 (2019-01-08 01:00:00 UTC)
+
+* Change ensure utf-8 locale for Ubuntu snap
+* Change remove non-release group stuff from newnab results
+* Add detection of NZBHydra and NZBHydra 2 to config providers
+* Remove Torrentz2
+* .
+
+
+### 0.18.8 (2018-12-18 21:00:00 UTC)
+
+* Change first run GUI defaults to enable fanart and episode view as home
+* Fix an issue in the Travis CI test system used by GitHub
+* Fix potential issue parsing IMDb response
+* Update IMDb-pie 5.6.3 (df7411d1) to 5.6.3 (4220e83)
+* .
+
+
+### 0.18.7 (2018-12-14 01:00:00 UTC)
+
+* Fix saving NZBGet priority to Normal
+* Change hide "More results" between add show searches
+* .
+
+
+### 0.18.6 (2018-12-12 19:30:00 UTC)
+
+* Change to public IMDb lists is now handled when adding a list
+* Change IMDb cards view to feedback when a list has no TV shows
+* Change IMDb cards view to include TV Mini Series
+* Change add "list more" to list choices on IMDb cards view
+* Change IMDb requests to be https
+* .
+
+
+### 0.18.5 (2018-12-10 12:15:00 UTC)
+
+* Change all nzb provider requests to 60s timeout
+* Fix encode str to unicode for get_UWRatio
+* Fix decode given show in add show as 'utf-8' into unicode
+* Change improve UI to account for docker/snap installations
+* Fix snap startup permissions issue
+* Change providers on first run to be alphabetically listed and grouped usenet, torrent, anime
+* Change suppress the redundant first run dateutil zoneinfo warning
+* Update CFScrape 1.6.8 (be0a536) to custom 1.9.5 (be0a536)
+* Update pyjsparser 2.4.5 (cd5b829) to 2.4.5 (39b468e)
+* Update Js2Py 0.43 (c1442f1) to 0.43 (da310bb)
+* Change it's the time of year to wear a fluffy hat
+* .
+
+
+### 0.18.4 (2018-12-04 15:45:00 UTC)
+
+* Fix "Test Emby" notifications output when there are not enough API keys for hosts
+* Change About page to include current base @ version number
+* Change handle when a known season is deleted from indexer but ep data is not deletable locally
+* .
+
+
+### 0.18.3 (2018-12-01 17:35:00 UTC)
+
+* Add Milkie torrent provider
+* .
+
+
+### 0.18.2 (2018-11-30 21:15:00 UTC)
+
+* Remove AlphaReign torrent provider
+* Change minimise library update calls to Kodi and Plex
+* .
+
+
+### 0.18.1 (2018-11-28 15:35:00 UTC)
+* Fix manual search button on Daily Schedule
+* .
+
+
+### 0.18.0 (2018-11-26 19:30:00 UTC)
+
+* Update Beautiful Soup 4.6.0 (r449) to 4.6.3 (r475)
+* Update CacheControl library 0.12.4 (bd94f7e) to 0.12.5 (cd91309)
+* Update Certifi 2018.01.18 (e225253) to 2018.08.24 (8be9f89)
+* Update dateutil module 2.7.2 (ff03c0f) to 2.7.2 (49690ee)
+* Update feedparser 5.2.1 (5646f4c) to 5.2.1 (2b11c80)
+* Update profilehooks module 1.10.0 (0ce1e29) to 1.10.1 (fdbf19d)
+* Update PySocks 1.6.8 (524ceb4) to 1.6.8 (b687a34)
+* Update Requests library 2.15.1 (282b01a) to 2.19.1 (2c6a842)
+* Update scandir module 1.6 (c3592ee) to 1.9.0 (9ab3d1f)
+* Update SimpleJSON 3.13.2 (6ffddbe) to 3.16.0 (e2a54f7)
+* Update Tornado Web Server 5.0.1 (2b2a220a) to 5.1.1 (cc2cf07)
+* Update unidecode module 1.0.22 (81f938d) to 1.0.22 (578cdb9)
+* Update UnRar for Windows 5.60 to 5.61
+* Add idna library 2.7 (0f50bdc)
+* Add urllib3 release 1.23 (7c216f4)
+* Change if old scandir binary module is installed, fallback to slow Python module and inform user to upgrade binary
+* Change site services tester to fallback to http if error with SSL
+* Change postprocessor try to use folder name when filename does not contain show name
+* Change force redirects in TVMaze API to be https
+* Add display first 20 results in "Add show" view with a link to display more
+* Add search results sort by Z to A to "Add show" view
+* Add search results sort by newest aired to "Add show" view
+* Add search results sort by oldest aired to "Add show" view
+* Change requirements.txt Cheetah >= 3.1.0
+* Add bB torrent provider
+* Add Snowfl torrent provider
+* Fix manual search button on displayShow and episode view page
+* Change feedback result of manual search on the clicked button image/tooltip
+* Change reduce browser I/O on displayShow
+* Fix displayShow bug where click holding on a season btn and then dragging away leaves 50% white
+* Change Show List text "Search Show Name" to "Filter Show Name", and "Reset Search" to "Reset Filter" for clarity
+* Change when getting a non existing folder, add the failed location to log messages
+* Change add pulsing effect to warning indicators in navbar
+* Add show search ability to menu Shows/"Add show"
+* Change simplify options on final step of Add show
+* Add quick set suggestion statuses in Episode Status Manager. Helpful for orphan "Snatches", or changes to "Skipped" etc.
+* Change DisplayShow manual search button busy animation
+* Add history view layouts to "Shows" menu
+* Add a current layout indicator to "Shows"/"History" menu item
+* Add the five last added shows to "Shows" menu under item "[1/2]"
+* Change relabel ui "Episode Schedule" and "Episode View" to "Daily Schedule"
+* Change displayShow, move table header sorting chevron images from right side of column to before text
+* Change displayShow, move plotinfo from right side of name column to before the episode text
+* Fix use correct columns for sorting on displayShow
+* Fix sort by episode number on displayShow
+* Change add images for manual search finished on displayShow to indicate completed fully (green) or low quality (bronze)
+* Change improve image sizes to reduce page overhead
+* Fix make release group comparison for proper/repack search case insensitive
+* .
+
+
+### 0.17.15 (2018-11-24 20:30:00 UTC)
+
+* Fix pruning large watch lists
+* Add Ubuntu snap installer
+* .
+
+
+### 0.17.14 (2018-11-15 08:00:00 UTC)
+
+* Change remove required restart of SickGear after changing label or path settings for rTorrent and qBittorrent
+* .
+
+
+### 0.17.13 (2018-11-08 21:12:00 UTC)
+
+* Fix add filter to data used for alternative scene episode numbers
+* Change don't enable "Scene numbering" for shows without alternative scene episode numbers
+* Change label/summary of editShow/Search/"Scene numbering" to "Editable episode numbers" to improve clarity for its use
+* Change improve summary of addShow/Finally/"Scene numbering"
+* Change improve displayShow tooltips for editable episode number fields
+* .
+
+
+### 0.17.12 (2018-10-23 19:50:00 UTC)
+
+* Change add text search as default for old newznab without supportedParams caps parameter
+* .
+
+
+### 0.17.11 (2018-10-14 18:43:00 UTC)
+
+* Fix post process "Permission denied" caused by removing the !sync file too early in onTxComplete
+* Change onTxComplete copy files logic to mitigate potential issues
+* Change bump onTxComplete version to 1.1
+* Change onTxComplete supported qBittorrent version is 4.13 and newer
+* Change onTxComplete supported uTorrent is 2.2.1
+* Add onTxComplete.bat logging to onTxComplete.log
+* Fix issue with TVChaosUK
+* .
+
+
+### 0.17.10 (2018-10-05 20:15:00 UTC)
+
+* Change improve log stats for rejected items at torrent providers
+* Change when a TVChaosUK response is invalid, wait then retry
+* .
+
+
+### 0.17.9 (2018-10-04 15:40:00 UTC)
+
+* Change improve TVChaosUK
+* .
+
+
+### 0.17.8 (2018-10-02 13:15:00 UTC)
+
+* Fix executing addshow form prematurely
+* .
+
+
+### 0.17.7 (2018-09-26 18:30:00 UTC)
+
+* Fix conflicting chars search with RarBG torrent provider
+* Change improve Zooqle search
+* Fix saving an nzb and a couple of notifs settings as disabled whose defaults were enabled
+* .
+
+
+### 0.17.6 (2018-09-22 09:45:00 UTC)
+
+* Fix propers search for Xspeeds torrent provider
+* Remove BTScene and BitMeTV torrent providers
+* .
+
+
+### 0.17.5 (2018-09-08 13:20:00 UTC)
+
+* Fix error updating shows with certain paths
+* Fix getting XEM absolute numbers for show
+* Fix IMDb info load for redirected ids
+* Fix flags on displayShow (under Linux)
+* Change refactor scene numbering
+* Change update LimeTorrents icon
+* .
+
+
+### 0.17.4 (2018-09-01 03:00:00 UTC)
+
+* Fix typo
+* .
+
+
+### 0.17.3 (2018-09-01 02:10:00 UTC)
+
+* Fix issue with tvdb response data
+* .
+
+
+### 0.17.2 (2018-08-30 15:06:00 UTC)
+
+* Fix Blutopia, Skytorrents, and SpeedCD torrent providers
+* .
+
+
+### 0.17.1 (2018-08-29 17:37:00 UTC)
+
+* Change replace imdb lib with imdb-pie 5.6.3 (df7411d1)
+* Change handle if BTS returns no data
+* Change improve hachoir error handling with bad source metadata
+* .
+
+
+### 0.17.0 (2018-08-24 23:40:00 UTC)
+
+* Change save config values only where reqd. reduces file by up to 75%
+* Add 'Map an NZBGet "DestDir"' setting to config/Search/NZB Results tab (select NZBGet)
+* Add TVDB, TheXem, and GitHub buttons to page History/Layout "Provider fails" that fetches a site Up/Down report
+* Add bubble links to History/Provider fails when more than one provider has failures
+* Add "Keep up to x most recent downloads" to Edit Show/Other
+* Add "Keep up to x most recent downloads" to Manage/Bulk Change/Edit
+* Change append number of downloads to keep to the number of file(s) at Display Show
+* Add "Keep up to x most recent downloads" to add show finally step
+* Add prune to refreshDir/rescan
+* Update Tornado Web Server 5.0.1 (35a538f) to 5.0.1 (2b2a220a)
+* Add HDME torrent provider
+* Add HorribleSubs torrent provider
+* Add ImmortalSeed torrent provider
+* Add Xspeeds torrent provider
+* Change consolidate provider filters into 'Only allow releases that are'
+* Add provider filters, Only allow releases that are ...
+  'scene releases (srrDB/predb listed)', 'or contain' text or regex,
+  'non scene if no recent search results', 'non scene if no active search results',
+  'not scene nuked', and 'nuked if no active search results'
+* Change improve tvdb_api performance; remember if episodes are cached and reload show if not and episodes are requested
+* Change remove redundant torrent URLs and improve provider loader
+* .
+
+
+### 0.16.23 (2018-08-21 21:00:00 UTC)
+
+* Fix detection of existing files
+* Change add sanitize 'imdbid' field in tvdb_api v2
+* Change indexer_id in imdb_info (switchIndexer)
+* .
+
+
+### 0.16.22 (2018-08-18 12:30:00 UTC)
+
+* Change TVDB data parsing for gueststars, writers and genre
+* .
+
+
+### 0.16.21 (2018-07-28 14:15:00 UTC)
+
+* Change TorrentDay
+* Change TVDB API 2 to version 2.2.0
+* .
+
+
+### 0.16.20 (2018-07-17 14:30:00 UTC)
+
+* Change TorrentDay
+* Fix for Emby updater when no folders are returned from API
+* .
+
+
+### 0.16.19 (2018-07-05 18:10:00 UTC)
+
+* Fix Uuid1 Python Bug, add fallback to uuid4 when uuid1 fails with ValueError https://bugs.python.org/issue32502
+* .
+
+
+### 0.16.18 (2018-07-05 14:45:00 UTC)
+
+* Fix Scenetime torrent provider
+* Change disable search torrents on first installation
+* .
+
+
+### 0.16.17 (2018-07-01 01:00:00 UTC)
+
+* Update UnRar for Windows 5.50 to 5.60
+* Fix API save show paused state and API exception raised when no indexer results
+* .
+
+
+### 0.16.16 (2018-06-09 12:13:00 UTC)
+
+* Fix metadata mediabrowser when no actors
+* Add 'vp9' and 'av1' to ignore word list
+* .
+
+
+### 0.16.15 (2018-06-03 21:24:00 UTC)
+
+* Change garbage_name regex
+* . 
+
+
+### 0.16.14 (2018-06-01 15:55:00 UTC)
+
+* Change improve IPT and RarBG providers
+* .
+
+
+### 0.16.13 (2018-05-26 17:00:00 UTC)
+
+* Change add blacklog search terms for anime PROPERS
+* Fix rare case recovery after a server has been down
+* .
+
+
+### 0.16.12 (2018-05-25 00:40:00 UTC)
+
+* Fix anime parser and anime PROPER level
+* .
+
+
+### 0.16.11 (2018-05-22 00:00:00 UTC)
+
+* Fix SickGear-NG.py post processing script
+* .
+
+
+### 0.16.10 (2018-05-21 23:30:00 UTC)
+
+* Fix importing TV shows with utf8 characters in parent folders on Windows
+* Fix utf8 in folders for SickGear-NG.py post processing script, script version bumped 1.5 to 1.6
+* Fix incorrect logic mixing seasons
+* Remove NMA notifier
+* .
+
+
+### 0.16.9 (2018-05-17 15:30:00 UTC)
+
+* Fix authorisation issue affecting some providers
+* .
+
+
+### 0.16.8 (2018-05-17 02:00:00 UTC)
+
+* Fix changing main id via search method
+* .
+
+
+### 0.16.7 (2018-05-14 02:40:00 UTC)
+
+* Fix name_parser_tests for test_extra_info_no_name
+* .
+
+
+### 0.16.6 (2018-05-14 01:00:00 UTC)
+
+* Change improve tolerance to parse a release title with a badly placed episode name
+* Change improve handling tvdb_api data when adding upcoming shows with unfilled data
+* Change search only once per cycle for shows with multiple episodes that air on the same day
+* Fix SpeedCD
+* .
+
+
+### 0.16.5 (2018-05-07 21:15:00 UTC)
+
+* Fix HTTP 422 error when using Plex Username and Password
+* Change how show URLs are made for TV info sources
+* .
+
+
+### 0.16.4 (2018-05-03 12:00:00 UTC)
+
+* Fix PiSexy torrent provider
+* .
+
+
+### 0.16.3 (2018-05-02 13:55:00 UTC)
+
+* Fix issue on displayShow
+* .
+
+
+### 0.16.2 (2018-05-02 00:25:00 UTC)
+
+* Change use copy of showObj for UI to preserve original object structs
+* .
+
+
+### 0.16.1 (2018-05-01 13:20:00 UTC)
+
+* Fix IMDb links to older shows on displayshow and editshow page
+* .
+
+
+### 0.16.0 (2018-04-26 17:10:00 UTC)
+
+* Change Trakt from PIN auth to their new device auth method
+* Change search show result 'exists in db' text into a link to display show page
+* Change increase namecache size and fix deleting items from it when at capacity
+* Change improve security with cross-site request forgery (xsrf) protection on web forms
+* Change improve security by sending header flags httponly and secure with cookies
+* Change improve security with DNS rebinding prevention, set "Allowed browser hostnames" at config/General/Web Interface
+* Change improve test for creating self-signed SSL cert
+* Change force restart when switching SSL on/off
+* Change disable SSL cert verification for logins in pp-scripts
+* Update backports/ssl_match_hostname 3.5.0.1 (r18) to 3.7.0.1 (r28)
+* Update cachecontrol library 0.12.3 (db54c40) to 0.12.4 (bd94f7e)
+* Update chardet packages 3.0.4 (9b8c5c2) to 4.0.0 (b3d867a)
+* Update dateutil library 2.6.1 (2f3a160) to 2.7.2 (ff03c0f)
+* Update feedparser library 5.2.1 (f1dd1bb) to 5.2.1 (5646f4c) - Uses the faster cchardet if installed
+* Change Hachoir can't support PY2 so backport their PY3 to prevent a need for system dependant external binaries like mediainfo
+* Update html5lib 0.99999999/1.0b9 (1a28d72) to 1.1-dev (e9ef538)
+* Update IMDb 5.1 (r907) to 5.2.1dev20171113 (f640595)
+* Update jquery.form plugin 3.51.0 to 4.2.2
+* Update moment.js 2.17.1 to 2.21.0
+* Update profilehooks 1.9.0 (de7d59b) to 1.10.0 (0ce1e29)
+* Update Certifi 2017.07.27 (f808089) to 2018.01.18 (e225253)
+* Update PySocks 1.6.5 (b4323df) to 1.6.8 (524ceb4)
+* Update rarfile 3.0 (3e54b22) to 3.0 (2704344)
+* Update Requests library 2.13.0 (fc54869) to 2.15.1 (282b01a)
+* Update scandir 1.3 to 1.6 (c3592ee)
+* Update SimpleJSON library 3.10.0 (c52efea) to 3.13.2 (6ffddbe)
+* Update Six compatibility library 1.10.0 (r433) to 1.11.0 (68112f3)
+* Update Tornado Web Server 5.0.1 (35a538f) to 5.1.dev1 (415f453)
+* Update unidecode library 0.04.21 (e99b0e3) to 1.0.22 (81f938d)
+* Update webencodings 0.5 (3970651) to 0.5.1 (fa2cb5d)
+* Update xmltodict library 0.10.2 (375d3a6) to 0.11.0 (79ac9a4)
+* .
+
+
+### 0.15.14 (2018-04-20 12:00:00 UTC)
+
+* Change prefer modern html5lib over old to prevent display show issue on systems that fail to clean libs
+* Change add un/pw for cookie support to improve SpeedCD torrent provider
+* Change improve handling faults when downloading .torrent files
+* Remove TorrentBytes provider
+* Change remove redundant log messages for releases never to be cached removing <30% log spam
+* Change remove redundant log messages for items not found in cache removing <10% log spam
+* Fix marking episodes wanted due to parsing malformed non-anime release name as an anime season pack
+* Change speed optimization, compile static name parser regexes once, instead of for every NameParser instance
+* Change remove redundant create regexs log messages removing <10% log spam
+* .
+
+
+### 0.15.13 (2018-04-18 13:50:00 UTC)
+
+* Fix API endpoints for sg.exceptions and exceptions
+* Change improve searching torrent provider BTScene
+* Change improve text for abandoned show IDs
+* Change catch failures to shutdown Emby socket
+* .
+
+
+### 0.15.12 (2018-04-17 14:10:00 UTC)
+
+* Fix ETTV torrent provider
+* .
+
+
+### 0.15.11 (2018-04-16 03:20:00 UTC)
+
+* Fix issue creating xml metadata files
+* Change improve searching torrent providers AReign, EZTV, HDB, SkyT, and SCD
+* .
+
+
+### 0.15.10 (2018-04-13 12:10:00 UTC)
+
+* Change accept theTVDB Url in addshow search field
+* Change Nzb.org usenet provider add config scene only/nuked
+* Change SpeedCD torrent provider improve copy/paste cookie support
+* Change BTScene, LimeTorrents, SkyTorrents, Torlock, Torrentz, TPB torrent providers
+* Add AlphaReign, EZTV torrent providers
+* .
+
+
+### 0.15.9 (2018-04-07 20:45:00 UTC)
+
+* Fix metadata show not found
+* Change when adding a show, display show title instead of '[]'
+* .
+
+
+### 0.15.8 (2018-04-07 00:14:00 UTC)
+
+* Change improve tvinfo source meta handling for cases where server is either down, or no results are returned
+* .
+
+
+### 0.15.7 (2018-04-06 13:30:00 UTC)
+
+* Change improve metadata handler during postprocessing when tvinfo source is down
+* Fix Torrentz2 filter spam
+* .
+
+
+### 0.15.6 (2018-04-05 01:20:00 UTC)
+
+* Fix cf algorythm
+* .
+
+
+### 0.15.5 (2018-04-04 21:10:00 UTC)
+
+* Remove GFT torrent provider
+* .
+
+
+### 0.15.4 (2018-04-03 16:10:00 UTC)
+
+* Fix Torrentleech provider
+* .
+
+
+### 0.15.3 (2018-03-28 16:55:00 UTC)
+
+* Fix clicking next and previous show buttons on macOS Safari
+* .
+
+
+### 0.15.2 (2018-03-28 01:45:00 UTC)
+
+* Fix search for wanted when adding new show
+* .
+
+
+### 0.15.1 (2018-03-23 22:30:00 UTC)
+
+* Fix overwriting repack where renamed filename has '-' in title
+* Fix Growl display correct message on test notification success + change notification icon
+* .
+
+
+### 0.15.0 (2018-03-22 00:00:00 UTC)
+
+* Add showRSS torrent provider
+* Add choice to delete watched episodes from a list of played media at Kodi, Emby, and/or Plex,
+  instructions at Shows/History/Layout/"Watched"
+* Add installable SickGear Kodi repository containing addon "SickGear Watched State Updater"
+* Change add Emby setting for watched state scheduler at Config/Notifications/Emby/"Update watched interval"
+* Change add Plex setting for watched state scheduler at Config/Notifications/Plex/"Update watched interval"
+* Change add map parent folder setting at Notifications for Emby, Kodi, and Plex
+* Add API cmd=sg.updatewatchedstate, instructions for use are linked to in layout "Watched" at /history
+* Change history page table filter input values are saved across page refreshes
+* Change history page table filter inputs, accept values like "dvd or web" to only display both
+* Change history page table filter inputs, press 'ESC' key inside a filter input to reset it
+* Add provider activity stats to Shows/History/Layout/ drop down
+* Change move provider failures table from Manage/Media Search to Shows/History/Layout/Provider fails
+* Change sort provider failures by most recent failure, and with paused providers at the top
+* Add SickGear-NZBGet dedicated post processing script, see.. \autoProcessTV\SickGear-NG\INSTALL.txt
+* Add non standard multi episode name parsing e.g. S01E02and03 and 1x02and03and04
+* Change overhaul and add API functions
+* Change API version... start with 10
+* Change set application response header to 'SickGear' + add API version
+* Change return timezone (of network) in API
+* Add indexer to calls
+* Add SickGear Command tip for old SickBeard commands
+* Add warning old sickbeard API calls only support tvdb shows
+* Add "tvdbid" fallback only for sickbeard calls
+* Add listcommands
+* Add list of all commands (old + new) in listcommand page at the beginning
+* Change hide 'listcommands' command from commands list, since it needs the API builder CSS + is html not json
+* Add missing help in webapi
+* Add episode info: absolute_number, scene_season, scene_episode, scene_absolute_number
+* Add fork to SB command
+* Add sg
+* Add sg.activatescenenumbering
+* Add sg.addrootdir
+* Add sg.checkscheduler
+* Add sg.deleterootdir
+* Add sg.episode
+* Add sg.episode.search
+* Add sg.episode.setstatus
+* Add sg.episode.subtitlesearch
+* Add sg.exceptions
+* Add sg.forcesearch
+* Add sg.future
+* Add sg.getdefaults
+* Add sg.getindexericon
+* Add sg.getindexers to list all indexers
+* Add sg.getmessages
+* Add sg.getnetworkicon
+* Add sg.getrootdirs
+* Add sg.getqualities
+* Add sg.getqualitystrings
+* Add sg.history
+* Add sg.history.clear
+* Add sg.history.trim
+* Add sg.listtraktaccounts
+* Add sg.listignorewords
+* Add sg.listrequiedwords
+* Add sg.logs
+* Add sg.pausebacklog
+* Add sg.postprocess
+* Add sg.ping
+* Add sg.restart
+* Add sg.searchqueue
+* Add sg.searchtv to search all indexers
+* Add sg.setexceptions
+* Add sg.setignorewords
+* Add sg.setrequiredwords
+* Add sg.setscenenumber
+* Add sg.show
+* Add sg.show.addexisting
+* Add sg.show.addnew
+* Add sg.show.cache
+* Add sg.show.delete
+* Add sg.show.getbanner
+* Add sg.show.getfanart
+* Add sg.show.getposter
+* Add sg.show.getquality
+* Add sg.show.listfanart
+* Add sg.show.ratefanart
+* Add sg.show.seasonlist
+* Add sg.show.seasons
+* Add sg.show.setquality
+* Add sg.show.stats
+* Add sg.show.refresh
+* Add sg.show.pause
+* Add sg.show.update
+* Add sg.shows
+* Add sg.shows.browsetrakt
+* Add sg.shows.forceupdate
+* Add sg.shows.queue
+* Add sg.shows.stats
+* Change sickbeard to sickgear
+* Change sickbeard_call to property
+* Change sg.episode.setstatus allow setting of quality
+* Change sg.history, history command output
+* Change sg.searchtv to list of indexers
+* Add uhd4kweb to qualities
+* Add upgrade_once to add existing shows
+* Add upgrade_once to add new show
+* Add upgrade_once to show quality settings (get/set)
+* Add 'ids' to Show + Shows
+* Add ids to coming eps + get tvdb id from ids
+* Add 'status_str' to coming eps
+* Add 'local_datetime' to comming eps + runtime
+* Add X-Filename response header to getbanner, getposter
+* Add X-Fanartname response header for sg.show.getfanart
+* Change remove some non-release group stuff from newnab results
+* .
+
+
+### 0.14.9 (2018-03-19 13:10:00 UTC)
+
+* Change remove dead tor caches and stop searching episodes that have a magnet saved
+* Change AlphaRatio provider freeleech mode; prevent spoiling user ratio from ambiguous filtered results
+* .
+
+
+### 0.14.8 (2018-03-13 22:00:00 UTC)
+
+* Fix changing status from "Skipped" to "Wanted" in Manage/Episode Status
+* .
+
+
+### 0.14.7 (2018-03-12 21:30:00 UTC)
+
+* Add DrunkenSlug usenet provider
+* Fix PiSexy torrent provider
+* .
+
+
+### 0.14.6 (2018-03-05 15:40:00 UTC)
+
+* Fix config/notifications Trakt "inactive" status not displayed when it should be
+* Fix saving multiple account "Update collection" selection at config/notifications Trakt
+* .
+
+
+### 0.14.5 (2018-02-23 22:15:00 UTC)
+
+* Remove NZB.is usenet provider
+* Remove HD4Free torrent provider
+* Fix config/notifications/Pushover priority selector
+* Fix sending notification on snatch or download to Kodi/Emby
+* .
+
+
+### 0.14.4 (2018-02-18 23:55:00 UTC)
+
+* Change relax strict mode from subtitle languages and show unknown.png flag for 'Undetermined' subtitle languages
+* Add Paramount Network icon
+* .
+
+
+### 0.14.3 (2018-02-13 13:00:00 UTC)
+
+* Change improve thetvdb api response handling
+* .
+
+
+### 0.14.2 (2018-02-07 16:00:00 UTC)
+
+* Change add handling for where requesting disk freespace is denied permission on some Linux distros
+* .
+
+
+### 0.14.1 (2018-02-03 22:40:00 UTC)
+
+* Change terminology around the custom quality selection to improve clarity
+* Change restrict changing custom download qualities to reasonable selections
+* Add "upgrade once" to quality selections on Add show page and Import existing show page
+* .
+
+
+### 0.14.0 (2018-02-01 02:30:00 UTC)
+
+* Change improve core scheduler logic
+* Change improve media process to parse anime format 'Show Name 123 - 001 - Ep 1 name'
+* Add free space stat (if obtainable) of parent folder(s) to footer
+* Add option "Display disk free" to general config/interface page (default enabled)
+* Add a provider error table to page Manage/Media Search
+* Add failure handling, skip provider for x hour(s) depending on count of failures
+* Add detection of Too Many Requests (Supporting providers UC and BTN)
+* Add footer icon button to switch time layouts
+* Add performance gains for proper search by integrating it into recent search
+* Add the once per day proper finder time to footer, this process catches any propers missed during recent searches
+* Add ability to differentiate webdl/rip sources so overwriting propers is always done from the same source (e.g. AMZN)
+* Change layout of quality custom to improve clarity
+* Change tweak text of SD DVD to include BD/BR
+* Change TBy prov add UHD cat
+* .
+
+
+### 0.13.15 (2018-01-26 10:30:00 UTC)
+
+* Fix save on config general
+* .
+
+
+### 0.13.14 (2018-01-25 16:20:00 UTC)
+
+* Add config/general/web interface/send security headers (default enabled)
+* Fix usenet_crawler cache mode results
+* Fix omgwtf test of invalid auth, issue when enabling propers, and updating cache
+* Fix unicode shownames when searching
+* Add season specific naming exceptions to nzb + btn
+* .
+
+
+### 0.13.13 (2018-01-19 00:45:00 UTC)
+
+* Fix setting episode status when testing for if it should be deleted
+* .
+
+
+### 0.13.12 (2018-01-16 01:10:00 UTC)
+
+* Remove provider TorrentVault
+* .
+
+
+### 0.13.11 (2018-01-15 17:35:00 UTC)
+
+* Fix issue fetching data in a rare case
+* .
+
+
+### 0.13.10 (2018-01-08 17:20:00 UTC)
+
+* Fix "Upgrade once" for wanted qualities
+* .
+
+
+### 0.13.9 (2018-01-02 15:45:00 UTC)
+
+* Fix marking episode as to upgrade
+* .
+
+
+### 0.13.8 (2017-12-27 15:45:00 UTC)
+
+* Fix HD4Free provider
+* .
+
+
+### 0.13.7 (2017-12-27 03:00:00 UTC)
+
+* Add log message for not found on indexer when adding a new show
+* Fix upgrade once ARCHIVED setting by postProcessor
+* Fix determination of is_first_best_match
+* Fix BTScene and Lime
+* Add ETTV torrent provider
+* Add PotUK torrent provider
+* .
+
+
+### 0.13.6 (2017-12-13 01:50:00 UTC)
+
+* Change improve multi episode release search
+* Change improve usage of the optional regex library
+* .
+
+
+### 0.13.5 (2017-12-11 21:45:00 UTC)
+
+* Change delete unused html5lib files that can cause issue with search providers
+* .
+
+
+### 0.13.4 (2017-12-11 16:45:00 UTC)
+
+* Fix MediaBrowser Season##\metadata
+* .
+
+
+### 0.13.3 (2017-12-10 20:30:00 UTC)
+
+* Fix metadata Season Posters and Banners
+* Change restore fetching metadata episode thumbs
+* .
+
+
+### 0.13.2 (2017-12-08 19:00:00 UTC)
+
+* Fix tools menu on Chrome mobile browser
+* .
+
+
+### 0.13.1 (2017-12-07 15:30:00 UTC)
+
+* Fix wanted episodes
+* .
+
+
+### 0.13.0 (2017-12-06 12:40:00 UTC)
+
+* Change don't fetch caps for disabled nzb providers
+* Change recent search to use centralised title and URL parser for newznab
+* Add display unaired season 1 episodes of a new show in regular and pro I view modes
+* Change improve page load time when loading images
+* Update isotope library 2.2.2 to 3.0.1
+* Add lazyload package 3.0.0 (2e318b1)
+* Add webencodings 0.5 (3970651) to assist parsing legacy web content
+* Change improve add show search results by comparing search term to an additional unidecoded result set
+* Change webserver startup to correctly use xheaders in reverse proxy or load balance set-ups
+* Update backports_abc 0.4 to 0.5
+* Update Beautiful Soup 4.4.0 (r397) to 4.6.0 (r449)
+* Update cachecontrol library 0.11.5 to 0.12.3 (db54c40)
+* Update Certifi 2015.11.20.1 (385476b) to 2017.07.27 (f808089)
+* Update chardet packages 2.3.0 (d7fae98) to 3.0.4 (9b8c5c2)
+* Update dateutil library 2.4.2 (d4baf97) to 2.6.1 (2f3a160)
+* Update feedparser library 5.2.0 (8c62940) to 5.2.1 (f1dd1bb)
+* Update html5lib 0.99999999/1.0b9 (46dae3d) to (1a28d72)
+* Update IMDb 5.1dev20160106 to 5.1 (r907)
+* Update moment.js 2.15.1 to 2.17.1
+* Update PNotify library 2.1.0 to 3.0.0 (175af26)
+* Update profilehooks 1.8.2.dev0 (ee3f1a8) to 1.9.0 (de7d59b)
+* Update rarfile to 3.0 (3e54b22)
+* Update Requests library 2.9.1 (a1c9b84) to 2.13.0 (fc54869)
+* Update SimpleJSON library 3.8.1 (6022794) to 3.10.0 (c52efea)
+* Update Six compatibility library 1.10.0 (r405) to 1.10.0 (r433)
+* Update socks from SocksiPy 1.0 to PySocks 1.6.5 (b4323df)
+* Update Tornado Web Server 4.5.dev1 (92f29b8) to 4.5.1 (79b2683)
+* Update unidecode library 0.04.18 to 0.04.21 (e99b0e3)
+* Update xmltodict library 0.9.2 (eac0031) to 0.10.2 (375d3a6)
+* Update Bootstrap 3.2.0 to 3.3.7
+* Update Bootstrap Hover Dropdown 2.0.11 to 2.2.1
+* Update imagesloaded 3.1.8 to 4.1.1
+* Update jquery.cookie 1.0 (21349d9) to JS-Cookie 2.1.3 (c1aa987)
+* Update jquery.cookiejar 1.0.1 to 1.0.2
+* Update jQuery JSON 2.2 (c908771) to 2.6 (2339804)
+* Update jquery.form plugin 3.35.0 to 3.51.0 (6bf24a5)
+* Update jQuery SelectBoxes 2.2.4 to 2.2.6
+* Update jquery-tokeninput 1.60 to 1.62 (9c36e19)
+* Update jQuery-UI 1.10.4 to 1.12.1 - minimum supported IE is 8
+* Update jQuery UI Touch Punch 0.2.2 to 0.2.3
+* Update qTip 2.2.1 to 2.2.2
+* Update tablesorter 2.17.7 to 2.28.5
+* Update jQuery 1.8.3 to 2.2.4
+* Add one time run to start up that deletes troublemaking compiled files
+* Fix reload of homepage after restart in some browsers
+* Add detection of '1080p Remux' releases as fullhdbluray
+* Add "Perform search tasks" to Config/Media Providers/Options
+* Change improve clarity of enabled providers on Config/Media Providers
+* Add option to limit WebDL propers to original release group under Config/Search/Media Search
+* Change add IPv4 config option when enabling IPv6.
+* Add autoProcessTV/onTxComplete.bat to improve Windows clients Deluge, qBittorrent, Tranmission, and uTorrent
+* Add Blutopia torrent provider
+* Add MagnetDL torrent provider
+* Add SceneHD torrent provider
+* Add Skytorrents torrent provider
+* Add TorrentVault torrent provider
+* Add WorldOfP2P torrent provider
+* Change do not have shows checked by default on import page. To re-enable import shows checked by default,
+  1) On config page 'Save' 2) Stop SG 3) Find 'import_default_checked_shows' in config.ini and set '1' 4) Start SG
+* Add Nyaa (.si) torrent provider
+* Add Trakt watchlist to Add show/Trakt Cards
+* Change revoke application access at Trakt when account is deleted in SG
+* Add persistent hide/unhide cards to Add show/Trakt and Add show/IMDb Cards
+* Change simplify dropdowns at all Add show/Cards
+* Change cosmetic title on shutdown
+* Change use TVDb API v2
+* Change improve search for PROPERS
+* Change catch show update task errors
+* Change simplify and update FreeBSD init script
+* Change only use newznab Api key if needed
+* Change editshow saving empty scene exceptions
+* Change improve TVDB data handling
+* Change improve post processing by using more snatch history data
+* Change show update, don't delete any ep in DB if eps are not returned from indexer
+* Change prevent unneeded error message during show update
+* Change improve performance, don't fetch episode list when retrieving a show image
+* Change don't remove episodes from DB with status: SNATCHED, SNATCHED_PROPER, SNATCHED_BEST, DOWNLOADED, ARCHIVED, IGNORED
+* Change add additional episode removal protections for TVDb_api v2
+* Change filter SKIPPED items from episode view
+* Change improve clarity of various error message by including relevant show name
+* Change extend WEB PROPER release group check to ignore SD releases
+* Change increase performance by reducing TVDb API requests with a global token
+* Change make indexer lookup optional in NameParser, and deactivate during searches
+* Change improve newnab autoselect categories
+* Change add nzb.org BoxSD and BoxHD categories
+* Change post processor, ignore symlinks found in process_dir
+* Change file modify date of episodes older than 1970 can be changed to airdate, log warning on set fail
+* Add new parameter 'poster' to indexer api
+* Add optional tvdb_api load season images
+* Add Fuzzywuzzy 0.15.1 to sort search results
+* Change remove search results filtering from tv info source
+* Change suppress startup warnings for Fuzzywuzzy and Cheetah libs
+* Change show search, add options to choose order of search results
+* Add option to sort search results by 'A to Z' or 'First aired'
+* Add option to sort search results by 'Relevancy' using Fuzzywuzzy lib
+* Change search result anchor text uses SORT_ARTICLE setting for display
+* Change existing shows in DB are no longer selectable in result list
+* Change add image to search result item hover over
+* Change improve image load speed on browse Trakt/IMDb/AniDB pages
+* Add a changeable main Show ID when show no longer found at TV info source due to an ID change
+* Add guiding links to assist user to change TV Info Source ID
+* Add "Shows with abandoned main IDs" to Manage/Show Processes Page to link shows that can have their show IDs
+  adjusted in order to sustain TV info updates
+* Add "Shows from defunct TV info sources" to Manage/Show Processes page to link shows that can be switched to a
+  different default TV info source
+* Add shows not found at a TV info source for over 7 days will only be retried once a week
+* Change prevent showing 'Mark download as bad and retry?' dialog when status doesn't require it
+* Add warn icon indicator of abandoned IDs to "Manage" menu bar and "Manage/Show Processes" menu item
+* Add shows that have no replacement ID can be ignored at "Manage/Show Processes", the menu bar warn icon hides if all are ignored
+* Change FreeBSD initscript to use command_interpreter
+* Add Slack notifier to Notifications config/Social
+* Change allow Cheetah template engine version 2 and newer
+* Change improve handling of relative download links from providers
+* Change enable TorrentBytes provider
+* Change after SG is updated, don't attempt to send a Plex client notifications if there is no client host set
+* Add file name to possible names in history lookup post processing
+* Add garbage name handling to name parser
+* Change overhaul Notifications, add Notifier Factory and DRY refactoring
+* Notifiers are now loaded into memory on demand
+* Add bubble links to Notifications config tabs
+* Add Discordapp notifier to Notifications config/Social
+* Add Gitter notifier to Notifications config/Social
+* Change order of notifiers in Notifications config tabs
+* Remove Pushalot notifier
+* Remove XBMC notifier
+* Change a link to include webroot for "plot overview for this ended show"
+* Change Bulk Changes and Notifications save to be web_root setting aware
+* Change subtitle addons no longer need to be saved before Search Subtitles is enabled as a
+  forbidden action to reuse an exited FindSubtitles thread is no longer attempted
+* Fix tools menu not opening for some browsers
+* Change overhaul handling of PROPERS/REPACKS/REAL
+* Add restriction to allow only same release group for repacks
+* Change try all episode names with 'real', 'repack', 'proper'
+* Add tip to search settings/media search about improved matching with optional regex library
+* Change use value of "Update shows during hour" in General Settings straight after it is saved instead of after restart
+* Change add tips for what to use for Growl notifications on Windows
+* Change if a newly added show is not found on indexer, remove already created empty folder
+* Change parse 1080p Bluray AVC/VC1 to a quality instead of unknown
+* Add quality tag to archived items, improve displayShow/"Change selected episodes to"
+* Use to prevent "Update to" on those select episodes while preserving the downloaded quality
+* Change group "Downloaded" status qualities into one section
+* Add "Downloaded/with archived quality" to set shows as downloaded using quality of archived status
+* Add "Archived with/downloaded quality" to set shows as archived using quality of downloaded status
+* Add "Archived with/default (min. initial quality of show here)"
+* Change when settings/Post Processing/File Handling/Status of removed episodes/Set Archived is enabled, set status and quality accordingly
+* Add downloaded and archived statuses to Manage/Episode Status
+* Add quality pills to Manage/Episode Status
+* Change Manage/Episode Status season output format to be more readable
+* .
+
+
+### 0.12.37 (2017-11-12 10:35:00 UTC)
+
+* Change improve .nzb handling
+* .
+
+
+### 0.12.36 (2017-11-01 11:45:00 UTC)
+
+* Change qBittorent to handle the change to its API success/fail response
+* .
+
+
+### 0.12.35 (2017-10-27 20:30:00 UTC)
+
+* Change and add some network logos
+* .
+
+
+### 0.12.34 (2017-10-25 15:20:00 UTC)
+
+* Change improve TVChaos parser
+* .
+
+
+### 0.12.33 (2017-10-12 13:00:00 UTC)
+
+* Change improve handling of torrent auth failures
+* .
+
+
+### 0.12.32 (2017-10-11 02:05:00 UTC)
+
+* Change improve PA torrent access
+* .
+
+
+### 0.12.31 (2017-10-06 22:30:00 UTC)
+
+* Change improve handling of connection failures for metadata during media processing
+* .
+
+
+### 0.12.30 (2017-09-29 00:20:00 UTC)
+
+* Fix Media Providers/Custom Newznab tab action 'Delete' then 'Save Changes'
+* Fix enforce value API expects for paused show flag
+* .
+
+
+### 0.12.29 (2017-09-17 09:00:00 UTC)
+
+* Fix provider nCore
+* Change .torrent checker due to files created with qB 3.3.16 (affects nCore and NBL)
+* .
+
+
+### 0.12.28 (2017-08-26 18:15:00 UTC)
+
+* Change prevent indexer specific release name parts from fudging search logic
+* .
+
+
+### 0.12.27 (2017-08-22 19:00:00 UTC)
+
+* Update to UnRar 5.50 release
+* .
+
+
+### 0.12.26 (2017-08-20 13:05:00 UTC)
+
+* Fix infinite loop loading network_timezones
+* Change add optional "stack_size" setting as integer to config.ini under "General" stanza
+* Change prevent too many retries when loading network timezones, conversions, and zoneinfo in a short time
+* Update to UnRar 5.50 beta 6
+* .
+
+
+### 0.12.25 (2017-06-19 23:35:00 UTC)
+
+* Remove provider SceneAccess
+* .
+
+
+### 0.12.24 (2017-07-31 20:42:00 UTC)
+
+* Fix copy post process method on posix
+* .
+
+
 ### 0.12.23 (2017-07-18 16:55:00 UTC)
 
 * Remove obsolete tvrage_api lib
@@ -315,11 +4820,11 @@
 * Change terminology Edit Show/"Post processing" tab name to "Other"
 * Add advanced feature "Related show IDs" to Edit Show/Other used for finding episodes and TV info
 * Add search info source image links to those that have zero id under Edit Show/Other/"Related show IDs"
-* Add "set master" button to Edit Show/Other/"Related show IDs" for info source that can be changed
+* Add "set main" button to Edit Show/Other/"Related show IDs" for info source that can be changed
 * Change displayShow terminology "Indexers" to "Links" to cover internal and web links
 * Change add related show info sources on displayShow page
-* Change don't display "temporarily" defunct TVRage image link on displayShow pages unless it is master info source
-* Change if a defunct info source is the master of a show then present a link on displayShow to edit related show IDs
+* Change don't display "temporarily" defunct TVRage image link on displayShow pages unless it is main info source
+* Change if a defunct info source is the main of a show then present a link on displayShow to edit related show IDs
 * Change simplify the next backlog search run time display in the page footer
 * Change try ssl when fetching data thetvdb, imdb, trakt, scene exception
 * Change improve reliability to Trakt notifier by using show related id support
