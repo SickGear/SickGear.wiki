@@ -62,7 +62,7 @@
 * [SickGear API docs](#api)
 * [Can you add a provider?](#add-provider)
 * [Can other languages be supported?](#other-langs)
-* [NzbHydra and SickGear]([Warning]-Using-External-Search-Tools)
+* [Prowlarr, Jackett, NZBHydra 2 and SickGear]([Warning]-Using-External-Search-Tools)
 * [Connecting to rTorrent using SecureCGI](#rtorrent)
 * [Linux](FAQ-Linux)
 * [Windows](FAQ-Windows)

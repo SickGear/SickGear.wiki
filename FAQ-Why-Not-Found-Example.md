@@ -3,7 +3,7 @@
 <h4>Example how to investigate what is happening during auto search</h4>
   
 Note: The provider option "allow active searching" must be enabled for manual searching.  
-Note2: Using [NzbHydra with SickGear]([Warning]-Using-External-Search-Tools) has proven to degrade SG search.  
+Note2: Using Prowlarr or Jackett with SickGear has proven to degrade SG search, see [External Search Tools]([Warning]-Using-External-Search-Tools). NZBHydra 2 is supported from 3.38.0.  
   
 * The following text helps as a guide for how to self diagnose  
 * The user expected a show episode to be found, and doubted SG when it wasn't  
