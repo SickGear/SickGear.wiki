@@ -2,6 +2,8 @@
 
 ## <img src="images/Distro_Logo_RHEL.svg" height="32px"> RHEL: SickGear Install Guide
 
+> **Tested on 11 December 2026.** Method 1 was run step by step in fresh Red Hat UBI 9 and 10, Rocky Linux 9 and AlmaLinux 10 containers. Each run ended with SickGear up and running. The Snap method was not run, and neither was start at boot, because a container has no snapd or systemd; the start command of the service file was run by hand instead.
+
 This guide is for Red Hat Enterprise Linux (RHEL) 9 and 10, and also fits Rocky Linux and AlmaLinux 9 and 10.
 
 * Method 1: [Install](#install)

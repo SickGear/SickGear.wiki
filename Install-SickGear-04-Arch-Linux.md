@@ -2,6 +2,8 @@
 
 ## <img src="images/Distro_Logo_ArchLinux.svg" height="32px"> Base Arch Linux install : SickGear Install Guide
 
+> **Tested on 11 December 2026.** Methods 1 and 3 were run step by step in a fresh Arch Linux container. Each run ended with SickGear up and running. The Snap method was not run, and neither was start at boot, because a container has no snapd or systemd; the start command of the service file was run by hand instead.
+
 * Method 1: [Install manually into your home folder](#install)
 * Method 2: [Install using Snap](#snap)
 * Method 3: [Install manually as a system user](#install-system)

@@ -2,6 +2,8 @@
 
 ## <img src="images/Distro_Logo_Ubuntu.svg" height="32px"> Ubuntu : SickGear Install Guide
 
+> **Tested on 11 December 2026.** Method 1 was run step by step in fresh Ubuntu 22.04 and 24.04 containers, and Method 2 in Ubuntu 22.04. Each run ended with SickGear up and running. The Snap method was not run, and neither was start at boot, because a container has no snapd or systemd; the start command of the service file was run by hand instead.
+
 * Method 1: [Install manually](#install)
 * Method 2: [Install with pyenv](#install-pyenv)
 * Method 3: [Install using Snap](#snap)

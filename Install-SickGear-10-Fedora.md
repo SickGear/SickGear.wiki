@@ -2,6 +2,8 @@
 
 ## <img src="images/Distro_Logo_Fedora.png" height="32px"> Fedora : SickGear Install Guide
 
+> **Tested on 11 December 2026.** Method 1 was run step by step in a fresh Fedora 44 container. Each run ended with SickGear up and running. The Snap method was not run, and neither was start at boot, because a container has no snapd or systemd; the start command of the service file was run by hand instead.
+
 * Method 1: [Install](#install)
 * Method 2: [Install using Snap](#snap)
 

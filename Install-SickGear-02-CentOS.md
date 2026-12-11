@@ -2,6 +2,8 @@
 
 ## <img src="images/Distro_Logo_CentOS.svg" height="32px"> CentOS: SickGear Install Guide
 
+> **Tested on 11 December 2026.** Method 1 was run step by step in fresh CentOS Stream 9 and 10 containers. Each run ended with SickGear up and running. The Snap method was not run, and neither was start at boot, because a container has no snapd or systemd; the start command of the service file was run by hand instead.
+
 This guide is for CentOS Stream 9 and 10. CentOS Linux 7 and 8 are end of life.
 
 * Method 1: [Install](#install)

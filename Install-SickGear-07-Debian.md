@@ -2,6 +2,8 @@
 
 ## <img src="images/Distro_Logo_Debian.svg" height="32px"> Debian : SickGear Install Guide
 
+> **Tested on 11 December 2026.** Method 1 was run step by step in fresh Debian 12 and 13 containers. Each run ended with SickGear up and running. The Snap method was not run, and neither was start at boot, because a container has no snapd or systemd; the start command of the service file was run by hand instead.
+
 * Method 1: [Install](#install)
 * Method 2: [Install using Snap](#snap)
 
