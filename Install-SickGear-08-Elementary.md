@@ -13,7 +13,10 @@ Install using Snap below, or follow the Ubuntu guide for a manual install:
 ```bash
 sudo apt update
 sudo apt install snapd
+sudo snap wait system seed.loaded
 ```
+
+The last command waits until Snap is ready, which can take a minute on a new install. Without it, `snap install` can fail with "too early for operation, device not yet seeded".
 
 Either log out and back in again, or restart your system, to ensure snap's paths are updated.
 

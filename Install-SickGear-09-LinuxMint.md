@@ -2,6 +2,8 @@
 
 ## <img src="images/Distro_Logo_LinuxMint.svg" height="32px"> LinuxMint : SickGear Install Guide
 
+> **Tested on 11 December 2026.** Install using Snap was run step by step on Linux Mint 22 and 21.3, with the snapd block of a desktop install in place. Each run ended with SickGear up and running.
+
 Find the version of Linux Mint by opening System Info from the Preferences menu.
 
 * Linux Mint 22.x (based on Ubuntu 24.04): install using Snap below, or follow [Method 1: Install manually](Install-SickGear-03-Ubuntu#install) of the Ubuntu guide
@@ -15,7 +17,10 @@ Find the version of Linux Mint by opening System Info from the Preferences menu.
 sudo rm -f /etc/apt/preferences.d/nosnap.pref
 sudo apt update
 sudo apt install snapd
+sudo snap wait system seed.loaded
 ```
+
+The last command waits until Snap is ready, which can take a minute on a new install. Without it, `snap install` can fail with "too early for operation, device not yet seeded".
 
 Either log out and back in again, or restart your system, to ensure snap's paths are updated.
 

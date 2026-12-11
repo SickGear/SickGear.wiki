@@ -17,7 +17,10 @@ If running Zorin 12.3 or later, Snap is already installed, skip to step 2
 ```bash
 sudo apt update
 sudo apt install snapd
+sudo snap wait system seed.loaded
 ```
+
+The last command waits until Snap is ready, which can take a minute on a new install. Without it, `snap install` can fail with "too early for operation, device not yet seeded".
 
 2) Install and run SickGear (you **_must_** `sudo`)...
 

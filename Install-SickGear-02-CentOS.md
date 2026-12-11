@@ -2,7 +2,7 @@
 
 ## <img src="images/Distro_Logo_CentOS.svg" height="32px"> CentOS: SickGear Install Guide
 
-> **Tested on 11 December 2026.** Method 1 was run step by step in fresh CentOS Stream 9 and 10 containers, and Method 2 in CentOS Stream 9 and 10 with systemd. Each run ended with SickGear up and running. Start at boot for Method 1 was not run, because a container has no systemd; the start command of the service file was run by hand instead.
+> **Tested on 11 December 2026.** Method 1 was run step by step in fresh CentOS Stream 9 and 10 containers, then again on CentOS Stream 9 and 10 with systemd, including start at boot. Method 2 was run on CentOS Stream 9 and 10 with systemd. Each run ended with SickGear up and running, and after a restart of the system the service started SickGear by itself. The firewall step was not run, because firewalld does not run on the test system.
 
 This guide is for CentOS Stream 9 and 10. CentOS Linux 7 and 8 are end of life.
 

@@ -2,7 +2,7 @@
 
 ## <img src="images/Distro_Logo_Debian.svg" height="32px"> Debian : SickGear Install Guide
 
-> **Tested on 11 December 2026.** Method 1 was run step by step in fresh Debian 12 and 13 containers. Each run ended with SickGear up and running. The Snap method was not run, and neither was start at boot, because a container has no snapd or systemd; the start command of the service file was run by hand instead.
+> **Tested on 11 December 2026.** Method 1 was run step by step in fresh Debian 12 and 13 systems, including start at boot with systemd: after a restart of the system, SickGear came back up by itself. Method 2 was run in Debian 12 and 13 with systemd. Each run ended with SickGear up and running.
 
 * Method 1: [Install](#install)
 * Method 2: [Install using Snap](#snap)
@@ -135,7 +135,10 @@ The snap is available for amd64, arm64, armhf, ppc64el, riscv64 and s390x, other
 ```sh
 sudo apt update
 sudo apt install snapd
+sudo snap wait system seed.loaded
 ```
+
+The last command waits until Snap is ready, which can take a minute on a new install. Without it, `snap install` can fail with "too early for operation, device not yet seeded".
 
 2) Install and run SickGear (you **_must_** `sudo`)...
 

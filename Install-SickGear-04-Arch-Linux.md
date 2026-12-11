@@ -2,7 +2,7 @@
 
 ## <img src="images/Distro_Logo_ArchLinux.svg" height="32px"> Base Arch Linux install : SickGear Install Guide
 
-> **Tested on 11 December 2026.** Methods 1 and 3 were run step by step in a fresh Arch Linux container. Each run ended with SickGear up and running. The Snap method was not run, and neither was start at boot, because a container has no snapd or systemd; the start command of the service file was run by hand instead.
+> **Tested on 11 December 2026.** Methods 1, 2 and 3 were run step by step on a fresh Arch Linux with systemd, including start at boot for Methods 1 and 3. Each run ended with SickGear up and running, and after a restart of the system the service started SickGear by itself.
 
 * Method 1: [Install manually into your home folder](#install)
 * Method 2: [Install using Snap](#snap)
@@ -131,7 +131,10 @@ cd snapd
 makepkg -si
 sudo systemctl enable --now snapd.socket
 sudo ln -s /var/lib/snapd/snap /snap
+sudo snap wait system seed.loaded
 ```
+
+The last command waits until Snap is ready, which can take a minute on a new install. Without it, `snap install` can fail with "too early for operation, device not yet seeded".
 
 Either log out and back in again, or restart your system, to ensure snap's paths are updated.
 

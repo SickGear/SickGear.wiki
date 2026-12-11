@@ -2,7 +2,7 @@
 
 ## <img src="images/Distro_Logo_Ubuntu.svg" height="32px"> Ubuntu : SickGear Install Guide
 
-> **Tested on 11 December 2026.** Method 1 was run step by step in fresh Ubuntu 22.04 and 24.04 containers, and Method 2 in Ubuntu 22.04. Each run ended with SickGear up and running. The Snap method was not run, and neither was start at boot, because a container has no snapd or systemd; the start command of the service file was run by hand instead.
+> **Tested on 11 December 2026.** Method 1 was run step by step in fresh Ubuntu 22.04 and 24.04 containers, and Method 2 in Ubuntu 22.04. Start at boot was run with systemd for Method 1 on Ubuntu 24.04 and Method 2 on Ubuntu 22.04, and SickGear came back up after a restart. Method 3 (Snap) was run on Ubuntu 22.04 and 24.04, and its auto start at boot on Ubuntu 24.04. Each run ended with SickGear up and running.
 
 * Method 1: [Install manually](#install)
 * Method 2: [Install with pyenv](#install-pyenv)
@@ -210,7 +210,10 @@ Snap is already installed on Ubuntu, skip to step 2 unless it was removed.
 ```bash
 sudo apt update
 sudo apt install snapd
+sudo snap wait system seed.loaded
 ```
+
+The last command waits until Snap is ready, which can take a minute on a new install. Without it, `snap install` can fail with "too early for operation, device not yet seeded".
 
 2) Install and run SickGear (you **_must_** `sudo`)...
 
