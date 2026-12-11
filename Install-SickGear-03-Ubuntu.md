@@ -1,235 +1,245 @@
 **SickGear Wiki**: [[Home]] | [Reporting Issues]([How-to]-Report-Issues) | [Frequently Answered Questions](Frequently-Answered-Questions) | > [Install Guides](Installation-Instructions) <
 
 ## <img src="images/Distro_Logo_Ubuntu.svg" height="32px"> Ubuntu : SickGear Install Guide
-  
-  
-* Method 1: [Install manually](#install)  
-* Method 2: [Install with pyenv](#install-pyenv)  
-* Method 3: [Install using Snap](#snap)  
-* [Upgrade](#python3) from using Python2 to Python3  
-  
-From FAQ...  
+
+* Method 1: [Install manually](#install)
+* Method 2: [Install with pyenv](#install-pyenv)
+* Method 3: [Install using Snap](#snap)
+* [Start SickGear at boot](#boot) (Method 1 and 2)
+
+From FAQ...
 * [Unable to browse folders on Linux (Ubuntu) install](Frequently-Answered-Questions#browse)
+
+SickGear needs Python 3.11.0 to 3.15.3.
+Ubuntu 24.04 LTS and newer have a suitable `python3`, so use Method 1.
+Ubuntu 22.04 LTS has Python 3.10, which is too old, so use Method 2 or Method 3.
+
 <hr>
 <a name="install"></a>
 <h4>Method 1: Install manually</h4>
 
-2020.11.27 test successful with clean installation using `ubuntu-20.04.1-desktop-amd64.iso`  
+2026.12.11 test successful with a clean Ubuntu 24.04.5 LTS (`ubuntu:24.04` container).
 
-First, update  
+The commands use **user1** as the user to run SickGear as, change it to your own user name.
 
-```
-sudo apt-get update
-````
-Install required dependencies 
+First, update
 
+```bash
+sudo apt update
 ```
-sudo apt-get install git unrar-free -y
-```
-Clone the repository to an install location, in this case `/opt/sickgear`  
-Update the commands with the user to run SickGear as, in this case it is **user1**
 
+Install required dependencies
+
+```bash
+sudo apt install -y git python3-venv unrar
 ```
+
+`unrar` is in the multiverse component, which Ubuntu enables by default. Do not use `unrar-free` instead, it cannot unpack all archives that SickGear downloads.
+
+Clone the repository to an install location, in this case `/opt/sickgear`, and make **user1** its owner
+
+```bash
 sudo git clone https://github.com/SickGear/SickGear.git /opt/sickgear
-sudo chown user1 -R /opt/sickgear
+sudo chown -R user1:user1 /opt/sickgear
 ```
-with a clean vanilla Ubuntu install, `python3` is available, but pip requires installation...
 
-```
-sudo apt install python3-pip
-```
-Install Python dependancies for SickGear using pip
+Ubuntu 24.04 and newer refuse `pip install` into the system Python (`error: externally-managed-environment`).
+So create a Python virtual environment for SickGear in `/opt/sickgear/.venv`, and install the Python dependencies into it
 
-```
+```bash
 cd /opt/sickgear
-python3 -m pip install -r requirements.txt
-python3 -m pip install -r recommended.txt  
+sudo -u user1 python3 -m venv .venv
+sudo -u user1 .venv/bin/pip install -r requirements.txt
+sudo -u user1 .venv/bin/pip install -r recommended.txt
 ```
-Check that the `Cheetah3` dependancy is available to Python
 
-```
-python3 -m pip list
+Don't worry if the `recommended.txt` install partly fails, these are optional libs.
+
+Check that the Cheetah dependency (package name `CT3`) is in the list
+
+```bash
+.venv/bin/pip list
 ```
 
 Start SickGear
 
-```
-sudo -u user1 python3 ./sickgear.py
-```
-  
-You should be able to access SickGear at http://localhost:8081.
-  
-It failed? Run ```python -V``` and make sure to use Python version 3.10.1 or newer ;)
-  
-If you want SickGear to start at boot  
-  
-For systemd, there is a startup script in... `sickgear/init-scripts/`, edit its `ExecStart` to fit your Python(2/3)  
-  
-Otherwise,
-```
-sudo nano /etc/init/sickgear.conf
-```
-Copy and paste the following into the file.
-```
-description "Upstart jobs for SickGear"
-
-setuid user1
-
-start on runlevel [2345]
-stop on runlevel [016]
-
-respawn
-
-exec /opt/sickgear/sickgear.py
+```bash
+sudo -u user1 .venv/bin/python sickgear.py
 ```
 
-Copy the following into a new file created at /etc/default/sickgear  
-```
-SG_HOME=/opt/sickgear
-SG_DATA=/opt/sickgear/data/
-SG_USER=user1
-```
+You should be able to access SickGear at http://localhost:8081
 
-Now make sure SickGear isn't running and start the service.
+It failed? Run `.venv/bin/python -V` and make sure it shows a Python version from 3.11.0 to 3.15.3.
 
-Run the service
+To start SickGear at boot, see [Start SickGear at boot](#boot).
 
-```
-sudo service sickgear start
-```
-  
-All done, you can access SickGear at http://localhost:8081
-
-If using `etc/init/`, then you may need to `# update-rc.d sickgear enable [2345]` (thanks @kevin201)
-  
-  
 Thanks to stepjohn for donating this guide.
-  
-  
+
 <hr>
 <a name="install-pyenv"></a>
 <h4>Method 2: Install with pyenv</h4>
 
 pyenv provides isolated Python versions of your choice for use with SickGear.
+Use it when the Ubuntu `python3` is too old (e.g. Ubuntu 22.04), or to choose the Python version.
+
+2026.12.11 test successful with a clean Ubuntu 22.04.5 LTS (`ubuntu:22.04` container) and Python 3.14.11.
+
+The commands use **user1** as the user to run SickGear as, change it to your own user name.
 
 First, update
+
+```bash
+sudo apt update
 ```
-sudo apt-get update
-````
 
-**Install Python development dependencies...**  
+Install git and unrar, then clone the repository to where you want to install it, in this case `/opt/sickgear`
 
-Clone the repository to where you want to install it, in this case `/opt/sickgear`  
-Run the commands with the user you wish to run SickGear as.  
-In this case it's going to be **user1**.  
-
-The commands below are run as as **user1**.
-```
-sudo apt install git
+```bash
+sudo apt install -y git unrar
 sudo git clone https://github.com/SickGear/SickGear.git /opt/sickgear
-sudo chown user1 -R /opt/sickgear
+sudo chown -R user1:user1 /opt/sickgear
 ```
 
 <details>
-  <summary>Expand (To build Python using Pyenv)</summary>
-<br>  
-  
-First, follow [suggested Pyenv build environment](FAQ-Linux#pyenv)  
-  
-then...
+  <summary>Expand (To build Python using pyenv)</summary>
+<br>
+
+First, set up the [suggested pyenv build environment](FAQ-Linux#pyenv), for Ubuntu that is
+
+```bash
+sudo apt install -y make build-essential libssl-dev zlib1g-dev libbz2-dev libreadline-dev libsqlite3-dev curl git libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev
 ```
-git clone https://github.com/yyuu/pyenv /opt/sickgear/.pyenv
+
+then get pyenv
+
+```bash
+sudo -u user1 git clone https://github.com/pyenv/pyenv.git /opt/sickgear/.pyenv
 ```
-  
-Install the desired python version
+
+Install the desired Python version, here the latest 3.14 (the build takes a few minutes)
+
+```bash
+sudo -u user1 env PYENV_ROOT=/opt/sickgear/.pyenv /opt/sickgear/.pyenv/bin/pyenv install 3.14
 ```
-PYENV_ROOT=/opt/sickgear/.pyenv /opt/sickgear/.pyenv/bin/pyenv install 3.10.1
-```
-  
-Note: a systemd file must be edited with the path to the pyenv Python  
-^^^^^  
+
+The last line it prints names the installed version, e.g. `Installed Python-3.14.11 to /opt/sickgear/.pyenv/versions/3.14.11`
+
 </details>
-  
-Install SickGear dependencies
+
+Create a Python virtual environment for SickGear from the pyenv Python (`3.14*` matches the version that pyenv installed)
+
+```bash
+sudo -u user1 sh -c '/opt/sickgear/.pyenv/versions/3.14*/bin/python -m venv /opt/sickgear/.venv'
 ```
-cd /opt/sickgear  
-/opt/sickgear/.pyenv/versions/3.10.1/bin/pip install -r requirements.txt  
-/opt/sickgear/.pyenv/versions/3.10.1/bin/pip install -r recommended.txt  
+
+Install SickGear dependencies
+
+```bash
+cd /opt/sickgear
+sudo -u user1 .venv/bin/pip install -r requirements.txt
+sudo -u user1 .venv/bin/pip install -r recommended.txt
 ```
 
 Start SickGear
-```
-/opt/sickgear/.pyenv/versions/3.10.1/bin/python /opt/sickgear/sickgear.py
-```
-You can access SickGear at http://localhost:8081.
 
-Now, if you want SickGear to start at boot, make sure SickGear isn't running, then...
-```
-sudo cp /opt/sickgear/init-scripts/init.ubuntu /etc/init.d/sickgear
-echo "PYTHON_BIN=/opt/sickgear/.pyenv/versions/3.10.1/bin/python" | sudo tee /etc/default/sickgear
-echo "SG_USER=user1" | sudo tee -a /etc/default/sickgear
-update-rc.d sickgear defaults
+```bash
+sudo -u user1 /opt/sickgear/.venv/bin/python /opt/sickgear/sickgear.py
 ```
 
-Start the service.
+You can access SickGear at http://localhost:8081
+
+To start SickGear at boot, see [Start SickGear at boot](#boot).
+
+<hr>
+<a name="boot"></a>
+<h4>Start SickGear at boot (Method 1 and 2)</h4>
+
+Make sure SickGear isn't running, then create a systemd service file.
+Change `user1` on the `User=` and `Group=` lines to the user that runs SickGear.
+
+```bash
+sudo tee /etc/systemd/system/sickgear.service > /dev/null << 'EOF'
+[Unit]
+Description=SickGear Service
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=user1
+Group=user1
+Environment=PYTHONUNBUFFERED=true
+ExecStart=/opt/sickgear/.venv/bin/python /opt/sickgear/sickgear.py --systemd
+KillMode=process
+Restart=on-failure
+WorkingDirectory=/opt/sickgear
+
+[Install]
+WantedBy=multi-user.target
+EOF
 ```
-sudo service SickGear start
+
+SickGear keeps its data in `/opt/sickgear`, the same place as when started by hand.
+More service options are in the example file `/opt/sickgear/init-scripts/init.systemd`.
+
+Enable and start the service
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now sickgear
+```
+
+Check that it runs
+
+```bash
+systemctl status sickgear
 ```
 
 All done, you can access SickGear at http://localhost:8081
 
 <hr>
-<a name="python3"></a>
-<h4>Upgrade from using Python2 to Python3</h4>
-
-For example, Ubuntu 19.04 has python3, and the version is 3.10.1 or higher (e.g. 3.14.7)...  
-
-```
-cd /opt/sickgear
-python3 -m pip install -r requirements.txt
-python3 -m pip install -r recommended.txt
-```
-Don't worry if the `recommended.txt` install partly fails, these are optional libs.  
-Replace the normal startup call with: `python3 /opt/sickgear/sickgear.py`.  
-Replace startup script references to python3.  
-
-
-<hr>
 <a name="snap"></a>
-  
-#### Method 3: Install using Snap  [![Snap Status](https://build.snapcraft.io/badge/SickGear/SickGear.svg)](https://snapcraft.io/sickgear)
-  
-If running Ubuntu 16.04 LTS (Xenial Xerus) or later, Snap is already installed, skip to step 2
-1) Install Snap...  
-    * `sudo apt update`
-    * `sudo apt install snapd`  
-  
-2) Install and run SickGear (you **_must_** `sudo`)...  
-    * `sudo snap install sickgear`  
-    * `sudo /snap/bin/sickgear` (use **`which sickgear`** to find path, e.g. `/snap/bin/sickgear`)  
 
-SickGear will exit with a data directory write permission fail message if you do not use `sudo`
-  
-  
-All done, you can access SickGear at http://localhost:8081  
-  
-  
+#### Method 3: Install using Snap [![Snap Status](https://snapcraft.io/sickgear/badge.svg)](https://snapcraft.io/sickgear)
+
+Snap is already installed on Ubuntu, skip to step 2 unless it was removed.
+
+1) Install Snap...
+
+```bash
+sudo apt update
+sudo apt install snapd
+```
+
+2) Install and run SickGear (you **_must_** `sudo`)...
+
+```bash
+sudo snap install sickgear
+sudo /snap/bin/sickgear
+```
+
+Use `which sickgear` to find the path if it is not `/snap/bin/sickgear`.
+
+SickGear will exit with a data directory write permission fail message if you do not use `sudo`.
+
+All done, you can access SickGear at http://localhost:8081
+
 **To auto start at boot time**... (thanks to @kevin201 - Mar 4 2020)
 
-1. Edit or create `/etc/rc.local`
-2. Add `/snap/bin/sickgear -d` (items in `rc.local` run as root so `sudo` not reqd.)
-3. Save, exit, then reboot
+1. Edit or create `/etc/rc.local`, a new file must start with the line `#!/bin/sh`
+2. Add `/snap/bin/sickgear -d` (items in `rc.local` run as root so `sudo` is not needed)
+3. Make the file executable with `sudo chmod +x /etc/rc.local`, systemd skips it otherwise
+4. Save, exit, then reboot
 
 A `ps aux | grep gear` should output something similar to ...
+
 ```
 root 1121 7.3 2.6 1284172 102860 ? Sl 21:11 0:10 python /snap/sickgear/703/sickgear/sickgear.py --datadir=/var/snap/sickgear/common/data
 ```
 
-  
-|SickGear About page via snap installer in an Ubuntu VM on Windows|  
-|:---------------------:|  
+|SickGear About page via snap installer in an Ubuntu VM on Windows|
+|:---------------------:|
 | <img align="center" src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/install-[3]-snap.png" /> |
-| System `locale` must have utf-8 to support show names like "Les Misérables" |  
+| System `locale` must have utf-8 to support show names like "Les MisÃ©rables" |
 | <img align="center" src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/install-[3]-snap-02.png" /> |
-  
+
 ***

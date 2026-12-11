@@ -1,110 +1,156 @@
 **SickGear Wiki**: [[Home]] | [Reporting Issues]([How-to]-Report-Issues) | [Frequently Answered Questions](Frequently-Answered-Questions) | > [Install Guides](Installation-Instructions) <
 
-## <img src="images/Distro_Logo_CentOS.svg" height="32px"> CentOS: SickGear Install Guide  
-  
-* Method 1: [Install](#install)  
-* Method 2: [Install using Snap](#snap)  
-* Method 3: *Old guide*: [CentOS / RHEL](Install-SickGear-02-CentOS-RHEL-old) 
-  
+## <img src="images/Distro_Logo_CentOS.svg" height="32px"> CentOS: SickGear Install Guide
+
+This guide is for CentOS Stream 9 and 10. CentOS Linux 7 and 8 are end of life.
+
+* Method 1: [Install](#install)
+* Method 2: [Install using Snap](#snap)
+
 <hr>
 <a name="install"></a>
 <h4>Method 1: Install</h4>
-  
-## Pyenv : SickGear Install Guide
 
-Clone the repository to where you want to install it, in this case `/opt/sickgear`  
-Run the commands with the user you wish to run SickGear as.  
-In this case it's going to be **user1**.  
+SickGear needs Python 3.11 to 3.15.
 
-The commands below are run as as **user1**.
+* CentOS Stream 10: the system `python3` is 3.12, use it as is.
+* CentOS Stream 9: the system `python3` is 3.9, which SickGear does not accept. Install `python3.12` (below), or build a Python with Pyenv.
 
+Run the commands with the user you wish to run SickGear as.
+In this case it's going to be **user1**, a user that can use `sudo`.
+
+Install git
+
+```bash
+sudo dnf install git
 ```
+
+On CentOS Stream 9 only, also install Python 3.12
+
+```bash
+sudo dnf install python3.12
+```
+
+Clone the repository to where you want to install it, in this case `/opt/sickgear`
+
+```bash
 sudo git clone https://github.com/SickGear/SickGear.git /opt/sickgear
 sudo chown user1 -R /opt/sickgear
 ```
 
+Create a Python environment for SickGear, on CentOS Stream 9 with `python3.12`
+
+```bash
+python3.12 -m venv /opt/sickgear/.venv
+```
+
+or on CentOS Stream 10 with `python3`
+
+```bash
+python3 -m venv /opt/sickgear/.venv
+```
+
 <details>
-  <summary>Expand (To build Python using Pyenv)</summary>
-<br>  
-  
-First, follow [suggested Pyenv build environment](FAQ-Linux#pyenv)  
-  
-then...
+  <summary>Expand (To build Python using Pyenv instead)</summary>
+<br>
+
+First, install the [suggested Pyenv build environment](FAQ-Linux#pyenv)
+
+```bash
+sudo dnf install make gcc patch zlib-devel bzip2 bzip2-devel readline-devel sqlite sqlite-devel openssl-devel tk-devel libffi-devel xz-devel libuuid-devel gdbm-libs
 ```
-git clone https://github.com/yyuu/pyenv /opt/sickgear/.pyenv
+
+then
+
+```bash
+git clone https://github.com/pyenv/pyenv.git /opt/sickgear/.pyenv
 ```
-  
-Install the desired python version
+
+Install the desired Python version, e.g. 3.14 (the latest 3.14.x is built)
+
+```bash
+PYENV_ROOT=/opt/sickgear/.pyenv /opt/sickgear/.pyenv/bin/pyenv install 3.14
 ```
-PYENV_ROOT=/opt/sickgear/.pyenv /opt/sickgear/.pyenv/bin/pyenv install 3.10.1
+
+Create the Python environment for SickGear with the built Python
+
+```bash
+/opt/sickgear/.pyenv/versions/3.14.*/bin/python3 -m venv /opt/sickgear/.venv
 ```
-  
-Note: a systemd file must be edited with the path to the pyenv Python  
-^^^^^  
+
 </details>
-  
+
 Install SickGear dependencies
-```
-cd /opt/sickgear  
-/opt/sickgear/.pyenv/versions/3.10.1/bin/pip install -r requirements.txt  
-/opt/sickgear/.pyenv/versions/3.10.1/bin/pip install -r recommended.txt  
+
+```bash
+cd /opt/sickgear
+/opt/sickgear/.venv/bin/pip install -r requirements.txt
+/opt/sickgear/.venv/bin/pip install -r recommended.txt
 ```
 
 Start SickGear
 
-```
-/opt/sickgear/.pyenv/versions/3.10.1/bin/python /opt/sickgear/sickgear.py
-```
-(Note: python3 users must explicitly specify `<path_to>/python3` binary to run SickGear)
-  
-You should be able to access SickGear at http://localhost:8081.
-
-If you want SickGear to start at boot.  
-[Ubuntu] example, you will change this to fit your OS (init.debian)...
-```
-sudo cp /opt/sickgear/init-scripts/init.ubuntu /etc/init.d/sickgear
-```
-then,  
-```
-echo "PYTHON_BIN=/opt/sickgear/.pyenv/versions/3.10.1/bin/python" | sudo tee /etc/default/sickgear
-echo "SG_USER=user1" | sudo tee -a /etc/default/sickgear
-update-rc.d sickgear defaults
+```bash
+/opt/sickgear/.venv/bin/python /opt/sickgear/sickgear.py
 ```
 
-Now make sure SickGear isn't running and start the service.
+You should be able to access SickGear at http://localhost:8081. Press `Ctrl+C` to stop it.
 
-Run the service
+If you want SickGear to start at boot, set up the systemd service
 
+```bash
+sudo install -m 644 /opt/sickgear/init-scripts/init.systemd /etc/systemd/system/sickgear.service
+sudo sed -i -e 's|^User=.*|User=user1|' -e 's|^Group=.*|Group=user1|' -e 's|^ExecStart=.*|ExecStart=/opt/sickgear/.venv/bin/python /opt/sickgear/sickgear.py --systemd|' /etc/systemd/system/sickgear.service
+sudo systemctl daemon-reload
 ```
-sudo service SickGear start
+
+Now make sure SickGear isn't running, then enable and start the service
+
+```bash
+sudo systemctl enable --now sickgear
+```
+
+Check it is running with `systemctl status sickgear`.
+
+To access SickGear from another computer, open its port in the firewall
+
+```bash
+sudo firewall-cmd --permanent --add-port=8081/tcp
+sudo firewall-cmd --reload
 ```
 
 All done, you can access SickGear at http://localhost:8081
-  
+
 Thanks to zanaga for donating this guide.
-  
-  
+
 <hr>
 <a name="snap"></a>
 <h4>Method 2: Install using Snap</h4>
-  
-Available for CentOS 7.6+, otherwise [Install manually](#install)  
-  
-1) Install Snap...  
-    * `sudo yum install epel-release`
-    * `sudo yum install snapd`
-    * `sudo systemctl enable --now snapd.socket`
-    * `sudo ln -s /var/lib/snapd/snap /snap`
-  
-      Either log out and back in again, or restart your system, to ensure snap's paths are updated.  
 
-2) Install and run SickGear (you **_must_** `sudo`)...  
-    * `sudo snap install sickgear`  
-    * `sudo /snap/bin/sickgear` (use **`which sickgear`** to find path, e.g. `/snap/bin/sickgear`)  
-  
+Snap comes from the EPEL repository, otherwise [Install manually](#install)
+
+1) Install Snap
+
+```bash
+sudo dnf install epel-release
+sudo dnf install snapd
+sudo systemctl enable --now snapd.socket
+sudo ln -s /var/lib/snapd/snap /snap
+```
+
+Either log out and back in again, or restart your system, to ensure snap's paths are updated.
+
+2) Install and run SickGear (you **_must_** `sudo`)
+
+```bash
+sudo snap install sickgear
+sudo /snap/bin/sickgear
+```
+
+Use `which sickgear` to find the path, e.g. `/snap/bin/sickgear`
+
 SickGear will exit with a data directory write permission fail message if you do not use `sudo`
-  
-  
-All done, you can access SickGear at http://localhost:8081  
-  
+
+All done, you can access SickGear at http://localhost:8081
+
 ***
