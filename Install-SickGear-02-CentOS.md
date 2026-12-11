@@ -2,7 +2,7 @@
 
 ## <img src="images/Distro_Logo_CentOS.svg" height="32px"> CentOS: SickGear Install Guide
 
-> **Tested on 11 December 2026.** Method 1 was run step by step in fresh CentOS Stream 9 and 10 containers. Each run ended with SickGear up and running. The Snap method was not run, and neither was start at boot, because a container has no snapd or systemd; the start command of the service file was run by hand instead.
+> **Tested on 11 December 2026.** Method 1 was run step by step in fresh CentOS Stream 9 and 10 containers, and Method 2 in CentOS Stream 9 and 10 with systemd. Each run ended with SickGear up and running. Start at boot for Method 1 was not run, because a container has no systemd; the start command of the service file was run by hand instead.
 
 This guide is for CentOS Stream 9 and 10. CentOS Linux 7 and 8 are end of life.
 
@@ -138,7 +138,10 @@ sudo dnf install epel-release
 sudo dnf install snapd
 sudo systemctl enable --now snapd.socket
 sudo ln -s /var/lib/snapd/snap /snap
+sudo snap wait system seed.loaded
 ```
+
+The last command waits until Snap is ready, which can take a minute on a new install. Without it, `snap install` can fail with "too early for operation, device not yet seeded".
 
 Either log out and back in again, or restart your system, to ensure snap's paths are updated.
 
