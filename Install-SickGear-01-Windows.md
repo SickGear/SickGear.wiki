@@ -3,13 +3,14 @@
   
 ## <img src="images/Distro_Logo_Windows.svg" height="32px"> Windows 11, 10
 
-#### Steps verified and updated: 8 Dec 2025 with Python 3.14.2
+> **Tested on 11 December 2026.** Steps 2 and 3 were run on Windows 11 with Python 3.15.2 in a new virtual environment, standing in for a fresh python.org install, in an ordinary (not Administrator) Command Prompt. SickGear started with `python.exe` and with `pythonw.exe`, and answered on its web port. Not run: the Git and Python installers, `takeown` (needs Administrator), and the startup folder shortcut.
+
 <img align="center" src="https://raw.githubusercontent.com/wiki/SickGear/SickGear/images/install-[2]-win.png">  
   
 The following 3 step installation guide should take no longer than 10 mins to complete.<img src="images/networkblank.png" width="64px" height="1px" alt="">
 #### Requirements..  
-* [Git for Windows](http://anonymz.com/?https://git-for-windows.github.io/), click 'Download', scroll down, then choose a 64 or 32 bit exe  
-* Official Python 3.14.3 [64 bit](https://www.python.org/ftp/python/3.14.3/python-3.14.3-amd64.exe) / [32 bit](https://www.python.org/ftp/python/3.14.3/python-3.14.3.exe), save on install host, not a network drive  
+* [Git for Windows](https://gitforwindows.org/), click 'Download', scroll down, then choose a 64 or 32 bit exe  
+* Official Python 3.14.11 [64 bit](https://www.python.org/ftp/python/3.14.11/python-3.14.11-amd64.exe) / [32 bit](https://www.python.org/ftp/python/3.14.11/python-3.14.11.exe) (SickGear runs on Python 3.11.0 to 3.15.3), save on install host, not a network drive  
   
 For newer Python 3 security releases and for Windows 7 compatible releases...  
   
@@ -36,7 +37,8 @@ Use the default install options **except** the highlighted changes in the follow
 2) **Skip** to *fresh installation<sup>*</sup>* if Python is not installed.  
 
 	Otherwise, the following steps save existing Python modules to reinstall later and backoff the existing Python install.  
-	You must exit everything that uses the existing Python installation, then at a command prompt, copy/paste/enter...
+	You must exit everything that uses the existing Python installation, then at a command prompt, copy/paste/enter...  
+	The commands on this page are for Command Prompt (cmd.exe). Lines with `&&` do not work in Windows PowerShell 5.1.
   * `md c:\pyold && cd c:\pyold && c:`
   * `c:\python314\python -m pip list >piplist.txt && type piplist.txt` ...*to save list of existing modules<sup>a1</sup>*
   * `move c:\python314 c:\python314_orig` ... replace "_314_" if needed. *this creates space for the new install*
@@ -58,7 +60,7 @@ Use the default install options **except** the highlighted changes in the follow
 ```
 Package Version
 ------- -------
-pip     25.3
+pip     26.3.1
 ```
   
 * Update the base modules, copy/paste/enter...  
@@ -70,8 +72,8 @@ pip     25.3
 ```
 Package    Version
 ---------- -------
-pip        25.3
-setuptools 80.9.0
+pip        26.3.1
+setuptools 84.2.1
 ```  
 
 * Create folders for SickGear application and its data, copy/paste/enter......
@@ -88,24 +90,10 @@ otherwise, the "Updates" section in the SickGear config/General page will report
   Note: you will need to do this to your data folder if at a different location
   * `takeown /R /F data > nul 2>&1`  
   
-<details>
-  <summary>Expand (Automatic installation of additional modules)</summary>
-<br>  
-When you complete the following step 3 and run SickGear for the first time, it will initialise and then exit. Then, simply run SickGear again from the shortcut and it will display a confirmation to install the remaining modules.
-
-<hr>  
-</details>
-
-<details>
-  <summary>Expand (Old manual install step of additional stuff - no longer reqd.)</summary>
-<br>  
-Install additional stuff, (this is now automated on the next step)  
-  
-  * `python.exe -m pip install -r SickGear\requirements.txt`
-  * `python.exe -m pip install -r SickGear\recommended.txt`
-
-<hr>
-</details>
+* Install the modules SickGear needs, copy/paste/enter...  
+  Without this, SickGear stops at start with "The Python module CT3 (Cheetah) is required"
+  * `python -m pip install -r SickGear\requirements.txt`
+  * `python -m pip install -r SickGear\recommended.txt` ... *optional, for speed and more features*
   
 3) **Note: Do NOT use vbs scripts to start SG**, they're a 100% nonsense, instead simply...  
 (Running Python as a Windows service (SCM) is not recommended or supported)  
