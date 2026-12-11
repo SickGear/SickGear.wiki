@@ -52,7 +52,7 @@ Tip for users migrating from SickBeard: do not migrate the `cache.db` file.
 </tr>
 <tr>
   <td align="center"><a href="https://hub.docker.com/r/sickgear/sickgear"><img src="images/Distro_Logo_Docker.svg" height="22px" alt="Docker"></a></td>
-  <td align="center"><a href="https://snapcraft.io/sickgear">Snap</a> <sup>sudo snap install sickgear</sup></td>
+  <td align="center"><a href="https://snapcraft.io/sickgear"><img src="images/Distro_Logo_Snap.svg" height="38px" alt="Snap"> Snap</a> <sup>sudo snap install sickgear</sup></td>
   <td colspan="2" align="center"><a href="https://github.com/swizzin/swizzin"><img src="images/Distro_Logo_Swizzin.png" height="23px" alt="Swizzin"></a></td>
 </tr>
 </table>
