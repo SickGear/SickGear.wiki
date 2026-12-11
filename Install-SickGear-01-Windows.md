@@ -40,11 +40,12 @@ Use the default install options **except** the highlighted changes in the follow
 	You must exit everything that uses the existing Python installation, then at a command prompt, copy/paste/enter...  
 	The commands on this page are for Command Prompt (cmd.exe). Lines with `&&` do not work in Windows PowerShell 5.1.
   * `md c:\pyold && cd c:\pyold && c:`
-  * `c:\python314\python -m pip list >piplist.txt && type piplist.txt` ...*to save list of existing modules<sup>a1</sup>*
-  * `move c:\python314 c:\python314_orig` ... replace "_314_" if needed. *this creates space for the new install*
+  * `py -0p` ...*to list each installed Python version and its folder, e.g.* `-V:3.13  C:\Python313\python.exe`
+  * `py -3.13 -m pip list >piplist.txt && type piplist.txt` ... replace "_3.13_" with the version listed. *to save list of existing modules<sup>a1</sup>*
+  * `move C:\Python313 C:\Python313_orig` ... replace "_C:\Python313_" with the folder listed. *this creates space for the new install*
 
     **fresh installation<sup>*</sup>**
-  * Install the downloaded Python with default options (but DO add python.exe to Path)  
+  * Install the downloaded Python: tick "Add python.exe to PATH", choose "Customize installation", and on Advanced Options set the install location to `C:\Python314`  
 
 |Python options to change during installation|
 |:---------------------:|
