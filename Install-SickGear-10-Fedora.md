@@ -2,7 +2,7 @@
 
 ## <img src="images/Distro_Logo_Fedora.png" height="32px"> Fedora : SickGear Install Guide
 
-> **Tested on 11 December 2026.** Method 1 was run step by step in a fresh Fedora 44 container. Each run ended with SickGear up and running. The Snap method was not run, and neither was start at boot, because a container has no snapd or systemd; the start command of the service file was run by hand instead.
+> **Tested on 11 December 2026.** Method 1 was run step by step in fresh Fedora 44 and 45 systems, including start at boot with systemd: after a restart of the system, SickGear came back up by itself. Method 2 was run in Fedora 44 and 45 with systemd. Each run ended with SickGear up and running.
 
 * Method 1: [Install](#install)
 * Method 2: [Install using Snap](#snap)
@@ -140,8 +140,12 @@ All done, you can access SickGear at http://localhost:8081
 
 ```bash
 sudo dnf install snapd
+sudo systemctl enable --now snapd.socket
 sudo ln -s /var/lib/snapd/snap /snap
+sudo snap wait system seed.loaded
 ```
+
+The last command waits until Snap is ready, which can take a minute on a new install. Without it, `snap install` can fail with "too early for operation, device not yet seeded".
 
 Either log out and back in again, or restart your system, to ensure snap's paths are updated.
 
