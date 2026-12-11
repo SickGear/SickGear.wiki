@@ -15,26 +15,26 @@ Tip for users migrating from SickBeard: do not migrate the `cache.db` file.
   <th colspan="4">Installation guidance</th>
 </tr>
 <tr>
-  <td><img src="images/Distro_Logo_Windows.svg" height="35px" alt=""> <a href="Install-SickGear-01-Windows">Windows 11, 10</a></td>
-  <td><img src="images/Distro_Logo_CentOS.svg" height="35px" alt=""> <a href="Install-SickGear-02-CentOS">CentOS</a></td>
-  <td><img src="images/Distro_Logo_Ubuntu.svg" height="35px" alt=""> <a href="Install-SickGear-03-Ubuntu">Ubuntu</a></td>
-  <td><img src="images/Distro_Logo_LinuxMint.svg" height="35px" alt=""> <a href="Install-SickGear-09-LinuxMint">LinuxMint</a></td>
+  <td width="25%"><img src="images/Distro_Logo_Windows.svg" height="35px" align="middle" alt=""> <a href="Install-SickGear-01-Windows">Windows 11, 10</a></td>
+  <td width="25%"><img src="images/Distro_Logo_CentOS.svg" height="35px" align="middle" alt=""> <a href="Install-SickGear-02-CentOS">CentOS</a></td>
+  <td width="25%"><img src="images/Distro_Logo_Ubuntu.svg" height="35px" align="middle" alt=""> <a href="Install-SickGear-03-Ubuntu">Ubuntu</a></td>
+  <td width="25%"><img src="images/Distro_Logo_LinuxMint.svg" height="35px" align="middle" alt=""> <a href="Install-SickGear-09-LinuxMint">LinuxMint</a></td>
 </tr>
 <tr>
-  <td><img src="images/Distro_Logo_Elementary.svg" height="35px" alt=""> <a href="Install-SickGear-08-Elementary">Elementary</a></td>
-  <td><img src="images/Distro_Logo_Zorin.svg" height="35px" alt=""> <a href="Install-SickGear-12-Zorin">Zorin</a></td>
-  <td><img src="images/Distro_Logo_Debian.svg" height="35px" alt=""> <a href="Install-SickGear-07-Debian">Debian</a></td>
-  <td><img src="images/Distro_Logo_Fedora.png" height="35px" alt=""> <a href="Install-SickGear-10-Fedora">Fedora</a></td>
+  <td><img src="images/Distro_Logo_Elementary.svg" height="35px" align="middle" alt=""> <a href="Install-SickGear-08-Elementary">Elementary</a></td>
+  <td><img src="images/Distro_Logo_Zorin.svg" height="35px" align="middle" alt=""> <a href="Install-SickGear-12-Zorin">Zorin</a></td>
+  <td><img src="images/Distro_Logo_Debian.svg" height="35px" align="middle" alt=""> <a href="Install-SickGear-07-Debian">Debian</a></td>
+  <td><img src="images/Distro_Logo_Fedora.png" height="35px" align="middle" alt=""> <a href="Install-SickGear-10-Fedora">Fedora</a></td>
 </tr>
 <tr>
-  <td><img src="images/Distro_Logo_GentooFreeBSD.png" height="35px" alt=""> <a href="Install-SickGear-05-FreeNAS">FreeNAS/FreeBSD</a></td>
-  <td><img src="images/Distro_Logo_ArchLinux.svg" height="35px" alt=""> <a href="Install-SickGear-04-Arch-Linux">Arch Linux</a></td>
-  <td><img src="images/Distro_Logo_RHEL.svg" height="35px" alt=""> <a href="Install-SickGear-02-RHEL">RHEL</a></td>
-  <td><img src="images/Distro_Logo_OpenIndiana.png" height="35px" alt=""> <a href="Install-SickGear-13-Solaris-OpenIndiana">OpenIndiana</a></td>
+  <td><img src="images/Distro_Logo_GentooFreeBSD.png" height="35px" align="middle" alt=""> <a href="Install-SickGear-05-FreeNAS">FreeNAS/FreeBSD</a></td>
+  <td><img src="images/Distro_Logo_ArchLinux.svg" height="35px" align="middle" alt=""> <a href="Install-SickGear-04-Arch-Linux">Arch Linux</a></td>
+  <td><img src="images/Distro_Logo_RHEL.svg" height="35px" align="middle" alt=""> <a href="Install-SickGear-02-RHEL">RHEL</a></td>
+  <td><img src="images/Distro_Logo_OpenIndiana.png" height="35px" align="middle" alt=""> <a href="Install-SickGear-13-Solaris-OpenIndiana">OpenIndiana</a></td>
 </tr>
 <tr>
-  <td><img src="images/Distro_Logo_RPi.png" height="35px" alt=""> <a href="Install-SickGear-11-RaspberryPi">RaspberryPi</a></td>
-  <td><img src="images/Distro_Logo_Apple.svg" height="35px" alt=""> <a href="Install-SickGear-06-macOS">macOS</a></td>
+  <td><img src="images/Distro_Logo_RPi.png" height="35px" align="middle" alt=""> <a href="Install-SickGear-11-RaspberryPi">RaspberryPi</a></td>
+  <td><img src="images/Distro_Logo_Apple.svg" height="35px" align="middle" alt=""> <a href="Install-SickGear-06-macOS">macOS</a></td>
   <td></td>
   <td></td>
 </tr>
@@ -42,18 +42,22 @@ Tip for users migrating from SickBeard: do not migrate the `cache.db` file.
   <th colspan="4">NAS packages</th>
 </tr>
 <tr>
-  <td><img src="images/Distro_Logo_Synology.png" height="24px" alt="Synology"> <a href="Install-SickGear-05-Synology">DSM <sup>7, 6 and 5</sup></a></td>
-  <td><a href="Install-SickGear-05-QNAP"><img src="images/Distro_Logo_QNAP.svg" height="14px" alt="QNAP"></a></td>
-  <td><a href="Install-SickGear-05-Asustor"><img src="images/Distro_Logo_Asustor.png" height="16px" alt="Asustor"></a></td>
+  <td align="center"><a href="Install-SickGear-05-Synology"><img src="images/Distro_Logo_Synology.png" height="24px" align="middle" alt="Synology"></a> <a href="Install-SickGear-05-Synology">DSM <sup>7, 6 and 5</sup></a></td>
+  <td align="center"><a href="Install-SickGear-05-QNAP"><img src="images/Distro_Logo_QNAP.svg" height="16px" alt="QNAP"></a></td>
+  <td align="center"><a href="Install-SickGear-05-Asustor"><img src="images/Distro_Logo_Asustor.png" height="18px" alt="Asustor"></a></td>
   <td></td>
 </tr>
 <tr>
   <th colspan="4">Docker, Snap and seedbox installers</th>
 </tr>
 <tr>
-  <td align="center"><a href="https://hub.docker.com/r/sickgear/sickgear"><img src="images/Distro_Logo_Docker.svg" height="22px" alt="Docker"></a></td>
-  <td align="center"><a href="https://snapcraft.io/sickgear"><img src="images/Distro_Logo_Snap.svg" height="38px" alt="Snap"> Snap</a> <sup>sudo snap install sickgear</sup></td>
-  <td colspan="2" align="center"><a href="https://github.com/swizzin/swizzin"><img src="images/Distro_Logo_Swizzin.png" height="23px" alt="Swizzin"></a></td>
+  <td align="center"><a href="https://hub.docker.com/r/sickgear/sickgear"><img src="images/Distro_Logo_Docker.svg" height="24px" alt="Docker"></a></td>
+  <td align="center"><a href="https://snapcraft.io/sickgear"><img src="images/Distro_Logo_Snap.svg" height="35px" align="middle" alt=""></a> <a href="https://snapcraft.io/sickgear">Snap</a></td>
+  <td align="center"><a href="https://github.com/swizzin/swizzin"><img src="images/Distro_Logo_Swizzin.png" height="24px" alt="Swizzin"></a></td>
+  <td></td>
+</tr>
+<tr>
+  <td colspan="4" align="center">Snap install: <code>sudo snap install sickgear</code></td>
 </tr>
 </table>
 
