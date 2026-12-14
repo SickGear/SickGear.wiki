@@ -381,9 +381,10 @@ On a log line just before the error log `Failed to unpack json data` is a line `
 SickGear has ability to unpack RAR archived releases but is distributed only with Windows UNRAR binary. If you get this error, download/extract and copy an `unrar` binary to one of your `env` "PATH=" folders (e.g. `/usr/local/bin`), then restart SG
 
 UnRAR Binary for...
-* Windows x64 (64 bit): [7.23](https://www.rarlab.com/rar/winrar-x64-723.exe) - extract Trial package, copy freeware UnRar.exe
-* Linux x64: [7.23](https://www.rarlab.com/rar/rarlinux-x64-723.tar.gz)
-* macOS x64: [7.23](https://www.rarlab.com/rar/rarmacos-x64-723.tar.gz) - then _chmod +x unrar_ in Terminal.
+* Windows x64 (64 bit): [7.30](https://www.rarlab.com/rar/winrar-x64-730.exe) - extract Trial package, copy freeware UnRar.exe
+* Linux x64: [7.30](https://www.rarlab.com/rar/rarlinux-x64-730.tar.gz)
+* macOS ARM64 (Apple silicon): [7.30](https://www.rarlab.com/rar/rarmacos-arm64-730.tar.gz) - then _chmod +x unrar_ in Terminal.
+* macOS x64 (Intel): [7.23](https://www.rarlab.com/rar/rarmacos-x64-723.tar.gz), the last Intel build - then _chmod +x unrar_ in Terminal.
 * For other platforms: https://www.rarlab.com/rar_add.htm
   
 Note; macOS 11 users must notarize `unrar` binary before SG can run it, see macOS install guide.  
